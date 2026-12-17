@@ -19,7 +19,15 @@ h1 { margin:0; font-size:clamp(1.8rem,5vw,2.5rem); line-height:1.2; }
 pre { margin:0; padding:16px; border:1px solid var(--border); border-radius:8px; background:var(--code); overflow-x:auto; }
 code { font:0.88rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; }
 .note { color:var(--muted); font-size:.9rem; }
-</style>
+
+    .learning-notes { margin: 14px 0 18px; padding: 14px 16px; border-left: 3px solid var(--accent); border-radius: 6px; background: #f7f8fa; }
+    .learning-notes h3 { margin: 0 0 5px; font-size: .98rem; }
+    .learning-notes p { margin: 5px 0; }
+    .term-list { margin: 5px 0 0; padding-left: 20px; }
+    .term-list li { margin: 5px 0; }
+    .sample-io { margin: 10px 0 0; padding: 12px; border: 1px solid var(--border); border-radius: 7px; background: #f1f3f6; color: var(--text); overflow-x: auto; font: .9rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; }
+    .sample-label { font-weight: 700; }
+  </style>
 </head>
 <body>
 <main>
@@ -29,7 +37,8 @@ code { font:0.88rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; }
 <section aria-label="Problems">
 <article class="problem">
 <h2>1. Filter Even Numbers</h2>
-<p>Filter Even Numbers: Given a list of integers, return a list containing only the even numbers.</p>
+<p>Filter Even Numbers: Given a list of integers, return a list containing only the even numbers.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Given a list of integers, return a list containing only the even numbers.</p><h3>Real-life example</h3><p>A shop keeps only even-numbered receipt items for a report.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [1, 2, 3, 4, 5, 6]
+Output: [2, 4, 6]</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -43,7 +52,8 @@ public class Solution01 {
 </article>
 <article class="problem">
 <h2>2. Convert Strings to Uppercase</h2>
-<p>Convert Strings to Uppercase: Given a list of strings, convert all strings to uppercase using streams.</p>
+<p>Convert Strings to Uppercase: Given a list of strings, convert all strings to uppercase using streams.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Given a list of strings, convert all strings to uppercase using streams.</p><h3>Real-life example</h3><p>A company prints all customer names in capitals on its forms.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Streams:</strong> A Java Stream processes a sequence of values through steps such as filtering and mapping.<br>It is like sending parcels through several sorting stations.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [&quot;java&quot;, &quot;streams&quot;]
+Output: [&quot;JAVA&quot;, &quot;STREAMS&quot;]</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -57,7 +67,8 @@ public class Solution02 {
 </article>
 <article class="problem">
 <h2>3. Find First Element</h2>
-<p>Find First Element: Find the first element in a list of strings that starts with the letter &quot;A&quot;.</p>
+<p>Find First Element: Find the first element in a list of strings that starts with the letter &quot;A&quot;.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Find the first element in a list of strings that starts with the letter &quot;A&quot;.</p><h3>Real-life example</h3><p>A receptionist stops at the first visitor whose name begins with A.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [&quot;Bob&quot;, &quot;Alice&quot;, &quot;Andrew&quot;]
+Output: Optional[&quot;Alice&quot;]</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -71,7 +82,8 @@ public class Solution03 {
 </article>
 <article class="problem">
 <h2>4. Sum of Elements</h2>
-<p>Sum of Elements: Calculate the sum of all integers in a list using reduce() and sum().</p>
+<p>Sum of Elements: Calculate the sum of all integers in a list using reduce() and sum().</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Calculate the sum of all integers in a list using reduce() and sum().</p><h3>Real-life example</h3><p>A cashier or teacher totals amounts and reports useful score statistics.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>reduce():</strong> reduce combines many values into one result, such as a total.<br>It is like adding each receipt to a running cash-register total.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [1, 2, 3, 4]
+Output: 10</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -85,7 +97,8 @@ public class Solution04 {
 </article>
 <article class="problem">
 <h2>5. Find Maximum and Minimum</h2>
-<p>Find Maximum and Minimum: Find the max and min values in a list of integers without using Collections.max/min.</p>
+<p>Find Maximum and Minimum: Find the max and min values in a list of integers without using Collections.max/min.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Find the max and min values in a list of integers without using Collections.max/min.</p><h3>Real-life example</h3><p>A shop processes a list of items, keeps the ones matching a rule, and reports the result.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [9, 2, 7, 4]
+Output: min=2, max=9</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -100,7 +113,8 @@ public class Solution05 {
 </article>
 <article class="problem">
 <h2>6. Remove Duplicates</h2>
-<p>Remove Duplicates: Given a list of integers with duplicates, return a list of distinct integers.</p>
+<p>Remove Duplicates: Given a list of integers with duplicates, return a list of distinct integers.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Given a list of integers with duplicates, return a list of distinct integers.</p><h3>Real-life example</h3><p>A poll worker counts each name or mark and notices repeats.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [1, 2, 2, 3]
+Output: [1, 2, 3]</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -114,7 +128,9 @@ public class Solution06 {
 </article>
 <article class="problem">
 <h2>7. Sort Strings</h2>
-<p>Sort Strings: Sort a list of strings in ascending and descending alphabetical order.</p>
+<p>Sort Strings: Sort a list of strings in ascending and descending alphabetical order.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Sort a list of strings in ascending and descending alphabetical order.</p><h3>Real-life example</h3><p>A leaderboard orders scores or names so the best match is easy to find.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [&quot;pear&quot;, &quot;apple&quot;, &quot;banana&quot;]
+Output ascending: [&quot;apple&quot;, &quot;banana&quot;, &quot;pear&quot;]
+Output descending: [&quot;pear&quot;, &quot;banana&quot;, &quot;apple&quot;]</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -129,7 +145,8 @@ public class Solution07 {
 </article>
 <article class="problem">
 <h2>8. Count Elements Matching Condition</h2>
-<p>Count Elements Matching Condition: Count how many strings in a list have a length greater than 5.</p>
+<p>Count Elements Matching Condition: Count how many strings in a list have a length greater than 5.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Count how many strings in a list have a length greater than 5.</p><h3>Real-life example</h3><p>A shop processes a list of items, keeps the ones matching a rule, and reports the result.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [&quot;cat&quot;, &quot;stream&quot;, &quot;lambda&quot;]
+Output: 2</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -143,7 +160,8 @@ public class Solution08 {
 </article>
 <article class="problem">
 <h2>9. Flatten a List of Lists</h2>
-<p>Flatten a List of Lists: Convert a List&lt;List&lt;Integer&gt;&gt; into a single List&lt;Integer&gt; using flatMap().</p>
+<p>Flatten a List of Lists: Convert a List&lt;List&lt;Integer&gt;&gt; into a single List&lt;Integer&gt; using flatMap().</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Convert a List&lt;List&lt;Integer&gt;&gt; into a single List&lt;Integer&gt; using flatMap().</p><h3>Real-life example</h3><p>A warehouse sorts packages into groups and combines smaller boxes.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>flatMap():</strong> flatMap turns each input item into several items and combines them into one stream.<br>It is like opening several boxes and putting their contents on one conveyor belt.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [[1, 2], [3], [4, 5]]
+Output: [1, 2, 3, 4, 5]</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -157,7 +175,8 @@ public class Solution09 {
 </article>
 <article class="problem">
 <h2>10. Group Strings by Length</h2>
-<p>Group Strings by Length: Given a list of strings, group them by their length into a Map&lt;Integer, List&lt;String&gt;&gt;.</p>
+<p>Group Strings by Length: Given a list of strings, group them by their length into a Map&lt;Integer, List&lt;String&gt;&gt;.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Given a list of strings, group them by their length into a Map&lt;Integer, List&lt;String&gt;&gt;.</p><h3>Real-life example</h3><p>A warehouse sorts packages into groups and combines smaller boxes.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [&quot;ant&quot;, &quot;bee&quot;, &quot;ox&quot;]
+Output: {2=[&quot;ox&quot;], 3=[&quot;ant&quot;, &quot;bee&quot;]}</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -172,7 +191,8 @@ public class Solution10 {
 </article>
 <article class="problem">
 <h2>11. Partition Numbers</h2>
-<p>Partition Numbers: Partition a list of integers into even and odd numbers using partitioningBy().</p>
+<p>Partition Numbers: Partition a list of integers into even and odd numbers using partitioningBy().</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Partition a list of integers into even and odd numbers using partitioningBy().</p><h3>Real-life example</h3><p>A warehouse sorts packages into groups and combines smaller boxes.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>partitioningBy():</strong> partitioningBy splits items into two groups using a true-or-false test.<br>It is like sorting mail into deliver and hold bins.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [1, 2, 3, 4]
+Output: even=[2, 4], odd=[1, 3]</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -187,7 +207,8 @@ public class Solution11 {
 </article>
 <article class="problem">
 <h2>12. Join Strings</h2>
-<p>Join Strings: Concatenate a list of strings into a single comma-separated string.</p>
+<p>Join Strings: Concatenate a list of strings into a single comma-separated string.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Concatenate a list of strings into a single comma-separated string.</p><h3>Real-life example</h3><p>A shop processes a list of items, keeps the ones matching a rule, and reports the result.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [&quot;red&quot;, &quot;blue&quot;, &quot;green&quot;]
+Output: &quot;red,blue,green&quot;</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -202,7 +223,8 @@ public class Solution12 {
 </article>
 <article class="problem">
 <h2>13. Find Second Highest Number</h2>
-<p>Find Second Highest Number: Find the second largest distinct integer in a list.</p>
+<p>Find Second Highest Number: Find the second largest distinct integer in a list.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Find the second largest distinct integer in a list.</p><h3>Real-life example</h3><p>A leaderboard orders scores or names so the best match is easy to find.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [4, 7, 7, 2]
+Output: 4</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -216,7 +238,8 @@ public class Solution13 {
 </article>
 <article class="problem">
 <h2>14. Word Frequency Count</h2>
-<p>Word Frequency Count: Given a list of words, count the frequency of each word into a Map&lt;String, Long&gt;.</p>
+<p>Word Frequency Count: Given a list of words, count the frequency of each word into a Map&lt;String, Long&gt;.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Given a list of words, count the frequency of each word into a Map&lt;String, Long&gt;.</p><h3>Real-life example</h3><p>A poll worker counts each name or mark and notices repeats.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [&quot;tea&quot;, &quot;coffee&quot;, &quot;tea&quot;]
+Output: {tea=2, coffee=1}</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -231,7 +254,8 @@ public class Solution14 {
 </article>
 <article class="problem">
 <h2>15. Character Frequency in String</h2>
-<p>Character Frequency in String: Count the frequency of each character in a given string using streams.</p>
+<p>Character Frequency in String: Count the frequency of each character in a given string using streams.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Count the frequency of each character in a given string using streams.</p><h3>Real-life example</h3><p>A poll worker counts each name or mark and notices repeats.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Streams:</strong> A Java Stream processes a sequence of values through steps such as filtering and mapping.<br>It is like sending parcels through several sorting stations.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: &quot;aba&quot;
+Output: {a=2, b=1}</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -247,7 +271,8 @@ public class Solution15 {
 </article>
 <article class="problem">
 <h2>16. Find Duplicate Elements</h2>
-<p>Find Duplicate Elements: Return a Set of elements that appear more than once in a given list.</p>
+<p>Find Duplicate Elements: Return a Set of elements that appear more than once in a given list.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Return a Set of elements that appear more than once in a given list.</p><h3>Real-life example</h3><p>A poll worker counts each name or mark and notices repeats.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [1, 2, 2, 3, 3, 3]
+Output: [2, 3]</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -264,7 +289,8 @@ public class Solution16 {
 </article>
 <article class="problem">
 <h2>17. First Non-Repeated Character</h2>
-<p>First Non-Repeated Character: Find the first non-repeated character in a string using LinkedHashMap and streams.</p>
+<p>First Non-Repeated Character: Find the first non-repeated character in a string using LinkedHashMap and streams.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Find the first non-repeated character in a string using LinkedHashMap and streams.</p><h3>Real-life example</h3><p>A poll worker counts each name or mark and notices repeats.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>LinkedHashMap:</strong> A LinkedHashMap stores key-value pairs and remembers their order.<br>It is like a notebook that keeps entries in the order you wrote them.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: &quot;swiss&quot;
+Output: Optional[w]</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -282,7 +308,8 @@ public class Solution17 {
 </article>
 <article class="problem">
 <h2>18. First Repeated Character</h2>
-<p>First Repeated Character: Find the first repeated character in a string using streams.</p>
+<p>First Repeated Character: Find the first repeated character in a string using streams.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Find the first repeated character in a string using streams.</p><h3>Real-life example</h3><p>A poll worker counts each name or mark and notices repeats.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Streams:</strong> A Java Stream processes a sequence of values through steps such as filtering and mapping.<br>It is like sending parcels through several sorting stations.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: &quot;swiss&quot;
+Output: s</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -297,7 +324,8 @@ public class Solution18 {
 </article>
 <article class="problem">
 <h2>19. Convert List to Map</h2>
-<p>Convert List to Map: Given a list of Employee objects (id, name), convert it to a Map&lt;Integer, String&gt;. (Handle duplicate keys).</p>
+<p>Convert List to Map: Given a list of Employee objects (id, name), convert it to a Map&lt;Integer, String&gt;. (Handle duplicate keys).</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Given a list of Employee objects (id, name), convert it to a Map&lt;Integer, String&gt;. (Handle duplicate keys).</p><h3>Real-life example</h3><p>A poll worker counts each name or mark and notices repeats.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: employees [(1, &quot;Ana&quot;), (2, &quot;Bo&quot;)]
+Output: {1=&quot;Ana&quot;, 2=&quot;Bo&quot;}</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -314,7 +342,8 @@ public class Solution19 {
 </article>
 <article class="problem">
 <h2>20. Average of Numbers</h2>
-<p>Average of Numbers: Calculate the average of a list of integers using IntStream.</p>
+<p>Average of Numbers: Calculate the average of a list of integers using IntStream.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Calculate the average of a list of integers using IntStream.</p><h3>Real-life example</h3><p>A cashier or teacher totals amounts and reports useful score statistics.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>IntStream:</strong> IntStream is a Java stream specialized for primitive int values.<br>It is like a number-only conveyor that avoids wrapping each number separately.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [2, 4, 6]
+Output: 4.0</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -328,7 +357,8 @@ public class Solution20 {
 </article>
 <article class="problem">
 <h2>21. Check Any/All/None Match</h2>
-<p>Check Any/All/None Match: Check if any number in a list is negative, all are positive, or none are zero.</p>
+<p>Check Any/All/None Match: Check if any number in a list is negative, all are positive, or none are zero.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Check if any number in a list is negative, all are positive, or none are zero.</p><h3>Real-life example</h3><p>A shop processes a list of items, keeps the ones matching a rule, and reports the result.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [-1, 1, 2]
+Output: anyNegative=true, allPositive=false, noneZero=true</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -346,7 +376,8 @@ public class Solution21 {
 </article>
 <article class="problem">
 <h2>22. Generate Fibonacci Series</h2>
-<p>Generate Fibonacci Series: Generate the first 10 Fibonacci numbers using Stream.iterate().</p>
+<p>Generate Fibonacci Series: Generate the first 10 Fibonacci numbers using Stream.iterate().</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Generate the first 10 Fibonacci numbers using Stream.iterate().</p><h3>Real-life example</h3><p>A shop processes a list of items, keeps the ones matching a rule, and reports the result.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: first 10 Fibonacci numbers
+Output: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -362,7 +393,8 @@ public class Solution22 {
 </article>
 <article class="problem">
 <h2>23. Sort Map by Values</h2>
-<p>Sort Map by Values: Given a Map&lt;String, Integer&gt;, sort it by values in descending order and collect into a LinkedHashMap.</p>
+<p>Sort Map by Values: Given a Map&lt;String, Integer&gt;, sort it by values in descending order and collect into a LinkedHashMap.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Given a Map&lt;String, Integer&gt;, sort it by values in descending order and collect into a LinkedHashMap.</p><h3>Real-life example</h3><p>A leaderboard orders scores or names so the best match is easy to find.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>LinkedHashMap:</strong> A LinkedHashMap stores key-value pairs and remembers their order.<br>It is like a notebook that keeps entries in the order you wrote them.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: {&quot;A&quot;:3, &quot;B&quot;:1, &quot;C&quot;:2}
+Output: {&quot;B&quot;:1, &quot;C&quot;:2, &quot;A&quot;:3}</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -380,7 +412,8 @@ public class Solution23 {
 </article>
 <article class="problem">
 <h2>24. Find Longest String</h2>
-<p>Find Longest String: Find the longest string in a list of strings using reduce() or max().</p>
+<p>Find Longest String: Find the longest string in a list of strings using reduce() or max().</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Find the longest string in a list of strings using reduce() or max().</p><h3>Real-life example</h3><p>A leaderboard orders scores or names so the best match is easy to find.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>reduce():</strong> reduce combines many values into one result, such as a total.<br>It is like adding each receipt to a running cash-register total.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [&quot;pear&quot;, &quot;plum&quot;, &quot;apple&quot;]
+Output: Optional[&quot;apple&quot;]</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -394,7 +427,8 @@ public class Solution24 {
 </article>
 <article class="problem">
 <h2>25. Top N Elements</h2>
-<p>Top N Elements: Given a list of Employee objects with salaries, find the top 3 highest-paid employees.</p>
+<p>Top N Elements: Given a list of Employee objects with salaries, find the top 3 highest-paid employees.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Given a list of Employee objects with salaries, find the top 3 highest-paid employees.</p><h3>Real-life example</h3><p>A leaderboard orders scores or names so the best match is easy to find.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: salaries [90, 120, 100, 80], top=3
+Output: [120, 100, 90]</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -410,7 +444,8 @@ public class Solution25 {
 </article>
 <article class="problem">
 <h2>26. Average Salary by Department</h2>
-<p>Average Salary by Department: Group employees by department and calculate the average salary for each department.</p>
+<p>Average Salary by Department: Group employees by department and calculate the average salary for each department.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Group employees by department and calculate the average salary for each department.</p><h3>Real-life example</h3><p>A warehouse sorts packages into groups and combines smaller boxes.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: Ana/Engineering=100, Bo/Engineering=120, Cy/Sales=80
+Output: {Engineering=110.0, Sales=80.0}</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -427,7 +462,8 @@ public class Solution26 {
 </article>
 <article class="problem">
 <h2>27. Filter and Map</h2>
-<p>Filter and Map: Given a list of integers, square each odd number and return a list of the results.</p>
+<p>Filter and Map: Given a list of integers, square each odd number and return a list of the results.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Given a list of integers, square each odd number and return a list of the results.</p><h3>Real-life example</h3><p>A shop processes a list of items, keeps the ones matching a rule, and reports the result.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [1, 2, 3, 4, 5]
+Output: [1, 9, 25]</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -441,7 +477,8 @@ public class Solution27 {
 </article>
 <article class="problem">
 <h2>28. Merge Two Lists and Remove Duplicates</h2>
-<p>Merge Two Lists and Remove Duplicates: Combine two lists of integers, sort them, and remove duplicates.</p>
+<p>Merge Two Lists and Remove Duplicates: Combine two lists of integers, sort them, and remove duplicates.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Combine two lists of integers, sort them, and remove duplicates.</p><h3>Real-life example</h3><p>A poll worker counts each name or mark and notices repeats.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [3, 1, 2] and [2, 4]
+Output: [1, 2, 3, 4]</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -456,7 +493,8 @@ public class Solution28 {
 </article>
 <article class="problem">
 <h2>29. Find Missing Number</h2>
-<p>Find Missing Number: Given a list of integers from 1 to N with one missing, find the missing number using streams.</p>
+<p>Find Missing Number: Given a list of integers from 1 to N with one missing, find the missing number using streams.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Given a list of integers from 1 to N with one missing, find the missing number using streams.</p><h3>Real-life example</h3><p>A shop processes a list of items, keeps the ones matching a rule, and reports the result.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Streams:</strong> A Java Stream processes a sequence of values through steps such as filtering and mapping.<br>It is like sending parcels through several sorting stations.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: values [1, 2, 4, 5], N=5
+Output: 3</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;
@@ -472,7 +510,8 @@ public class Solution29 {
 </article>
 <article class="problem">
 <h2>30. Summary Statistics</h2>
-<p>Summary Statistics: Use IntSummaryStatistics to get count, sum, min, max, and average of a list of integers in one pass.</p>
+<p>Summary Statistics: Use IntSummaryStatistics to get count, sum, min, max, and average of a list of integers in one pass.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Use IntSummaryStatistics to get count, sum, min, max, and average of a list of integers in one pass.</p><h3>Real-life example</h3><p>A cashier or teacher totals amounts and reports useful score statistics.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [2, 4, 6]
+Output: count=3, sum=12, min=2, max=6, average=4.0</code></pre></section>
 <pre><code>package com.practice.streams;
 
 import java.util.*;

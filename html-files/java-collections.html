@@ -15,6 +15,14 @@
     .complexity { color:var(--muted); font-size:.92rem; margin:.8rem 0 .3rem; }
     pre { max-width:100%; overflow-x:auto; background:var(--code); color:#eef2ff; border-radius:6px; padding:1rem; margin:.35rem 0 0; }
     code { font-family:Consolas,"Courier New",monospace; font-size:.92rem; }
+  
+    .learning-notes { margin: 14px 0 18px; padding: 14px 16px; border-left: 3px solid var(--accent); border-radius: 6px; background: #f7f8fa; }
+    .learning-notes h3 { margin: 0 0 5px; font-size: .98rem; }
+    .learning-notes p { margin: 5px 0; }
+    .term-list { margin: 5px 0 0; padding-left: 20px; }
+    .term-list li { margin: 5px 0; }
+    .sample-io { margin: 10px 0 0; padding: 12px; border: 1px solid var(--border); border-radius: 7px; background: #f1f3f6; color: var(--text); overflow-x: auto; font: .9rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; }
+    .sample-label { font-weight: 700; }
   </style>
 </head>
 <body>
@@ -25,7 +33,8 @@
   <main>
     <article class="problem" id="problem-1">
       <h2><span class="problem-number">1.</span> Custom ArrayList</h2>
-      <p class="statement">Implement a simplified dynamic array supporting <code>add()</code>, <code>get()</code>, <code>remove()</code>, and automatic resizing.</p>
+      <p class="statement">Implement a simplified dynamic array supporting <code>add()</code>, <code>get()</code>, <code>remove()</code>, and automatic resizing.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Implement a simplified dynamic array supporting add(), get(), remove(), and automatic resizing.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: add 10, add 20, get(1), remove(0)
+Output: 20, then removed 10</code></pre></section>
       <p class="complexity">Time: O(1) amortized add, O(n) remove; Space: O(n)</p>
       <pre><code>// Time: O(1) amortized add, O(n) remove; Space: O(n)
 package com.practice.collections;
@@ -61,7 +70,8 @@ public class CustomArrayList {
     </article>
     <article class="problem" id="problem-2">
       <h2><span class="problem-number">2.</span> LRU Cache</h2>
-      <p class="statement">Implement a Least Recently Used (LRU) cache using <code>LinkedHashMap</code> by overriding <code>removeEldestEntry</code>.</p>
+      <p class="statement">Implement a Least Recently Used (LRU) cache using <code>LinkedHashMap</code> by overriding <code>removeEldestEntry</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Implement a Least Recently Used (LRU) cache using LinkedHashMap by overriding removeEldestEntry.</p><h3>Real-life example</h3><p>A browser removes the page left unused longest when its cache is full.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>LinkedHashMap:</strong> A LinkedHashMap stores key-value pairs and remembers their order.<br>It is like a notebook that keeps entries in the order you wrote them.</li><li><strong>Cache:</strong> A cache keeps recently useful data nearby so it can be reused quickly.<br>A browser saves page files locally so it does not need to download them again.</li><li><strong>LRU:</strong> LRU means Least Recently Used: a full cache removes the item that has gone unused the longest.<br>A browser cache can make room for a new page by removing an old page you rarely open.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: capacity=2; put A, put B, get A, put C
+Output: B is evicted as the least recently used entry</code></pre></section>
       <p class="complexity">Time: O(1) get and put; Space: O(capacity)</p>
       <pre><code>// Time: O(1) get and put; Space: O(capacity)
 package com.practice.collections;
@@ -85,7 +95,8 @@ public class LruCache&lt;K, V&gt; extends LinkedHashMap&lt;K, V&gt; {
     </article>
     <article class="problem" id="problem-3">
       <h2><span class="problem-number">3.</span> LFU Cache</h2>
-      <p class="statement">Implement a Least Frequently Used (LFU) cache using <code>HashMap</code> and <code>LinkedHashSet</code>.</p>
+      <p class="statement">Implement a Least Frequently Used (LFU) cache using <code>HashMap</code> and <code>LinkedHashSet</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Implement a Least Frequently Used (LFU) cache using HashMap and LinkedHashSet.</p><h3>Real-life example</h3><p>A library frees shelf space by removing the book borrowed least often.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>HashMap:</strong> A HashMap stores values under keys so a key can find its value quickly.<br>It works like a labeled set of mailboxes where each name points to one box.</li><li><strong>Cache:</strong> A cache keeps recently useful data nearby so it can be reused quickly.<br>A browser saves page files locally so it does not need to download them again.</li><li><strong>LFU:</strong> LFU means Least Frequently Used: a full cache removes the item requested the fewest times.<br>A library could free shelf space by removing the book borrowed least often.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: capacity=2; put A, put B, get A, put C
+Output: B is evicted as the least frequently used entry</code></pre></section>
       <p class="complexity">Time: O(1) average get and put; Space: O(n)</p>
       <pre><code>// Time: O(1) average get and put; Space: O(n)
 package com.practice.collections;
@@ -130,7 +141,8 @@ public class LfuCache&lt;K, V&gt; {
     </article>
     <article class="problem" id="problem-4">
       <h2><span class="problem-number">4.</span> Custom HashMap Key</h2>
-      <p class="statement">Create an <code>Employee</code> class to be used as a <code>HashMap</code> key, properly overriding <code>equals()</code> and <code>hashCode()</code>.</p>
+      <p class="statement">Create an <code>Employee</code> class to be used as a <code>HashMap</code> key, properly overriding <code>equals()</code> and <code>hashCode()</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Create an Employee class to be used as a HashMap key, properly overriding equals() and hashCode().</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>HashMap:</strong> A HashMap stores values under keys so a key can find its value quickly.<br>It works like a labeled set of mailboxes where each name points to one box.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: store Employee(7, &quot;Mia&quot;), look up a new Employee(7, &quot;Mia&quot;)
+Output: the stored value is found</code></pre></section>
       <p class="complexity">Time: O(1) average lookup; Space: O(n)</p>
       <pre><code>// Time: O(1) average lookup; Space: O(n)
 package com.practice.collections;
@@ -148,7 +160,8 @@ public record Employee(int id, String name) {
     </article>
     <article class="problem" id="problem-5">
       <h2><span class="problem-number">5.</span> Sort Map by Value</h2>
-      <p class="statement">Write a method to sort a <code>HashMap&lt;String, Integer&gt;</code> by its values in ascending and descending order.</p>
+      <p class="statement">Write a method to sort a <code>HashMap&lt;String, Integer&gt;</code> by its values in ascending and descending order.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Write a method to sort a HashMap&lt;String, Integer&gt; by its values in ascending and descending order.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>HashMap:</strong> A HashMap stores values under keys so a key can find its value quickly.<br>It works like a labeled set of mailboxes where each name points to one box.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: {&quot;pear&quot;:2, &quot;apple&quot;:5, &quot;plum&quot;:1}
+Output ascending: {&quot;plum&quot;:1, &quot;pear&quot;:2, &quot;apple&quot;:5}</code></pre></section>
       <p class="complexity">Time: O(n log n); Space: O(n)</p>
       <pre><code>// Time: O(n log n); Space: O(n)
 package com.practice.collections;
@@ -171,7 +184,8 @@ public class SortMapByValue {
     </article>
     <article class="problem" id="problem-6">
       <h2><span class="problem-number">6.</span> Sort Objects with Comparable &amp; Comparator</h2>
-      <p class="statement">Sort a list of <code>Student</code> objects by GPA descending, then by Name ascending.</p>
+      <p class="statement">Sort a list of <code>Student</code> objects by GPA descending, then by Name ascending.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Sort a list of Student objects by GPA descending, then by Name ascending.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Comparable:</strong> Comparable lets a class define its natural sorting order.<br>A student record can define its usual order by student number.</li><li><strong>Comparator:</strong> A Comparator is a separate rule for sorting objects.<br>A teacher can sort the same students by name today and by grade tomorrow.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: students (&quot;Bo&quot;, 3.5), (&quot;Ana&quot;, 3.9), (&quot;Cy&quot;, 3.9)
+Output: Ana, Cy, Bo</code></pre></section>
       <p class="complexity">Time: O(n log n); Space: O(n)</p>
       <pre><code>// Time: O(n log n); Space: O(n)
 package com.practice.collections;
@@ -192,7 +206,8 @@ public record Student(String name, double gpa) implements Comparable&lt;Student&
     </article>
     <article class="problem" id="problem-7">
       <h2><span class="problem-number">7.</span> Find Intersection &amp; Union</h2>
-      <p class="statement">Given two <code>List&lt;Integer&gt;</code>, find their intersection and union using <code>Set</code> operations.</p>
+      <p class="statement">Given two <code>List&lt;Integer&gt;</code>, find their intersection and union using <code>Set</code> operations.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Given two List&lt;Integer&gt;, find their intersection and union using Set operations.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [1,2,3] and [2,3,4]
+Output: intersection=[2,3], union=[1,2,3,4]</code></pre></section>
       <p class="complexity">Time: O(n + m); Space: O(n + m)</p>
       <pre><code>// Time: O(n + m); Space: O(n + m)
 package com.practice.collections;
@@ -215,7 +230,8 @@ public class SetOperations {
     </article>
     <article class="problem" id="problem-8">
       <h2><span class="problem-number">8.</span> Detect Anagrams</h2>
-      <p class="statement">Group a list of strings into anagram groups using <code>Map&lt;String, List&lt;String&gt;&gt;</code>.</p>
+      <p class="statement">Group a list of strings into anagram groups using <code>Map&lt;String, List&lt;String&gt;&gt;</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Group a list of strings into anagram groups using Map&lt;String, List&lt;String&gt;&gt;.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Anagram:</strong> Anagrams are words made from the same letters in a different order.<br>&quot;listen&quot; and &quot;silent&quot; are an everyday example.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [&quot;eat&quot;, &quot;tea&quot;, &quot;tan&quot;, &quot;ate&quot;]
+Output groups: [eat, tea, ate], [tan]</code></pre></section>
       <p class="complexity">Time: O(n k log k), k is word length; Space: O(n k)</p>
       <pre><code>// Time: O(n k log k), k is word length; Space: O(n k)
 package com.practice.collections;
@@ -236,7 +252,8 @@ public class AnagramGroups {
     </article>
     <article class="problem" id="problem-9">
       <h2><span class="problem-number">9.</span> Fail-Fast vs Fail-Safe</h2>
-      <p class="statement">Write a program demonstrating <code>ConcurrentModificationException</code> on an <code>ArrayList</code> and resolve it using <code>Iterator.remove()</code> or <code>CopyOnWriteArrayList</code>.</p>
+      <p class="statement">Write a program demonstrating <code>ConcurrentModificationException</code> on an <code>ArrayList</code> and resolve it using <code>Iterator.remove()</code> or <code>CopyOnWriteArrayList</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Write a program demonstrating ConcurrentModificationException on an ArrayList and resolve it using Iterator.remove() or CopyOnWriteArrayList.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Fail-Fast:</strong> Fail-fast iteration reports unexpected changes to a collection while it is being traversed.<br>It is like a librarian stopping a count when someone rearranges the shelf midway.</li><li><strong>Fail-Safe:</strong> Fail-safe iteration works on a snapshot or safe concurrent structure while changes happen.<br>It is like checking a copied inventory list while the live shelf is being updated.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: remove items while iterating an ArrayList
+Output: direct structural change may throw ConcurrentModificationException; Iterator.remove succeeds</code></pre></section>
       <p class="complexity">Time: O(n); Space: O(n) for the fail-safe copy</p>
       <pre><code>// Time: O(n); Space: O(n) for the fail-safe copy
 package com.practice.collections;
@@ -267,7 +284,8 @@ public class FailFastAndSafe {
     </article>
     <article class="problem" id="problem-10">
       <h2><span class="problem-number">10.</span> Convert Array to List &amp; Vice Versa</h2>
-      <p class="statement">Demonstrate pitfalls of <code>Arrays.asList()</code> (fixed size) vs <code>List.of()</code> (immutable) vs <code>new ArrayList&lt;&gt;()</code>.</p>
+      <p class="statement">Demonstrate pitfalls of <code>Arrays.asList()</code> (fixed size) vs <code>List.of()</code> (immutable) vs <code>new ArrayList&lt;&gt;()</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Demonstrate pitfalls of Arrays.asList() (fixed size) vs List.of() (immutable) vs new ArrayList&lt;&gt;().</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: Arrays.asList(1,2), List.of(1,2), new ArrayList&lt;&gt;(...)
+Output: fixed-size, immutable, and resizable lists respectively</code></pre></section>
       <p class="complexity">Time: O(n); Space: O(n)</p>
       <pre><code>// Time: O(n); Space: O(n)
 package com.practice.collections;
@@ -292,7 +310,8 @@ public class ArrayListConversions {
     </article>
     <article class="problem" id="problem-11">
       <h2><span class="problem-number">11.</span> Reverse a LinkedList In-Place</h2>
-      <p class="statement">Reverse a <code>LinkedList</code> (or custom singly linked list) iteratively and recursively.</p>
+      <p class="statement">Reverse a <code>LinkedList</code> (or custom singly linked list) iteratively and recursively.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Reverse a LinkedList (or custom singly linked list) iteratively and recursively.</p><h3>Real-life example</h3><p>A train of connected cars can be reordered by changing which car points to the next.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>LinkedList:</strong> A LinkedList stores items as connected nodes, each pointing to another node.<br>It is like a chain where each link leads to the next one.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: 1 -&gt; 2 -&gt; 3
+Output: 3 -&gt; 2 -&gt; 1</code></pre></section>
       <p class="complexity">Time: O(n); Space: O(1) iterative, O(n) recursive</p>
       <pre><code>// Time: O(n); Space: O(1) iterative, O(n) recursive
 package com.practice.collections;
@@ -328,7 +347,8 @@ public class ReverseLinkedList {
     </article>
     <article class="problem" id="problem-12">
       <h2><span class="problem-number">12.</span> Find Kth Largest Element</h2>
-      <p class="statement">Find the Kth largest element in an unsorted array using a <code>PriorityQueue</code> (Min-Heap).</p>
+      <p class="statement">Find the Kth largest element in an unsorted array using a <code>PriorityQueue</code> (Min-Heap).</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Find the Kth largest element in an unsorted array using a PriorityQueue (Min-Heap).</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>PriorityQueue:</strong> A PriorityQueue returns the item with the highest priority before lower-priority items.<br>An emergency room sees the most urgent patient first.</li><li><strong>Kth Largest:</strong> The kth largest item is the item in position k after sorting from largest to smallest.<br>In a race, the second-largest score is the runner-up score.</li><li><strong>Heap:</strong> A heap is a tree-shaped structure that keeps the highest- or lowest-priority item easy to reach.<br>A to-do list can keep its most urgent task at the top.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [3,2,1,5,6,4], k=2
+Output: 5</code></pre></section>
       <p class="complexity">Time: O(n log k); Space: O(k)</p>
       <pre><code>// Time: O(n log k); Space: O(k)
 package com.practice.collections;
@@ -349,7 +369,8 @@ public class KthLargest {
     </article>
     <article class="problem" id="problem-13">
       <h2><span class="problem-number">13.</span> Top K Frequent Elements</h2>
-      <p class="statement">Return the k most frequent elements from an integer array using a <code>HashMap</code> and <code>PriorityQueue</code>.</p>
+      <p class="statement">Return the k most frequent elements from an integer array using a <code>HashMap</code> and <code>PriorityQueue</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Return the k most frequent elements from an integer array using a HashMap and PriorityQueue.</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>PriorityQueue:</strong> A PriorityQueue returns the item with the highest priority before lower-priority items.<br>An emergency room sees the most urgent patient first.</li><li><strong>HashMap:</strong> A HashMap stores values under keys so a key can find its value quickly.<br>It works like a labeled set of mailboxes where each name points to one box.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [1,1,1,2,2,3], k=2
+Output: [1,2]</code></pre></section>
       <p class="complexity">Time: O(n log k); Space: O(n)</p>
       <pre><code>// Time: O(n log k); Space: O(n)
 package com.practice.collections;
@@ -374,7 +395,8 @@ public class TopKFrequent {
     </article>
     <article class="problem" id="problem-14">
       <h2><span class="problem-number">14.</span> Merge K Sorted Lists</h2>
-      <p class="statement">Merge K sorted <code>List&lt;Integer&gt;</code> into one sorted list using a <code>PriorityQueue</code>.</p>
+      <p class="statement">Merge K sorted <code>List&lt;Integer&gt;</code> into one sorted list using a <code>PriorityQueue</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Merge K sorted List&lt;Integer&gt; into one sorted list using a PriorityQueue.</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>PriorityQueue:</strong> A PriorityQueue returns the item with the highest priority before lower-priority items.<br>An emergency room sees the most urgent patient first.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [[1,4,7],[2,5],[3,6]]
+Output: [1,2,3,4,5,6,7]</code></pre></section>
       <p class="complexity">Time: O(N log k), N is total elements; Space: O(k)</p>
       <pre><code>// Time: O(N log k), N is total elements; Space: O(k)
 package com.practice.collections;
@@ -402,7 +424,8 @@ public class MergeKSortedLists {
     </article>
     <article class="problem" id="problem-15">
       <h2><span class="problem-number">15.</span> Remove Duplicates Preserving Order</h2>
-      <p class="statement">Remove duplicates from an <code>ArrayList</code> while keeping the original insertion order.</p>
+      <p class="statement">Remove duplicates from an <code>ArrayList</code> while keeping the original insertion order.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Remove duplicates from an ArrayList while keeping the original insertion order.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [&quot;red&quot;, &quot;blue&quot;, &quot;red&quot;, &quot;green&quot;]
+Output: [&quot;red&quot;, &quot;blue&quot;, &quot;green&quot;]</code></pre></section>
       <p class="complexity">Time: O(n); Space: O(n)</p>
       <pre><code>// Time: O(n); Space: O(n)
 package com.practice.collections;
@@ -418,7 +441,8 @@ public class UniquePreservingOrder {
     </article>
     <article class="problem" id="problem-16">
       <h2><span class="problem-number">16.</span> Rotate List</h2>
-      <p class="statement">Rotate elements in a <code>List</code> to the right by <code>k</code> positions using <code>Collections.rotate()</code>.</p>
+      <p class="statement">Rotate elements in a <code>List</code> to the right by <code>k</code> positions using <code>Collections.rotate()</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Rotate elements in a List to the right by k positions using Collections.rotate().</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [1,2,3,4], rotate right by 1
+Output: [4,1,2,3]</code></pre></section>
       <p class="complexity">Time: O(n); Space: O(1)</p>
       <pre><code>// Time: O(n); Space: O(1)
 package com.practice.collections;
@@ -434,7 +458,8 @@ public class RotateList {
     </article>
     <article class="problem" id="problem-17">
       <h2><span class="problem-number">17.</span> Frequency Counter with merge()</h2>
-      <p class="statement">Count word occurrences in a text using <code>Map.merge()</code> instead of <code>containsKey()</code>.</p>
+      <p class="statement">Count word occurrences in a text using <code>Map.merge()</code> instead of <code>containsKey()</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Count word occurrences in a text using Map.merge() instead of containsKey().</p><h3>Real-life example</h3><p>A shop totals receipts and counts how often each product is sold.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: &quot;tea coffee tea&quot;
+Output: {tea=2, coffee=1}</code></pre></section>
       <p class="complexity">Time: O(n); Space: O(u), u is unique words</p>
       <pre><code>// Time: O(n); Space: O(u), u is unique words
 package com.practice.collections;
@@ -453,7 +478,8 @@ public class FrequencyCounter {
     </article>
     <article class="problem" id="problem-18">
       <h2><span class="problem-number">18.</span> Range Queries with TreeMap</h2>
-      <p class="statement">Store timestamps and values in a <code>TreeMap</code> and query entries within a given range using <code>subMap()</code>, <code>floorEntry()</code>, and <code>ceilingEntry()</code>.</p>
+      <p class="statement">Store timestamps and values in a <code>TreeMap</code> and query entries within a given range using <code>subMap()</code>, <code>floorEntry()</code>, and <code>ceilingEntry()</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Store timestamps and values in a TreeMap and query entries within a given range using subMap(), floorEntry(), and ceilingEntry().</p><h3>Real-life example</h3><p>A map or family chart helps follow connections and find a route between places.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>TreeMap:</strong> A TreeMap keeps keys sorted and supports queries near a chosen key.<br>A calendar ordered by date can quickly show the nearest earlier or later appointment.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: timestamps {10:A, 20:B, 30:C}, range [15,30]
+Output: {20:B, 30:C}</code></pre></section>
       <p class="complexity">Time: O(log n + k) for subMap output, O(log n) for floor and ceiling; Space: O(k)</p>
       <pre><code>// Time: O(log n + k) for subMap output, O(log n) for floor and ceiling; Space: O(k)
 package com.practice.collections;
@@ -480,7 +506,8 @@ public class TimeRangeQueries {
     </article>
     <article class="problem" id="problem-19">
       <h2><span class="problem-number">19.</span> NavigableSet Operations</h2>
-      <p class="statement">Use <code>TreeSet</code> to find the nearest lower and higher numbers for a given target.</p>
+      <p class="statement">Use <code>TreeSet</code> to find the nearest lower and higher numbers for a given target.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Use TreeSet to find the nearest lower and higher numbers for a given target.</p><h3>Real-life example</h3><p>A map or family chart helps follow connections and find a route between places.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>NavigableSet:</strong> A NavigableSet keeps unique values in sorted order and can find neighbors around a value.<br>A thermostat can find the nearest supported temperature setting.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: set=[1,3,5], target=4
+Output: lower=3, higher=5</code></pre></section>
       <p class="complexity">Time: O(log n) per lookup; Space: O(n)</p>
       <pre><code>// Time: O(log n) per lookup; Space: O(n)
 package com.practice.collections;
@@ -500,7 +527,8 @@ public class NearestNumbers {
     </article>
     <article class="problem" id="problem-20">
       <h2><span class="problem-number">20.</span> Bidirectional Map</h2>
-      <p class="statement">Implement a simple <code>BiMap</code> allowing O(1) lookup by both key and value.</p>
+      <p class="statement">Implement a simple <code>BiMap</code> allowing O(1) lookup by both key and value.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Implement a simple BiMap allowing O(1) lookup by both key and value.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>BiMap:</strong> A bidirectional map lets you look up from key to value and from value back to key.<br>A country-code list lets you find a country from its code or a code from its country.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: put(&quot;A&quot;,1), put(&quot;B&quot;,2), find key for value 2
+Output: &quot;B&quot;</code></pre></section>
       <p class="complexity">Time: O(1) average get and put; Space: O(n)</p>
       <pre><code>// Time: O(1) average get and put; Space: O(n)
 package com.practice.collections;
@@ -524,16 +552,23 @@ public class BiMap&lt;K, V&gt; {
     </article>
     <article class="problem" id="problem-21">
       <h2><span class="problem-number">21.</span> Deep Copy vs Shallow Copy</h2>
-      <p class="statement">Demonstrate the difference between cloning a <code>List</code> of mutable objects (shallow) vs deep copying each element.</p>
+      <p class="statement">Demonstrate the difference between cloning a <code>List</code> of mutable objects (shallow) vs deep copying each element.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Demonstrate the difference between cloning a List of mutable objects (shallow) vs deep copying each element.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Shallow Copy:</strong> A shallow copy duplicates the list but keeps references to the same inner objects.<br>It is like making a second contact list that still points to the same phone records.</li><li><strong>Deep Copy:</strong> A deep copy duplicates the list and the mutable objects inside it.<br>It is like photocopying both a folder and every document in that folder.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: list=[MutableValue(1)]; shallow-copy and deep-copy it; set original value to 9
+Output: shallow copy sees 9; deep copy keeps 1</code></pre></section>
       <p class="complexity">Time: O(n); Space: O(n)</p>
       <pre><code>// Time: O(n); Space: O(n)
 package com.practice.collections;
 
 import java.util.*;
 
-record MutableValue(int value) {}
-
 public class DeepAndShallowCopy {
+    static class MutableValue {
+        private int value;
+
+        MutableValue(int value) { this.value = value; }
+        int value() { return value; }
+        void setValue(int value) { this.value = value; }
+    }
+
     public static &lt;T&gt; List&lt;T&gt; shallowCopy(List&lt;T&gt; source) {
         return new ArrayList&lt;&gt;(source);
     }
@@ -547,7 +582,8 @@ public class DeepAndShallowCopy {
     </article>
     <article class="problem" id="problem-22">
       <h2><span class="problem-number">22.</span> Unmodifiable View vs Immutable Copy</h2>
-      <p class="statement">Show how modifying the backing list affects <code>Collections.unmodifiableList()</code> compared to <code>List.copyOf()</code>.</p>
+      <p class="statement">Show how modifying the backing list affects <code>Collections.unmodifiableList()</code> compared to <code>List.copyOf()</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Show how modifying the backing list affects Collections.unmodifiableList() compared to List.copyOf().</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Unmodifiable View:</strong> An unmodifiable view blocks edits through that view but still reflects changes to its original list.<br>It is like a read-only window onto a notice board that someone else can update.</li><li><strong>Immutable Copy:</strong> An immutable copy cannot be changed and does not reflect later edits to its source.<br>It is like printing a notice and keeping the paper after the board changes.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: backing list [&quot;A&quot;], create both views, then append &quot;B&quot;
+Output: unmodifiable view shows [A,B]; immutable copy remains [A]</code></pre></section>
       <p class="complexity">Time: O(n) copy; O(1) view creation; Space: O(n) for copy</p>
       <pre><code>// Time: O(n) copy; O(1) view creation; Space: O(n) for copy
 package com.practice.collections;
@@ -568,7 +604,8 @@ public class UnmodifiableViewDemo {
     </article>
     <article class="problem" id="problem-23">
       <h2><span class="problem-number">23.</span> Custom PriorityQueue Comparator</h2>
-      <p class="statement">Create a Task Scheduler queue prioritizing high-urgency tasks, breaking ties by earliest timestamp.</p>
+      <p class="statement">Create a Task Scheduler queue prioritizing high-urgency tasks, breaking ties by earliest timestamp.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Create a Task Scheduler queue prioritizing high-urgency tasks, breaking ties by earliest timestamp.</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>PriorityQueue:</strong> A PriorityQueue returns the item with the highest priority before lower-priority items.<br>An emergency room sees the most urgent patient first.</li><li><strong>Comparator:</strong> A Comparator is a separate rule for sorting objects.<br>A teacher can sort the same students by name today and by grade tomorrow.</li><li><strong>Queue:</strong> A queue processes items in the order they arrive.<br>A line at a ticket counter serves the person who arrived first.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: tasks low@10, high@20, high@15
+Output priority order: high@15, high@20, low@10</code></pre></section>
       <p class="complexity">Time: O(log n) offer and poll; Space: O(n)</p>
       <pre><code>// Time: O(log n) offer and poll; Space: O(n)
 package com.practice.collections;
@@ -587,7 +624,8 @@ public class TaskPriorityQueue {
     </article>
     <article class="problem" id="problem-24">
       <h2><span class="problem-number">24.</span> Find First Non-Repeating Element</h2>
-      <p class="statement">Given an array, find the first element that appears only once using <code>LinkedHashMap</code>.</p>
+      <p class="statement">Given an array, find the first element that appears only once using <code>LinkedHashMap</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Given an array, find the first element that appears only once using LinkedHashMap.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>LinkedHashMap:</strong> A LinkedHashMap stores key-value pairs and remembers their order.<br>It is like a notebook that keeps entries in the order you wrote them.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [4,5,1,2,1,4]
+Output: 5</code></pre></section>
       <p class="complexity">Time: O(n); Space: O(n)</p>
       <pre><code>// Time: O(n); Space: O(n)
 package com.practice.collections;
@@ -607,7 +645,8 @@ public class FirstUnique {
     </article>
     <article class="problem" id="problem-25">
       <h2><span class="problem-number">25.</span> Check Sublist/Subset</h2>
-      <p class="statement">Efficiently check if one list is a subset of another using <code>HashSet</code>.</p>
+      <p class="statement">Efficiently check if one list is a subset of another using <code>HashSet</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Efficiently check if one list is a subset of another using HashSet.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: candidate [1,2], source [1,2,3]
+Output: true</code></pre></section>
       <p class="complexity">Time: O(n + m); Space: O(n)</p>
       <pre><code>// Time: O(n + m); Space: O(n)
 package com.practice.collections;
@@ -622,7 +661,8 @@ public class SubsetCheck {
     </article>
     <article class="problem" id="problem-26">
       <h2><span class="problem-number">26.</span> Partition List into Chunks</h2>
-      <p class="statement">Write a utility method that splits a <code>List&lt;T&gt;</code> into sublists of a fixed size <code>N</code>.</p>
+      <p class="statement">Write a utility method that splits a <code>List&lt;T&gt;</code> into sublists of a fixed size <code>N</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Write a utility method that splits a List&lt;T&gt; into sublists of a fixed size N.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [1,2,3,4,5], chunk size=2
+Output: [[1,2],[3,4],[5]]</code></pre></section>
       <p class="complexity">Time: O(n); Space: O(n)</p>
       <pre><code>// Time: O(n); Space: O(n)
 package com.practice.collections;
@@ -642,7 +682,8 @@ public class PartitionList {
     </article>
     <article class="problem" id="problem-27">
       <h2><span class="problem-number">27.</span> Swap Keys and Values in Map</h2>
-      <p class="statement">Invert a <code>Map&lt;K, V&gt;</code> into a <code>Map&lt;V, List&lt;K&gt;&gt;</code> handling duplicate values properly.</p>
+      <p class="statement">Invert a <code>Map&lt;K, V&gt;</code> into a <code>Map&lt;V, List&lt;K&gt;&gt;</code> handling duplicate values properly.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Invert a Map&lt;K, V&gt; into a Map&lt;V, List&lt;K&gt;&gt; handling duplicate values properly.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: {&quot;Ana&quot;:1, &quot;Bo&quot;:1, &quot;Cy&quot;:2}
+Output: {1=[&quot;Ana&quot;,&quot;Bo&quot;], 2=[&quot;Cy&quot;]}</code></pre></section>
       <p class="complexity">Time: O(n); Space: O(n)</p>
       <pre><code>// Time: O(n); Space: O(n)
 package com.practice.collections;
@@ -661,7 +702,8 @@ public class InvertMap {
     </article>
     <article class="problem" id="problem-28">
       <h2><span class="problem-number">28.</span> Remove Elements Matching Predicate</h2>
-      <p class="statement">Safely remove all null or empty strings from a <code>List</code> using <code>removeIf()</code>.</p>
+      <p class="statement">Safely remove all null or empty strings from a <code>List</code> using <code>removeIf()</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Safely remove all null or empty strings from a List using removeIf().</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [&quot;&quot;, &quot;Java&quot;, null, &quot; &quot;]
+Output: [&quot;Java&quot;, &quot; &quot;]</code></pre></section>
       <p class="complexity">Time: O(n); Space: O(1)</p>
       <pre><code>// Time: O(n); Space: O(1)
 package com.practice.collections;
@@ -676,7 +718,8 @@ public class RemoveMatching {
     </article>
     <article class="problem" id="problem-29">
       <h2><span class="problem-number">29.</span> EnumMap &amp; EnumSet Demo</h2>
-      <p class="statement">Model days of the week and schedules using <code>EnumMap</code> and <code>EnumSet</code> for memory/performance efficiency.</p>
+      <p class="statement">Model days of the week and schedules using <code>EnumMap</code> and <code>EnumSet</code> for memory/performance efficiency.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Model days of the week and schedules using EnumMap and EnumSet for memory/performance efficiency.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>EnumMap:</strong> An EnumMap stores values under a fixed set of enum keys efficiently.<br>A weekly schedule can use day names as its keys.</li><li><strong>EnumSet:</strong> An EnumSet stores a group of enum values efficiently.<br>A calendar can use it to mark which days are workdays.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: Tuesday has class, Monday is workday
+Output: Tuesday -&gt; class; workDays contains Monday</code></pre></section>
       <p class="complexity">Time: O(1) operations; Space: O(days of week)</p>
       <pre><code>// Time: O(1) operations; Space: O(days of week)
 package com.practice.collections;
@@ -696,7 +739,8 @@ public class ScheduleDemo {
     </article>
     <article class="problem" id="problem-30">
       <h2><span class="problem-number">30.</span> Flatten Nested Maps</h2>
-      <p class="statement">Given a <code>Map&lt;String, Object&gt;</code> containing nested maps, flatten it into a single map with dot-separated keys (e.g., <code>"user.address.city"</code>).</p>
+      <p class="statement">Given a <code>Map&lt;String, Object&gt;</code> containing nested maps, flatten it into a single map with dot-separated keys (e.g., <code>"user.address.city"</code>).</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Given a Map&lt;String, Object&gt; containing nested maps, flatten it into a single map with dot-separated keys (e.g., &quot;user.address.city&quot;).</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: {&quot;user&quot;: {&quot;address&quot;: {&quot;city&quot;:&quot;Oslo&quot;}}}
+Output: {&quot;user.address.city&quot;:&quot;Oslo&quot;}</code></pre></section>
       <p class="complexity">Time: O(n) entries; Space: O(n + depth)</p>
       <pre><code>// Time: O(n) entries; Space: O(n + depth)
 package com.practice.collections;

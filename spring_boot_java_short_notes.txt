@@ -1,0 +1,140 @@
+================================================================
+SPRING BOOT & JAVA SHORT NOTES (50-100 CHARS PER ANSWER)
+================================================================
+
+1. TRANSACTION MANAGEMENT & PROPAGATION (SPRING)
+------------------------------------------------
+1. What does @Transactional do under the hood?
+   Uses AOP proxies to open, commit, or roll back a DB transaction around a method call.
+
+2. Which exception types trigger rollback by default?
+   Unchecked (RuntimeException and Error); checked exceptions commit unless specified.
+
+3. Why does self-invocation break @Transactional?
+   Calling a method via 'this' bypasses the Spring AOP proxy, so no transaction starts.
+
+4. What is Propagation.REQUIRED (default)?
+   Joins the existing transaction if present, or creates a new one if none exists.
+
+5. What is Propagation.REQUIRES_NEW?
+   Always suspends any active transaction and starts a completely independent new one.
+
+6. What is Propagation.NESTED?
+   Creates a DB savepoint inside an active transaction, allowing partial rollbacks.
+
+7. What is Propagation.MANDATORY?
+   Joins an active transaction; throws an exception if no transaction currently exists.
+
+8. What is Propagation.NEVER?
+   Executes non-transactionally; throws an exception if an active transaction exists.
+
+9. What does readOnly = true optimize?
+   Signals Hibernate/DB to skip dirty checking and optimize read queries where possible.
+
+
+2. SPRING BOOT ANNOTATIONS
+--------------------------
+1. @SpringBootApplication
+   Combines @Configuration, @EnableAutoConfiguration, and @ComponentScan.
+
+2. @RestController
+   Combines @Controller and @ResponseBody to return serialized JSON/XML directly.
+
+3. @Autowired vs. Constructor Injection
+   Constructor injection is preferred for immutability, required deps, and easier testing.
+
+4. @Qualifier
+   Resolves ambiguity when multiple beans of the same type exist in the context.
+
+5. @Primary
+   Marks a default bean to inject when multiple candidates match without @Qualifier.
+
+6. @ConfigurationProperties
+   Binds external properties with a common prefix directly onto a typed Java object.
+
+7. @ControllerAdvice / @RestControllerAdvice
+   Centralizes exception handling across all controllers in a Spring Boot application.
+
+8. @ConditionalOnProperty
+   Registers a bean only when a specified configuration property matches a given value.
+
+9. @EventListener
+   Subscribes a method to listen and react to published Spring application events.
+
+
+3. JAVA KEYWORDS
+----------------
+1. final
+   Prevents reassignment on variables, overriding on methods, and inheritance on classes.
+
+2. static
+   Binds a field, method, or block to the class itself rather than any object instance.
+
+3. volatile
+   Ensures variable reads/writes go straight to main memory, guaranteeing visibility.
+
+4. transient
+   Marks a field to be skipped during standard Java object serialization.
+
+5. synchronized
+   Locks a method or block so only one thread executes it at a time using a monitor.
+
+6. default (in interfaces)
+   Allows interfaces to define concrete methods without breaking existing implementations.
+
+7. sealed / permits
+   Restricts which specific classes or interfaces are allowed to extend or implement a type.
+
+8. super vs. this
+   'this' references the current instance; 'super' accesses the immediate parent class.
+
+
+4. CORE JAVA CONCEPTS
+---------------------
+1. equals() and hashCode() contract
+   Equal objects must return the same hashCode; unequal ones may still collide.
+
+2. Checked vs. Unchecked Exceptions
+   Checked must be handled at compile time; unchecked extend RuntimeException at runtime.
+
+3. Fail-Fast vs. Fail-Safe Iterators
+   Fail-fast throws ConcurrentModificationException; fail-safe iterates over a snapshot copy.
+
+4. String Pool & Immutability
+   Interned string literals share heap memory; immutability makes them thread-safe and cacheable.
+
+5. Pass-by-Value in Java
+   Java always passes by value: copies of primitives or copies of object references.
+
+6. Composition over Inheritance
+   Builds flexible has-a relationships at runtime instead of rigid is-a hierarchies.
+
+7. Memory Leak in Java
+   Occurs when unused objects stay strongly referenced, preventing GC from reclaiming them.
+
+8. Functional Interface
+   An interface with exactly one abstract method, usable as a lambda or method reference.
+
+
+5. JAVA 17 CONCEPTS
+-------------------
+1. Sealed Classes
+   Explicitly control class hierarchies using sealed, permits, final, or non-sealed.
+
+2. Records
+   Concise immutable data carriers auto-generating constructor, getters, equals, hashCode.
+
+3. Pattern Matching for instanceof
+   Tests a type and binds a scoped variable in one step, removing redundant casting.
+
+4. Text Blocks (""")
+   Multi-line string literals that preserve formatting and avoid heavy escape characters.
+
+5. Switch Expressions
+   Return values directly from switch using arrow (->) syntax with no fall-through.
+
+6. Helpful NullPointerException
+   JVM points out the exact null variable or method call inside a chained expression.
+
+7. Strong Encapsulation of JDK Internals
+   Blocks illegal reflective access to internal sun.* / jdk.* APIs by default.

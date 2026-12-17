@@ -1,0 +1,107 @@
+================================================================
+JAVA & SPRING BOOT GAP-FILLER SHORT NOTES (50-100 CHARS)
+================================================================
+
+1. SPRING BEAN LIFECYCLE & SCOPES
+--------------------------------
+1. Singleton vs. Prototype scope
+   Singleton shares one bean per container; prototype creates a new instance on every request.
+
+2. @PostConstruct and @PreDestroy
+   Run setup logic after dependency injection and cleanup logic before the bean is destroyed.
+
+3. Circular dependency pitfall
+   Occurs when A needs B and B needs A; fix using constructor refactoring, @Lazy, or events.
+
+4. Request vs. Session scope
+   Request creates one bean per HTTP call; session lives for a single user's HTTP session.
+
+
+2. EXCEPTION HANDLING & VALIDATION (SPRING)
+-------------------------------------------
+1. @ExceptionHandler
+   Handles specific exceptions inside a controller or globally inside @RestControllerAdvice.
+
+2. @RestControllerAdvice
+   Intercepts exceptions across all controllers to return unified JSON error responses.
+
+3. @Valid vs. @Validated
+   @Valid triggers standard JSR-380 bean validation; @Validated adds Spring validation groups.
+
+4. ResponseEntityExceptionHandler
+   Base class for customizing Spring MVC exception responses with proper HTTP status codes.
+
+
+3. AUTO-CONFIGURATION & PROFILES
+--------------------------------
+1. @ConditionalOnMissingBean
+   Registers a default auto-configured bean only if the user has not already defined one.
+
+2. Spring Profiles (@Profile)
+   Activates specific beans or YAML configs per environment (dev, qa, prod).
+
+3. Spring Boot Actuator
+   Exposes production endpoints like /health, /metrics, and /info for app monitoring.
+
+4. Externalized Configuration
+   Overrides properties via env vars, CLI args, or application-{profile}.yml files.
+
+
+4. JPA / HIBERNATE & LOCKING
+----------------------------
+1. Lazy vs. Eager loading
+   Lazy fetches child entities on access; eager fetches them immediately in the initial query.
+
+2. N+1 query problem
+   Fetching N parent rows triggers N extra queries for children; fix with JOIN FETCH or EntityGraph.
+
+3. Optimistic locking (@Version)
+   Detects concurrent updates via a version column without holding database row locks.
+
+4. Pessimistic locking
+   Locks database rows during a transaction to block other transactions from modifying them.
+
+
+5. CONCURRENCY PRACTICALS
+-------------------------
+1. Deadlock vs. Livelock
+   Deadlock threads block forever waiting on locks; livelock threads stay active retrying endlessly.
+
+2. Starvation
+   A thread never gets CPU or lock access because higher-priority threads hog resources.
+
+3. Bounded vs. Unbounded queues in ExecutorService
+   Bounded queues prevent OOM under load; unbounded queues can exhaust heap memory silently.
+
+4. CompletableFuture error handling
+   Use exceptionally() for fallbacks or handle() to process both results and exceptions.
+
+
+6. JVM, GARBAGE COLLECTION & MEMORY LEAKS
+-----------------------------------------
+1. Strong vs. Weak references
+   Strong prevents GC; weak is reclaimed on the next GC cycle once no strong refs remain.
+
+2. Soft vs. Phantom references
+   Soft clears only under memory pressure (caches); phantom tracks post-finalization cleanup.
+
+3. Common Java memory leak sources
+   Static collections, unclosed streams/connections, listeners, and unremoved ThreadLocal values.
+
+4. Minor GC vs. Major/Full GC
+   Minor GC cleans the Young Gen quickly; Full GC cleans the whole Heap with longer pauses.
+
+
+7. CODING INTERVIEW EDGE CASES CHECKLIST
+----------------------------------------
+1. Null and empty inputs
+   Always guard against null, empty strings, empty arrays, and single-element inputs first.
+
+2. Integer overflow
+   Watch out for (low + high) / 2 or sums exceeding Integer.MAX_VALUE; use low + (high - low) / 2.
+
+3. Duplicate values
+   Verify whether duplicates are allowed, skipped, or change sorting/window/HashSet logic.
+
+4. Mutating inputs / references
+   Check if modifying input collections in-place is allowed or if a defensive copy is needed.

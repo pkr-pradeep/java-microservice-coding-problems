@@ -19,7 +19,15 @@ h1 { margin:0; font-size:clamp(1.8rem,5vw,2.5rem); line-height:1.2; }
 pre { margin:0; padding:16px; border:1px solid var(--border); border-radius:8px; background:var(--code); overflow-x:auto; }
 code { font:0.88rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; }
 .note { color:var(--muted); font-size:.9rem; }
-</style>
+
+    .learning-notes { margin: 14px 0 18px; padding: 14px 16px; border-left: 3px solid var(--accent); border-radius: 6px; background: #f7f8fa; }
+    .learning-notes h3 { margin: 0 0 5px; font-size: .98rem; }
+    .learning-notes p { margin: 5px 0; }
+    .term-list { margin: 5px 0 0; padding-left: 20px; }
+    .term-list li { margin: 5px 0; }
+    .sample-io { margin: 10px 0 0; padding: 12px; border: 1px solid var(--border); border-radius: 7px; background: #f1f3f6; color: var(--text); overflow-x: auto; font: .9rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; }
+    .sample-label { font-weight: 700; }
+  </style>
 </head>
 <body>
 <main>
@@ -30,7 +38,8 @@ code { font:0.88rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; }
 <section aria-label="Problems">
 <article class="problem">
 <h2>1. Basic Type Pattern with instanceof</h2>
-<p>Basic Type Pattern with instanceof: Write a method that takes an Object and uses pattern matching with instanceof to return its length if it&#x27;s a String, or -1 otherwise.</p>
+<p>Basic Type Pattern with instanceof: Write a method that takes an Object and uses pattern matching with instanceof to return its length if it&#x27;s a String, or -1 otherwise.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Write a method that takes an Object and uses pattern matching with instanceof to return its length if it&#x27;s a String, or -1 otherwise.</p><h3>Real-life example</h3><p>A mailroom sorts parcels by their label and sends each recognized type to the right place.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: &quot;hello&quot;
+Output: 5</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 public class Solution01 {
@@ -43,7 +52,8 @@ public class Solution01 {
 </article>
 <article class="problem">
 <h2>2. Switch Expression with Types</h2>
-<p>Switch Expression with Types: Write a method using a switch expression with pattern matching to format Integer, Double, String, and Boolean types differently.</p>
+<p>Switch Expression with Types: Write a method using a switch expression with pattern matching to format Integer, Double, String, and Boolean types differently.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Write a method using a switch expression with pattern matching to format Integer, Double, String, and Boolean types differently.</p><h3>Real-life example</h3><p>A mailroom sorts parcels by their label and sends each recognized type to the right place.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: 42
+Output: &quot;Int:42&quot;</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 public class Solution02 {
@@ -61,7 +71,8 @@ public class Solution02 {
 </article>
 <article class="problem">
 <h2>3. Guarded Patterns (when clause)</h2>
-<p>Guarded Patterns (when clause): In a switch statement, match a String and categorize it as &quot;Empty&quot;, &quot;Short&quot; (length &lt; 5), or &quot;Long&quot; (length &gt;= 5) using `when`.</p>
+<p>Guarded Patterns (when clause): In a switch statement, match a String and categorize it as &quot;Empty&quot;, &quot;Short&quot; (length &lt; 5), or &quot;Long&quot; (length &gt;= 5) using `when`.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>In a switch statement, match a String and categorize it as &quot;Empty&quot;, &quot;Short&quot; (length &lt; 5), or &quot;Long&quot; (length &gt;= 5) using when.</p><h3>Real-life example</h3><p>A mailroom sorts parcels by their label and sends each recognized type to the right place.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: &quot;Java&quot;
+Output: &quot;Short&quot;</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 public class Solution03 {
@@ -78,7 +89,8 @@ public class Solution03 {
 </article>
 <article class="problem">
 <h2>4. Null Handling in Switch</h2>
-<p>Null Handling in Switch: Write a switch expression that safely handles `null` directly inside a `case null -&gt;` branch without throwing a NullPointerException.</p>
+<p>Null Handling in Switch: Write a switch expression that safely handles `null` directly inside a `case null -&gt;` branch without throwing a NullPointerException.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Write a switch expression that safely handles null directly inside a case null -&gt; branch without throwing a NullPointerException.</p><h3>Real-life example</h3><p>A mailroom sorts parcels by their label and sends each recognized type to the right place.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: null
+Output: &quot;Null&quot;</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 public class Solution04 {
@@ -94,7 +106,8 @@ public class Solution04 {
 </article>
 <article class="problem">
 <h2>5. Record Pattern Deconstruction</h2>
-<p>Record Pattern Deconstruction: Define a `record Point(int x, int y)` and use a record pattern in an `if (obj instanceof Point(int x, int y))` block to print coordinates.</p>
+<p>Record Pattern Deconstruction: Define a `record Point(int x, int y)` and use a record pattern in an `if (obj instanceof Point(int x, int y))` block to print coordinates.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Define a record Point(int x, int y) and use a record pattern in an if (obj instanceof Point(int x, int y)) block to print coordinates.</p><h3>Real-life example</h3><p>A mailroom sorts parcels by their label and sends each recognized type to the right place.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Record Pattern:</strong> A record pattern checks a record type and extracts its fields in one step.<br>It is like opening a labeled package and reading its name and size at once.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: Point(3,4)
+Output: prints &quot;(3, 4)&quot;</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 public class Solution05 {
@@ -108,7 +121,8 @@ public class Solution05 {
 </article>
 <article class="problem">
 <h2>6. Nested Record Patterns</h2>
-<p>Nested Record Patterns: Define `record Line(Point start, Point end)` and deconstruct both points directly in a single `switch` case.</p>
+<p>Nested Record Patterns: Define `record Line(Point start, Point end)` and deconstruct both points directly in a single `switch` case.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Define record Line(Point start, Point end) and deconstruct both points directly in a single switch case.</p><h3>Real-life example</h3><p>A mailroom sorts parcels by their label and sends each recognized type to the right place.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: Line(Point(1,2), Point(5,8))
+Output: &quot;(1,2) to (5,8)&quot;</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 public class Solution06 {
@@ -126,7 +140,8 @@ public class Solution06 {
 </article>
 <article class="problem">
 <h2>7. Sealed Interface Exhaustiveness</h2>
-<p>Sealed Interface Exhaustiveness: Create a `sealed interface Shape permits Circle, Rectangle, Triangle` and write an exhaustive switch expression to compute area without a `default` branch.</p>
+<p>Sealed Interface Exhaustiveness: Create a `sealed interface Shape permits Circle, Rectangle, Triangle` and write an exhaustive switch expression to compute area without a `default` branch.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Create a sealed interface Shape permits Circle, Rectangle, Triangle and write an exhaustive switch expression to compute area without a default branch.</p><h3>Real-life example</h3><p>A mailroom sorts parcels by their label and sends each recognized type to the right place.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Sealed Interface:</strong> A sealed interface lists which types are allowed to implement it.<br>It is like a form that accepts only a known set of approved document types.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: Circle(radius=2)
+Output: area=12.566...</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 public class Solution07 {
@@ -146,7 +161,8 @@ public class Solution07 {
 </article>
 <article class="problem">
 <h2>8. Pattern Matching with Collections</h2>
-<p>Pattern Matching with Collections: Write a method taking an Object that checks if it&#x27;s a non-empty `List&lt;?&gt;` using guarded pattern matching and prints its first element.</p>
+<p>Pattern Matching with Collections: Write a method taking an Object that checks if it&#x27;s a non-empty `List&lt;?&gt;` using guarded pattern matching and prints its first element.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Write a method taking an Object that checks if it&#x27;s a non-empty List&lt;?&gt; using guarded pattern matching and prints its first element.</p><h3>Real-life example</h3><p>A mailroom sorts parcels by their label and sends each recognized type to the right place.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Guarded Pattern:</strong> A guarded pattern matches a type only when an extra condition is true.<br>It is like sending a parcel to a special line only if its label meets an additional rule.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: [&quot;first&quot;, &quot;second&quot;]
+Output: prints &quot;first&quot;</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 import java.util.List;
@@ -163,7 +179,8 @@ public class Solution08 {
 </article>
 <article class="problem">
 <h2>9. JSON-like Value Evaluator</h2>
-<p>JSON-like Value Evaluator: Create sealed records for `JsonString`, `JsonNumber`, `JsonBoolean`, `JsonNull` and write a recursive pattern-matching evaluator.</p>
+<p>JSON-like Value Evaluator: Create sealed records for `JsonString`, `JsonNumber`, `JsonBoolean`, `JsonNull` and write a recursive pattern-matching evaluator.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Create sealed records for JsonString, JsonNumber, JsonBoolean, JsonNull and write a recursive pattern-matching evaluator.</p><h3>Real-life example</h3><p>A mailroom sorts parcels by their label and sends each recognized type to the right place.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: JsonNumber(42)
+Output: 42.0</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 public class Solution09 {
@@ -185,7 +202,8 @@ public class Solution09 {
 </article>
 <article class="problem">
 <h2>10. Arithmetic Expression AST</h2>
-<p>Arithmetic Expression AST: Define sealed records `Add(Expr a, Expr b)`, `Sub`, `Mul`, `Num(int v)` and evaluate the expression tree using switch record patterns.</p>
+<p>Arithmetic Expression AST: Define sealed records `Add(Expr a, Expr b)`, `Sub`, `Mul`, `Num(int v)` and evaluate the expression tree using switch record patterns.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Define sealed records Add(Expr a, Expr b), Sub, Mul, Num(int v) and evaluate the expression tree using switch record patterns.</p><h3>Real-life example</h3><p>A map or family chart helps follow connections and find a route between places.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Tree:</strong> A tree connects values in parent and child relationships.<br>A family tree or company reporting chart shows this structure.</li><li><strong>AST:</strong> An AST is an Abstract Syntax Tree: a tree-shaped representation of an expression or program.<br>A calculator can represent 2 + 3 as a plus node with two number children.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: Add(Num(2), Mul(Num(3), Num(4)))
+Output: 14</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 public class Solution10 {
@@ -207,7 +225,8 @@ public class Solution10 {
 </article>
 <article class="problem">
 <h2>11. Generic Record Pattern</h2>
-<p>Generic Record Pattern: Define `record Box&lt;T&gt;(T item)` and write a switch that matches `Box&lt;String&gt;` vs `Box&lt;Integer&gt;` safely using type patterns inside the record pattern.</p>
+<p>Generic Record Pattern: Define `record Box&lt;T&gt;(T item)` and write a switch that matches `Box&lt;String&gt;` vs `Box&lt;Integer&gt;` safely using type patterns inside the record pattern.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Define record Box&lt;T&gt;(T item) and write a switch that matches Box&lt;String&gt; vs Box&lt;Integer&gt; safely using type patterns inside the record pattern.</p><h3>Real-life example</h3><p>A mailroom sorts parcels by their label and sends each recognized type to the right place.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Record Pattern:</strong> A record pattern checks a record type and extracts its fields in one step.<br>It is like opening a labeled package and reading its name and size at once.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: Box(&quot;hello&quot;)
+Output: &quot;String box: hello&quot;</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 public class Solution11 {
@@ -225,7 +244,8 @@ public class Solution11 {
 </article>
 <article class="problem">
 <h2>12. Unnamed Variables/Patterns (_)</h2>
-<p>Unnamed Variables/Patterns (_): Use `_` in a record pattern `case Point(int x, _)` when only the x-coordinate is needed (Java 21/22 feature).</p>
+<p>Unnamed Variables/Patterns (_): Use `_` in a record pattern `case Point(int x, _)` when only the x-coordinate is needed (Java 21/22 feature).</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Use _ in a record pattern case Point(int x, _) when only the x-coordinate is needed (Java 21/22 feature).</p><h3>Real-life example</h3><p>A mailroom sorts parcels by their label and sends each recognized type to the right place.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Record Pattern:</strong> A record pattern checks a record type and extracts its fields in one step.<br>It is like opening a labeled package and reading its name and size at once.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: Point(7,4)
+Output: 7</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 public class Solution12 {
@@ -241,7 +261,8 @@ public class Solution12 {
 </article>
 <article class="problem">
 <h2>13. Combining Multiple Types in Guards</h2>
-<p>Combining Multiple Types in Guards: Write a switch matching `Object` that detects negative numbers across `Integer`, `Long`, and `Double` using guards.</p>
+<p>Combining Multiple Types in Guards: Write a switch matching `Object` that detects negative numbers across `Integer`, `Long`, and `Double` using guards.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Write a switch matching Object that detects negative numbers across Integer, Long, and Double using guards.</p><h3>Real-life example</h3><p>A mailroom sorts parcels by their label and sends each recognized type to the right place.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: -3
+Output: true</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 public class Solution13 {
@@ -258,7 +279,8 @@ public class Solution13 {
 </article>
 <article class="problem">
 <h2>14. Pattern Matching in Exception Handling Helpers</h2>
-<p>Pattern Matching in Exception Handling Helpers: Write a utility that categorizes different Exception subclasses (IOException, SQLException, IllegalArgumentException) using switch pattern matching.</p>
+<p>Pattern Matching in Exception Handling Helpers: Write a utility that categorizes different Exception subclasses (IOException, SQLException, IllegalArgumentException) using switch pattern matching.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Write a utility that categorizes different Exception subclasses (IOException, SQLException, IllegalArgumentException) using switch pattern matching.</p><h3>Real-life example</h3><p>A mailroom sorts parcels by their label and sends each recognized type to the right place.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: IOException(&quot;missing file&quot;)
+Output: &quot;I/O&quot;</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 import java.io.IOException;
@@ -278,7 +300,8 @@ public class Solution14 {
 </article>
 <article class="problem">
 <h2>15. State Machine Transition</h2>
-<p>State Machine Transition: Model a TrafficLight state transition using sealed records and switch pattern matching.</p>
+<p>State Machine Transition: Model a TrafficLight state transition using sealed records and switch pattern matching.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Model a TrafficLight state transition using sealed records and switch pattern matching.</p><h3>Real-life example</h3><p>A mailroom sorts parcels by their label and sends each recognized type to the right place.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: Red light, request next state
+Output: Green</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 public class Solution15 {
@@ -298,7 +321,8 @@ public class Solution15 {
 </article>
 <article class="problem">
 <h2>16. Email Validation</h2>
-<p>Email Validation: Write a regex pattern to validate standard email addresses.</p>
+<p>Email Validation: Write a regex pattern to validate standard email addresses.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Write a regex pattern to validate standard email addresses.</p><h3>Real-life example</h3><p>A signup form checks what a person typed and gives a clear pass or fail result.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Regex:</strong> A regex is a compact pattern used to find or validate text.<br>A signup form can use one to check whether an email has the expected shape.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: &quot;person@example.com&quot;
+Output: true</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 import java.util.regex.Pattern;
@@ -314,7 +338,8 @@ public class Solution16 {
 </article>
 <article class="problem">
 <h2>17. Strong Password Validator</h2>
-<p>Strong Password Validator: Validate a password (min 8 chars, 1 uppercase, 1 lowercase, 1 digit, 1 special char).</p>
+<p>Strong Password Validator: Validate a password (min 8 chars, 1 uppercase, 1 lowercase, 1 digit, 1 special char).</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Validate a password (min 8 chars, 1 uppercase, 1 lowercase, 1 digit, 1 special char).</p><h3>Real-life example</h3><p>A signup form checks what a person typed and gives a clear pass or fail result.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: &quot;Strong#123&quot;
+Output: true</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 import java.util.regex.Pattern;
@@ -330,7 +355,8 @@ public class Solution17 {
 </article>
 <article class="problem">
 <h2>18. Extract All Digits</h2>
-<p>Extract All Digits: Given a mixed alphanumeric string, extract all numeric substrings using Pattern and Matcher.</p>
+<p>Extract All Digits: Given a mixed alphanumeric string, extract all numeric substrings using Pattern and Matcher.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Given a mixed alphanumeric string, extract all numeric substrings using Pattern and Matcher.</p><h3>Real-life example</h3><p>A signup form checks what a person typed and gives a clear pass or fail result.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: &quot;abc12def345&quot;
+Output: [&quot;12&quot;, &quot;345&quot;]</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 import java.util.*;
@@ -348,7 +374,8 @@ public class Solution18 {
 </article>
 <article class="problem">
 <h2>19. IPv4 Address Validator</h2>
-<p>IPv4 Address Validator: Write a regex to accurately validate an IPv4 address (0.0.0.0 to 255.255.255.255).</p>
+<p>IPv4 Address Validator: Write a regex to accurately validate an IPv4 address (0.0.0.0 to 255.255.255.255).</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Write a regex to accurately validate an IPv4 address (0.0.0.0 to 255.255.255.255).</p><h3>Real-life example</h3><p>A signup form checks what a person typed and gives a clear pass or fail result.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Regex:</strong> A regex is a compact pattern used to find or validate text.<br>A signup form can use one to check whether an email has the expected shape.</li><li><strong>IPv4:</strong> IPv4 is a format for a network address made of four numbers from 0 to 255.<br>A home router uses an address such as 192.168.1.10 to identify a device.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: &quot;192.168.1.10&quot;
+Output: true</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 import java.util.regex.Pattern;
@@ -365,7 +392,8 @@ public class Solution19 {
 </article>
 <article class="problem">
 <h2>20. Phone Number Formatter</h2>
-<p>Phone Number Formatter: Match various phone number formats and standardize them to `(XXX) XXX-XXXX`.</p>
+<p>Phone Number Formatter: Match various phone number formats and standardize them to `(XXX) XXX-XXXX`.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Match various phone number formats and standardize them to (XXX) XXX-XXXX.</p><h3>Real-life example</h3><p>A signup form checks what a person typed and gives a clear pass or fail result.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: &quot;1234567890&quot;
+Output: &quot;(123) 456-7890&quot;</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 import java.util.regex.*;
@@ -386,7 +414,8 @@ public class Solution20 {
 </article>
 <article class="problem">
 <h2>21. Find Duplicate Words</h2>
-<p>Find Duplicate Words: Use regex backreferences to find consecutive duplicate words in a sentence (e.g., &quot;the the quick brown fox&quot;).</p>
+<p>Find Duplicate Words: Use regex backreferences to find consecutive duplicate words in a sentence (e.g., &quot;the the quick brown fox&quot;).</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Use regex backreferences to find consecutive duplicate words in a sentence (e.g., &quot;the the quick brown fox&quot;).</p><h3>Real-life example</h3><p>A signup form checks what a person typed and gives a clear pass or fail result.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Regex:</strong> A regex is a compact pattern used to find or validate text.<br>A signup form can use one to check whether an email has the expected shape.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: &quot;the the quick brown fox&quot;
+Output: finds duplicate word &quot;the&quot;</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 import java.util.regex.*;
@@ -402,7 +431,8 @@ public class Solution21 {
 </article>
 <article class="problem">
 <h2>22. HTML Tag Stripper</h2>
-<p>HTML Tag Stripper: Remove all HTML tags from a string, leaving only the inner text.</p>
+<p>HTML Tag Stripper: Remove all HTML tags from a string, leaving only the inner text.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Remove all HTML tags from a string, leaving only the inner text.</p><h3>Real-life example</h3><p>A signup form checks what a person typed and gives a clear pass or fail result.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: &quot;&lt;b&gt;Hello&lt;/b&gt;&quot;
+Output: &quot;Hello&quot;</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 public class Solution22 {
@@ -414,7 +444,8 @@ public class Solution22 {
 </article>
 <article class="problem">
 <h2>23. URL Extractor</h2>
-<p>URL Extractor: Extract all HTTP/HTTPS URLs from a block of text.</p>
+<p>URL Extractor: Extract all HTTP/HTTPS URLs from a block of text.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Extract all HTTP/HTTPS URLs from a block of text.</p><h3>Real-life example</h3><p>A signup form checks what a person typed and gives a clear pass or fail result.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: &quot;Visit https://example.com&quot;
+Output: [&quot;https://example.com&quot;]</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 import java.util.*;
@@ -432,7 +463,8 @@ public class Solution23 {
 </article>
 <article class="problem">
 <h2>24. CamelCase to snake_case</h2>
-<p>CamelCase to snake_case: Use regex replacement to convert a CamelCase string into snake_case.</p>
+<p>CamelCase to snake_case: Use regex replacement to convert a CamelCase string into snake_case.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Use regex replacement to convert a CamelCase string into snake_case.</p><h3>Real-life example</h3><p>A signup form checks what a person typed and gives a clear pass or fail result.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>CamelCase:</strong> CamelCase joins words without spaces and marks later words with capital letters.<br>A variable named shoppingCart is a common example.</li><li><strong>Regex:</strong> A regex is a compact pattern used to find or validate text.<br>A signup form can use one to check whether an email has the expected shape.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: &quot;CamelCaseText&quot;
+Output: &quot;camel_case_text&quot;</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 public class Solution24 {
@@ -444,7 +476,8 @@ public class Solution24 {
 </article>
 <article class="problem">
 <h2>25. Validate Date Format</h2>
-<p>Validate Date Format: Validate dates in the format `YYYY-MM-DD` (accounting for valid months 01-12 and days 01-31).</p>
+<p>Validate Date Format: Validate dates in the format `YYYY-MM-DD` (accounting for valid months 01-12 and days 01-31).</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Validate dates in the format YYYY-MM-DD (accounting for valid months 01-12 and days 01-31).</p><h3>Real-life example</h3><p>A signup form checks what a person typed and gives a clear pass or fail result.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: &quot;2024-02-29&quot;
+Output: true</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 import java.util.regex.Pattern;
@@ -460,7 +493,8 @@ public class Solution25 {
 </article>
 <article class="problem">
 <h2>26. Extract Hashtags</h2>
-<p>Extract Hashtags: Extract all `#hashtags` from a social media post string.</p>
+<p>Extract Hashtags: Extract all `#hashtags` from a social media post string.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Extract all #hashtags from a social media post string.</p><h3>Real-life example</h3><p>A signup form checks what a person typed and gives a clear pass or fail result.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: &quot;Hello #Java #Coding&quot;
+Output: [&quot;#Java&quot;, &quot;#Coding&quot;]</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 import java.util.*;
@@ -478,7 +512,8 @@ public class Solution26 {
 </article>
 <article class="problem">
 <h2>27. Check Valid Identifier</h2>
-<p>Check Valid Identifier: Validate if a given string is a valid Java variable identifier.</p>
+<p>Check Valid Identifier: Validate if a given string is a valid Java variable identifier.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Validate if a given string is a valid Java variable identifier.</p><h3>Real-life example</h3><p>A signup form checks what a person typed and gives a clear pass or fail result.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: &quot;_count2&quot;
+Output: true</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 import javax.lang.model.SourceVersion;
@@ -493,7 +528,8 @@ public class Solution27 {
 </article>
 <article class="problem">
 <h2>28. Mask Credit Card Number</h2>
-<p>Mask Credit Card Number: Replace all but the last 4 digits of a 16-digit credit card number with asterisks using regex.</p>
+<p>Mask Credit Card Number: Replace all but the last 4 digits of a 16-digit credit card number with asterisks using regex.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Replace all but the last 4 digits of a 16-digit credit card number with asterisks using regex.</p><h3>Real-life example</h3><p>A signup form checks what a person typed and gives a clear pass or fail result.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Regex:</strong> A regex is a compact pattern used to find or validate text.<br>A signup form can use one to check whether an email has the expected shape.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: &quot;1234567812345678&quot;
+Output: &quot;************5678&quot;</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 public class Solution28 {
@@ -505,7 +541,8 @@ public class Solution28 {
 </article>
 <article class="problem">
 <h2>29. Balanced Simple Tags</h2>
-<p>Balanced Simple Tags: Match simple matching opening and closing tags like `&lt;b&gt;text&lt;/b&gt;` using backreferences.</p>
+<p>Balanced Simple Tags: Match simple matching opening and closing tags like `&lt;b&gt;text&lt;/b&gt;` using backreferences.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Match simple matching opening and closing tags like &lt;b&gt;text&lt;/b&gt; using backreferences.</p><h3>Real-life example</h3><p>A signup form checks what a person typed and gives a clear pass or fail result.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: &quot;&lt;b&gt;hello&lt;/b&gt;&quot;
+Output: matched opening and closing b tags</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 import java.util.regex.*;
@@ -519,7 +556,8 @@ public class Solution29 {
 </article>
 <article class="problem">
 <h2>30. Split by Multiple Delimiters</h2>
-<p>Split by Multiple Delimiters: Split a string by commas, semicolons, or whitespace, ignoring delimiters inside quotes.</p>
+<p>Split by Multiple Delimiters: Split a string by commas, semicolons, or whitespace, ignoring delimiters inside quotes.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Split a string by commas, semicolons, or whitespace, ignoring delimiters inside quotes.</p><h3>Real-life example</h3><p>A mailroom sorts parcels by their label and sends each recognized type to the right place.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: &quot;one,&quot;two,three&quot;; four&quot;
+Output: [&quot;one&quot;, &quot;two,three&quot;, &quot;four&quot;]</code></pre></section>
 <pre><code>package com.practice.patternmatching;
 
 import java.util.*;

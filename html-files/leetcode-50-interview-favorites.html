@@ -18,7 +18,15 @@ h1 { margin:0; font-size:clamp(1.8rem,5vw,2.5rem); line-height:1.2; }
 .problem p { margin:0 0 12px; }
 pre { margin:0; padding:16px; border:1px solid(var(--border)); border-radius:8px; background:var(--code); overflow-x:auto; }
 code { font:0.88rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; }
-</style>
+
+    .learning-notes { margin: 14px 0 18px; padding: 14px 16px; border-left: 3px solid var(--accent); border-radius: 6px; background: #f7f8fa; }
+    .learning-notes h3 { margin: 0 0 5px; font-size: .98rem; }
+    .learning-notes p { margin: 5px 0; }
+    .term-list { margin: 5px 0 0; padding-left: 20px; }
+    .term-list li { margin: 5px 0; }
+    .sample-io { margin: 10px 0 0; padding: 12px; border: 1px solid var(--border); border-radius: 7px; background: #f1f3f6; color: var(--text); overflow-x: auto; font: .9rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; }
+    .sample-label { font-weight: 700; }
+  </style>
 </head>
 <body>
 <main>
@@ -26,7 +34,8 @@ code { font:0.88rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; }
 <h1>50 LeetCode Java Coding Problems (Interview Favorites)</h1>
 <section aria-label="Problems">
 
-<article class="problem"><h2>1. Two Sum (LC #1) [Easy]</h2><p>Find indices of two numbers in an array that add up to a target value.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>1. Two Sum (LC #1) [Easy]</h2><p>Find indices of two numbers in an array that add up to a target value.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Find indices of two numbers in an array that add up to a target value.</p><h3>Real-life example</h3><p>A shop totals receipts and counts how often each product is sold.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[2,7,11,15], target=9
+Output: [0,1]</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -44,7 +53,8 @@ public class Solution1 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>2. Best Time to Buy and Sell Stock (LC #121) [Easy]</h2><p>Maximize profit from a single buy and single sell given daily prices.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>2. Best Time to Buy and Sell Stock (LC #121) [Easy]</h2><p>Maximize profit from a single buy and single sell given daily prices.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Maximize profit from a single buy and single sell given daily prices.</p><h3>Real-life example</h3><p>A shop totals receipts and counts how often each product is sold.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: prices=[7,1,5,3,6,4]
+Output: 5</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(n). Space: O(1).
 public class Solution121 {
@@ -59,7 +69,8 @@ public class Solution121 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>3. Contains Duplicate (LC #217) [Easy]</h2><p>Return true if any value appears at least twice in the array.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>3. Contains Duplicate (LC #217) [Easy]</h2><p>Return true if any value appears at least twice in the array.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Return true if any value appears at least twice in the array.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[1,2,3,1]
+Output: true</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -75,7 +86,8 @@ public class Solution217 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>4. Product of Array Except Self (LC #238) [Medium]</h2><p>Return an array where output[i] equals the product of all elements except nums[i], without using division.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>4. Product of Array Except Self (LC #238) [Medium]</h2><p>Return an array where output[i] equals the product of all elements except nums[i], without using division.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Return an array where output[i] equals the product of all elements except nums[i], without using division.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[1,2,3,4]
+Output: [24,12,8,6]</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(n). Space: O(1) excluding output.
 public class Solution238 {
@@ -92,7 +104,8 @@ public class Solution238 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>5. Maximum Subarray (LC #53) [Medium]</h2><p>Find the contiguous subarray with the largest sum (Kadane&#x27;s Algorithm).</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>5. Maximum Subarray (LC #53) [Medium]</h2><p>Find the contiguous subarray with the largest sum (Kadane&#x27;s Algorithm).</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Find the contiguous subarray with the largest sum (Kadane&#x27;s Algorithm).</p><h3>Real-life example</h3><p>A leaderboard or sorted catalog makes the best match quick to find.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Kadane:</strong> Kadane's algorithm keeps the best sum ending at each position to find the strongest continuous range.<br>It is like tracking the best running profit streak without restarting every possible day.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[-2,1,-3,4,-1,2,1,-5,4]
+Output: 6</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(n). Space: O(1).
 public class Solution53 {
@@ -106,7 +119,8 @@ public class Solution53 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>6. Merge Intervals (LC #56) [Medium]</h2><p>Given an array of intervals, merge all overlapping intervals.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>6. Merge Intervals (LC #56) [Medium]</h2><p>Given an array of intervals, merge all overlapping intervals.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Given an array of intervals, merge all overlapping intervals.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: intervals=[[1,3],[2,6],[8,10],[15,18]]
+Output: [[1,6],[8,10],[15,18]]</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -130,7 +144,8 @@ public class Solution56 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>7. Top K Frequent Elements (LC #347) [Medium]</h2><p>Return the k most frequent elements from an integer array.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>7. Top K Frequent Elements (LC #347) [Medium]</h2><p>Return the k most frequent elements from an integer array.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Return the k most frequent elements from an integer array.</p><h3>Real-life example</h3><p>A leaderboard or sorted catalog makes the best match quick to find.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[1,1,1,2,2,3], k=2
+Output: [1,2]</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -157,7 +172,8 @@ public class Solution347 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>8. Longest Consecutive Sequence (LC #128) [Medium]</h2><p>Find the length of the longest consecutive elements sequence in O(n) time.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>8. Longest Consecutive Sequence (LC #128) [Medium]</h2><p>Find the length of the longest consecutive elements sequence in O(n) time.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Find the length of the longest consecutive elements sequence in O(n) time.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[100,4,200,1,3,2]
+Output: 4</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -179,7 +195,8 @@ public class Solution128 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>9. Valid Palindrome (LC #125) [Easy]</h2><p>Determine if a string is a palindrome considering only alphanumeric characters.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>9. Valid Palindrome (LC #125) [Easy]</h2><p>Determine if a string is a palindrome considering only alphanumeric characters.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Determine if a string is a palindrome considering only alphanumeric characters.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: s=&quot;A man, a plan, a canal: Panama&quot;
+Output: true</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(n). Space: O(1).
 public class Solution125 {
@@ -196,7 +213,8 @@ public class Solution125 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>10. 3Sum (LC #15) [Medium]</h2><p>Find all unique triplets in the array that sum to zero.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>10. 3Sum (LC #15) [Medium]</h2><p>Find all unique triplets in the array that sum to zero.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Find all unique triplets in the array that sum to zero.</p><h3>Real-life example</h3><p>A shop totals receipts and counts how often each product is sold.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[-1,0,1,2,-1,-4]
+Output: [[-1,-1,2],[-1,0,1]]</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -226,7 +244,8 @@ public class Solution15 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>11. Container With Most Water (LC #11) [Medium]</h2><p>Find two lines that together with the x-axis form a container holding the most water.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>11. Container With Most Water (LC #11) [Medium]</h2><p>Find two lines that together with the x-axis form a container holding the most water.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Find two lines that together with the x-axis form a container holding the most water.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: height=[1,8,6,2,5,4,8,3,7]
+Output: 49</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(n). Space: O(1).
 public class Solution11 {
@@ -241,7 +260,8 @@ public class Solution11 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>12. Trapping Rain Water (LC #42) [Hard]</h2><p>Compute how much water can be trapped after raining given an elevation map.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>12. Trapping Rain Water (LC #42) [Hard]</h2><p>Compute how much water can be trapped after raining given an elevation map.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Compute how much water can be trapped after raining given an elevation map.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: height=[0,1,0,2,1,0,1,3,2,1,2,1]
+Output: 6</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(n). Space: O(1).
 public class Solution42 {
@@ -261,7 +281,8 @@ public class Solution42 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>13. Longest Substring Without Repeating Characters (LC #3) [Medium]</h2><p>Find the length of the longest substring without duplicate characters.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>13. Longest Substring Without Repeating Characters (LC #3) [Medium]</h2><p>Find the length of the longest substring without duplicate characters.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Find the length of the longest substring without duplicate characters.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: s=&quot;abcabcbb&quot;
+Output: 3</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -281,7 +302,8 @@ public class Solution3 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>14. Minimum Window Substring (LC #76) [Hard]</h2><p>Find the minimum window substring in s that contains all characters of t.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>14. Minimum Window Substring (LC #76) [Hard]</h2><p>Find the minimum window substring in s that contains all characters of t.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Find the minimum window substring in s that contains all characters of t.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Window:</strong> A window is the current consecutive range of items being examined.<br>A weather report might calculate the average temperature over the most recent five days.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: s=&quot;ADOBECODEBANC&quot;, t=&quot;ABC&quot;
+Output: &quot;BANC&quot;</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -314,7 +336,8 @@ public class Solution76 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>15. Sliding Window Maximum (LC #239) [Hard]</h2><p>Return the maximum element in each sliding window of size k using a deque.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>15. Sliding Window Maximum (LC #239) [Hard]</h2><p>Return the maximum element in each sliding window of size k using a deque.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Return the maximum element in each sliding window of size k using a deque.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Sliding Window:</strong> A sliding window tracks a fixed-size portion of a sequence as it moves along.<br>It is like looking at the last seven days of weather and shifting the view by one day.</li><li><strong>Window:</strong> A window is the current consecutive range of items being examined.<br>A weather report might calculate the average temperature over the most recent five days.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[1,3,-1,-3,5,3,6,7], k=3
+Output: [3,3,5,5,6,7]</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -335,7 +358,8 @@ public class Solution239 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>16. Valid Anagram (LC #242) [Easy]</h2><p>Check if two strings are anagrams of each other.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>16. Valid Anagram (LC #242) [Easy]</h2><p>Check if two strings are anagrams of each other.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Check if two strings are anagrams of each other.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Anagram:</strong> Anagrams are words made from the same letters in a different order.<br>&quot;listen&quot; and &quot;silent&quot; are an everyday example.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: s=&quot;anagram&quot;, t=&quot;nagaram&quot;
+Output: true</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(n). Space: O(1).
 public class Solution242 {
@@ -348,7 +372,8 @@ public class Solution242 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>17. Group Anagrams (LC #49) [Medium]</h2><p>Group an array of strings into lists of anagrams.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>17. Group Anagrams (LC #49) [Medium]</h2><p>Group an array of strings into lists of anagrams.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Group an array of strings into lists of anagrams.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: words=[&quot;eat&quot;,&quot;tea&quot;,&quot;tan&quot;,&quot;ate&quot;,&quot;nat&quot;,&quot;bat&quot;]
+Output: [[eat,tea,ate],[tan,nat],[bat]]</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -370,7 +395,8 @@ public class Solution49 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>18. Longest Palindromic Substring (LC #5) [Medium]</h2><p>Find the longest palindromic substring in a given string.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>18. Longest Palindromic Substring (LC #5) [Medium]</h2><p>Find the longest palindromic substring in a given string.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Find the longest palindromic substring in a given string.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: s=&quot;babad&quot;
+Output: &quot;bab&quot; (&quot;aba&quot; is also valid)</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(n^2). Space: O(1).
 public class Solution5 {
@@ -395,7 +421,8 @@ public class Solution5 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>19. Longest Common Prefix (LC #14) [Easy]</h2><p>Find the longest common prefix string among an array of strings.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>19. Longest Common Prefix (LC #14) [Easy]</h2><p>Find the longest common prefix string among an array of strings.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Find the longest common prefix string among an array of strings.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: words=[&quot;flower&quot;,&quot;flow&quot;,&quot;flight&quot;]
+Output: &quot;fl&quot;</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(n m). Space: O(1).
 public class Solution14 {
@@ -409,7 +436,8 @@ public class Solution14 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>20. String to Integer - atoi (LC #8) [Medium]</h2><p>Implement the myAtoi(string s) function handling whitespace, signs, and overflow.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>20. String to Integer - atoi (LC #8) [Medium]</h2><p>Implement the myAtoi(string s) function handling whitespace, signs, and overflow.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Implement the myAtoi(string s) function handling whitespace, signs, and overflow.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: s=&quot;   -42&quot;
+Output: -42</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(n). Space: O(1).
 public class Solution8 {
@@ -430,7 +458,8 @@ public class Solution8 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>21. Reverse Linked List (LC #206) [Easy]</h2><p>Reverse a singly linked list iteratively and recursively.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>21. Reverse Linked List (LC #206) [Easy]</h2><p>Reverse a singly linked list iteratively and recursively.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Reverse a singly linked list iteratively and recursively.</p><h3>Real-life example</h3><p>A train of connected cars can be reordered by changing which car points to the next.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: list=1 -&gt; 2 -&gt; 3
+Output: 3 -&gt; 2 -&gt; 1</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(n). Space: O(1) iterative.
 public class Solution206 {
@@ -451,7 +480,8 @@ public class Solution206 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>22. Merge Two Sorted Lists (LC #21) [Easy]</h2><p>Merge two sorted linked lists and return it as a new sorted list.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>22. Merge Two Sorted Lists (LC #21) [Easy]</h2><p>Merge two sorted linked lists and return it as a new sorted list.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Merge two sorted linked lists and return it as a new sorted list.</p><h3>Real-life example</h3><p>A train of connected cars can be reordered by changing which car points to the next.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: lists=[1,2,4] and [1,3,4]
+Output: [1,1,2,3,4,4]</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(n + m). Space: O(1).
 public class Solution21 {
@@ -477,7 +507,8 @@ public class Solution21 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>23. Linked List Cycle (LC #141) [Easy]</h2><p>Determine if a linked list has a cycle using Floyd&#x27;s slow/fast pointers.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>23. Linked List Cycle (LC #141) [Easy]</h2><p>Determine if a linked list has a cycle using Floyd&#x27;s slow/fast pointers.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Determine if a linked list has a cycle using Floyd&#x27;s slow/fast pointers.</p><h3>Real-life example</h3><p>A train of connected cars can be reordered by changing which car points to the next.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Linked List Cycle:</strong> A linked-list cycle exists when following next links eventually returns to a node already seen.<br>It is like a chain of directions that loops back to an earlier instruction.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: list=3 -&gt; 2 -&gt; 0 -&gt; -4, tail links to node 2
+Output: true</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(n). Space: O(1).
 public class Solution141 {
@@ -496,7 +527,8 @@ public class Solution141 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>24. Remove Nth Node From End of List (LC #19) [Medium]</h2><p>Remove the nth node from the end of a list in a single pass.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>24. Remove Nth Node From End of List (LC #19) [Medium]</h2><p>Remove the nth node from the end of a list in a single pass.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Remove the nth node from the end of a list in a single pass.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: list=[1,2,3,4,5], n=2
+Output: [1,2,3,5]</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(n). Space: O(1).
 public class Solution19 {
@@ -519,7 +551,8 @@ public class Solution19 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>25. LRU Cache (LC #146) [Medium]</h2><p>Design a Least Recently Used cache supporting O(1) get and put.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>25. LRU Cache (LC #146) [Medium]</h2><p>Design a Least Recently Used cache supporting O(1) get and put.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Design a Least Recently Used cache supporting O(1) get and put.</p><h3>Real-life example</h3><p>A browser removes the page left unused longest when its cache is full.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Cache:</strong> A cache keeps recently useful data nearby so it can be reused quickly.<br>A browser saves page files locally so it does not need to download them again.</li><li><strong>LRU:</strong> LRU means Least Recently Used: a full cache removes the item that has gone unused the longest.<br>A browser cache can make room for a new page by removing an old page you rarely open.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: capacity=2; put(1,1), put(2,2), get(1), put(3,3), get(2)
+Output: 1, then -1 because key 2 was evicted</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -544,7 +577,8 @@ public class LRUCache {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>26. Merge k Sorted Lists (LC #23) [Hard]</h2><p>Merge k sorted linked lists into one sorted list using a PriorityQueue.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>26. Merge k Sorted Lists (LC #23) [Hard]</h2><p>Merge k sorted linked lists into one sorted list using a PriorityQueue.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Merge k sorted linked lists into one sorted list using a PriorityQueue.</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>PriorityQueue:</strong> A PriorityQueue returns the item with the highest priority before lower-priority items.<br>An emergency room sees the most urgent patient first.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: lists=[[1,4,5],[1,3,4],[2,6]]
+Output: [1,1,2,3,4,4,5,6]</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.PriorityQueue;
 
@@ -569,7 +603,8 @@ public class Solution23 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>27. Valid Parentheses (LC #20) [Easy]</h2><p>Determine if an input string of brackets is valid.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>27. Valid Parentheses (LC #20) [Easy]</h2><p>Determine if an input string of brackets is valid.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Determine if an input string of brackets is valid.</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: s=&quot;()[]{}&quot;
+Output: true</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -590,7 +625,8 @@ public class Solution20 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>28. Min Stack (LC #155) [Medium]</h2><p>Design a stack supporting push, pop, top, and getMin in O(1) time.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>28. Min Stack (LC #155) [Medium]</h2><p>Design a stack supporting push, pop, top, and getMin in O(1) time.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Design a stack supporting push, pop, top, and getMin in O(1) time.</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Stack:</strong> A stack processes the newest item before older items.<br>A stack of trays gives you the tray placed on top most recently.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: push(-2), push(0), push(-3), getMin()
+Output: -3</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -611,7 +647,8 @@ public class MinStack {
     public int getMin() { return minimums.peek(); }
 }</code></pre></article>
 
-<article class="problem"><h2>29. Daily Temperatures (LC #739) [Medium]</h2><p>For each day, find how many days until a warmer temperature (Monotonic Stack).</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>29. Daily Temperatures (LC #739) [Medium]</h2><p>For each day, find how many days until a warmer temperature (Monotonic Stack).</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>For each day, find how many days until a warmer temperature (Monotonic Stack).</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Monotonic Stack:</strong> A monotonic stack keeps its values in increasing or decreasing order to answer nearest-value questions quickly.<br>It is like keeping only the tallest useful buildings while scanning a skyline.</li><li><strong>Stack:</strong> A stack processes the newest item before older items.<br>A stack of trays gives you the tray placed on top most recently.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: temperatures=[73,74,75,71,69,72,76,73]
+Output: [1,1,4,2,1,1,0,0]</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -632,7 +669,8 @@ public class Solution739 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>30. Evaluate Reverse Polish Notation (LC #150) [Medium]</h2><p>Evaluate the value of an arithmetic expression in Reverse Polish Notation.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>30. Evaluate Reverse Polish Notation (LC #150) [Medium]</h2><p>Evaluate the value of an arithmetic expression in Reverse Polish Notation.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Evaluate the value of an arithmetic expression in Reverse Polish Notation.</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: tokens=[&quot;2&quot;,&quot;1&quot;,&quot;+&quot;,&quot;3&quot;,&quot;*&quot;]
+Output: 9</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -654,7 +692,8 @@ public class Solution150 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>31. Implement Queue using Stacks (LC #232) [Easy]</h2><p>Implement a FIFO queue using only two LIFO stacks.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>31. Implement Queue using Stacks (LC #232) [Easy]</h2><p>Implement a FIFO queue using only two LIFO stacks.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Implement a FIFO queue using only two LIFO stacks.</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Queue:</strong> A queue processes items in the order they arrive.<br>A line at a ticket counter serves the person who arrived first.</li><li><strong>FIFO:</strong> FIFO means First In, First Out: the item added earliest is handled first.<br>A grocery checkout line serves the customer who arrived first.</li><li><strong>LIFO:</strong> LIFO means Last In, First Out: the newest item is handled first.<br>A stack of plates gives you the plate placed on top most recently.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: push(1), push(2), peek(), pop()
+Output: 1, then 1</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.ArrayDeque;
 import java.util.Deque;
@@ -678,7 +717,8 @@ public class MyQueue {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>32. Binary Search (LC #704) [Easy]</h2><p>Search for a target value in a sorted array in O(log n) time.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>32. Binary Search (LC #704) [Easy]</h2><p>Search for a target value in a sorted array in O(log n) time.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Search for a target value in a sorted array in O(log n) time.</p><h3>Real-life example</h3><p>A leaderboard or sorted catalog makes the best match quick to find.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Binary Search:</strong> Binary search repeatedly halves a sorted search range to find a target quickly.<br>Looking up a word in a dictionary by opening near the middle is a familiar example.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[-1,0,3,5,9,12], target=9
+Output: 4</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(log n). Space: O(1).
 public class Solution704 {
@@ -694,7 +734,8 @@ public class Solution704 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>33. Search in Rotated Sorted Array (LC #33) [Medium]</h2><p>Find the index of a target in a rotated sorted array with distinct values.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>33. Search in Rotated Sorted Array (LC #33) [Medium]</h2><p>Find the index of a target in a rotated sorted array with distinct values.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Find the index of a target in a rotated sorted array with distinct values.</p><h3>Real-life example</h3><p>A leaderboard or sorted catalog makes the best match quick to find.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[4,5,6,7,0,1,2], target=0
+Output: 4</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(log n). Space: O(1).
 public class Solution33 {
@@ -715,7 +756,8 @@ public class Solution33 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>34. Find Minimum in Rotated Sorted Array (LC #153) [Medium]</h2><p>Find the minimum element in a rotated sorted array in O(log n) time.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>34. Find Minimum in Rotated Sorted Array (LC #153) [Medium]</h2><p>Find the minimum element in a rotated sorted array in O(log n) time.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Find the minimum element in a rotated sorted array in O(log n) time.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[3,4,5,1,2]
+Output: 1</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(log n). Space: O(1).
 public class Solution153 {
@@ -730,7 +772,8 @@ public class Solution153 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>35. Koko Eating Bananas (LC #875) [Medium]</h2><p>Find the minimum eating speed k so all bananas are eaten within h hours.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>35. Koko Eating Bananas (LC #875) [Medium]</h2><p>Find the minimum eating speed k so all bananas are eaten within h hours.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Find the minimum eating speed k so all bananas are eaten within h hours.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: piles=[3,6,7,11], h=8
+Output: 4</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(n log m). Space: O(1).
 public class Solution875 {
@@ -748,7 +791,8 @@ public class Solution875 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>36. Maximum Depth of Binary Tree (LC #104) [Easy]</h2><p>Find the maximum depth of a binary tree using DFS or BFS.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>36. Maximum Depth of Binary Tree (LC #104) [Easy]</h2><p>Find the maximum depth of a binary tree using DFS or BFS.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Find the maximum depth of a binary tree using DFS or BFS.</p><h3>Real-life example</h3><p>A map or family chart helps follow connections and find a route between places.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Tree:</strong> A tree connects values in parent and child relationships.<br>A family tree or company reporting chart shows this structure.</li><li><strong>BFS:</strong> BFS means Breadth-First Search: it checks nearby nodes before moving farther away.<br>It is like exploring every street one block from home before checking the next block.</li><li><strong>DFS:</strong> DFS means Depth-First Search: it follows one path as far as possible before backtracking.<br>It is like exploring one hallway in a building to its end before returning to try another.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: tree=[3,9,20,null,null,15,7]
+Output: 3</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(n). Space: O(h).
 public class Solution104 {
@@ -763,7 +807,8 @@ public class Solution104 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>37. Invert Binary Tree (LC #226) [Easy]</h2><p>Invert a binary tree by swapping left and right children.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>37. Invert Binary Tree (LC #226) [Easy]</h2><p>Invert a binary tree by swapping left and right children.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Invert a binary tree by swapping left and right children.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Tree:</strong> A tree connects values in parent and child relationships.<br>A family tree or company reporting chart shows this structure.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: tree=[4,2,7,1,3,6,9]
+Output: [4,7,2,9,6,3,1]</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(n). Space: O(h).
 public class Solution226 {
@@ -781,7 +826,8 @@ public class Solution226 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>38. Binary Tree Level Order Traversal (LC #102) [Medium]</h2><p>Return the level order traversal of a binary tree&#x27;s nodes using a Queue.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>38. Binary Tree Level Order Traversal (LC #102) [Medium]</h2><p>Return the level order traversal of a binary tree&#x27;s nodes using a Queue.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Return the level order traversal of a binary tree&#x27;s nodes using a Queue.</p><h3>Real-life example</h3><p>A map or family chart helps follow connections and find a route between places.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Queue:</strong> A queue processes items in the order they arrive.<br>A line at a ticket counter serves the person who arrived first.</li><li><strong>Tree:</strong> A tree connects values in parent and child relationships.<br>A family tree or company reporting chart shows this structure.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: tree=[3,9,20,null,null,15,7]
+Output: [[3],[9,20],[15,7]]</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -815,7 +861,8 @@ public class Solution102 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>39. Validate Binary Search Tree (LC #98) [Medium]</h2><p>Determine if a binary tree is a valid BST using min/max bounds.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>39. Validate Binary Search Tree (LC #98) [Medium]</h2><p>Determine if a binary tree is a valid BST using min/max bounds.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Determine if a binary tree is a valid BST using min/max bounds.</p><h3>Real-life example</h3><p>A map or family chart helps follow connections and find a route between places.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Binary Search:</strong> Binary search repeatedly halves a sorted search range to find a target quickly.<br>Looking up a word in a dictionary by opening near the middle is a familiar example.</li><li><strong>Tree:</strong> A tree connects values in parent and child relationships.<br>A family tree or company reporting chart shows this structure.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: tree=[2,1,3]
+Output: true</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(n). Space: O(h).
 public class Solution98 {
@@ -834,7 +881,8 @@ public class Solution98 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>40. Lowest Common Ancestor of a BST (LC #235) [Medium]</h2><p>Find the lowest common ancestor of two given nodes in a BST.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>40. Lowest Common Ancestor of a BST (LC #235) [Medium]</h2><p>Find the lowest common ancestor of two given nodes in a BST.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Find the lowest common ancestor of two given nodes in a BST.</p><h3>Real-life example</h3><p>A map or family chart helps follow connections and find a route between places.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: BST=[6,2,8,0,4,7,9], p=2, q=8
+Output: node 6</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(h). Space: O(h) recursive.
 public class Solution235 {
@@ -850,7 +898,8 @@ public class Solution235 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>41. Serialize and Deserialize Binary Tree (LC #297) [Hard]</h2><p>Design an algorithm to serialize a binary tree to a string and deserialize it back.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>41. Serialize and Deserialize Binary Tree (LC #297) [Hard]</h2><p>Design an algorithm to serialize a binary tree to a string and deserialize it back.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Design an algorithm to serialize a binary tree to a string and deserialize it back.</p><h3>Real-life example</h3><p>A map or family chart helps follow connections and find a route between places.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Tree:</strong> A tree connects values in parent and child relationships.<br>A family tree or company reporting chart shows this structure.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: tree=[1,2,3,null,null,4,5]
+Output: serializes and deserializes to the same tree</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.ArrayDeque;
 import java.util.Queue;
@@ -881,7 +930,8 @@ public class Codec {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>42. Number of Islands (LC #200) [Medium]</h2><p>Count the number of islands in a 2D grid using DFS or BFS.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>42. Number of Islands (LC #200) [Medium]</h2><p>Count the number of islands in a 2D grid using DFS or BFS.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Count the number of islands in a 2D grid using DFS or BFS.</p><h3>Real-life example</h3><p>A map or family chart helps follow connections and find a route between places.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>BFS:</strong> BFS means Breadth-First Search: it checks nearby nodes before moving farther away.<br>It is like exploring every street one block from home before checking the next block.</li><li><strong>DFS:</strong> DFS means Depth-First Search: it follows one path as far as possible before backtracking.<br>It is like exploring one hallway in a building to its end before returning to try another.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: grid=[[1,1,0],[0,1,0],[1,0,1]]
+Output: 3 islands</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(m n). Space: O(m n).
 public class Solution200 {
@@ -907,7 +957,8 @@ public class Solution200 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>43. Clone Graph (LC #133) [Medium]</h2><p>Return a deep copy of a connected undirected graph.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>43. Clone Graph (LC #133) [Medium]</h2><p>Return a deep copy of a connected undirected graph.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Return a deep copy of a connected undirected graph.</p><h3>Real-life example</h3><p>A map or family chart helps follow connections and find a route between places.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Deep Copy:</strong> A deep copy duplicates the list and the mutable objects inside it.<br>It is like photocopying both a folder and every document in that folder.</li><li><strong>Graph:</strong> A graph represents items and the connections between them.<br>A map of cities connected by roads is a real-world graph.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: graph=[[2,4],[1,3],[2,4],[1,3]]
+Output: deep copy with the same neighbor connections</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -932,7 +983,8 @@ public class Solution133 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>44. Course Schedule (LC #207) [Medium]</h2><p>Determine if you can finish all courses given prerequisites (Cycle detection / Topological Sort).</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>44. Course Schedule (LC #207) [Medium]</h2><p>Determine if you can finish all courses given prerequisites (Cycle detection / Topological Sort).</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Determine if you can finish all courses given prerequisites (Cycle detection / Topological Sort).</p><h3>Real-life example</h3><p>A map or family chart helps follow connections and find a route between places.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: numCourses=2, prerequisites=[[1,0]]
+Output: true</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -961,7 +1013,8 @@ public class Solution207 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>45. Rotting Oranges (LC #994) [Medium]</h2><p>Find the minimum minutes until no fresh orange remains using multi-source BFS.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>45. Rotting Oranges (LC #994) [Medium]</h2><p>Find the minimum minutes until no fresh orange remains using multi-source BFS.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Find the minimum minutes until no fresh orange remains using multi-source BFS.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>BFS:</strong> BFS means Breadth-First Search: it checks nearby nodes before moving farther away.<br>It is like exploring every street one block from home before checking the next block.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: grid=[[2,1,1],[1,1,0],[0,1,1]]
+Output: 4 minutes</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.ArrayDeque;
 import java.util.Queue;
@@ -997,7 +1050,8 @@ public class Solution994 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>46. Climbing Stairs (LC #70) [Easy]</h2><p>Count distinct ways to climb to the top taking 1 or 2 steps at a time.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>46. Climbing Stairs (LC #70) [Easy]</h2><p>Count distinct ways to climb to the top taking 1 or 2 steps at a time.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Count distinct ways to climb to the top taking 1 or 2 steps at a time.</p><h3>Real-life example</h3><p>A shop totals receipts and counts how often each product is sold.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: n=3
+Output: 3</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(n). Space: O(1).
 public class Solution70 {
@@ -1013,7 +1067,8 @@ public class Solution70 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>47. Coin Change (LC #322) [Medium]</h2><p>Return the fewest number of coins needed to make up a given amount.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>47. Coin Change (LC #322) [Medium]</h2><p>Return the fewest number of coins needed to make up a given amount.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Return the fewest number of coins needed to make up a given amount.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: coins=[1,2,5], amount=11
+Output: 3</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.Arrays;
 
@@ -1030,7 +1085,8 @@ public class Solution322 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>48. House Robber (LC #198) [Medium]</h2><p>Maximize the amount of money robbed without robbing two adjacent houses.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>48. House Robber (LC #198) [Medium]</h2><p>Maximize the amount of money robbed without robbing two adjacent houses.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Maximize the amount of money robbed without robbing two adjacent houses.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[1,2,3,1]
+Output: 4</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(n). Space: O(1).
 public class Solution198 {
@@ -1045,7 +1101,8 @@ public class Solution198 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>49. Longest Increasing Subsequence (LC #300) [Medium]</h2><p>Return the length of the longest strictly increasing subsequence.</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>49. Longest Increasing Subsequence (LC #300) [Medium]</h2><p>Return the length of the longest strictly increasing subsequence.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Return the length of the longest strictly increasing subsequence.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[10,9,2,5,3,7,101,18]
+Output: 4</code></pre></section><pre><code>package com.practice.datastructures;
 
 // Time: O(n log n). Space: O(n).
 public class Solution300 {
@@ -1066,7 +1123,8 @@ public class Solution300 {
     }
 }</code></pre></article>
 
-<article class="problem"><h2>50. Subsets (LC #78) [Medium]</h2><p>Given an integer array of unique elements, return all possible subsets (Backtracking).</p><pre><code>package com.practice.datastructures;
+<article class="problem"><h2>50. Subsets (LC #78) [Medium]</h2><p>Given an integer array of unique elements, return all possible subsets (Backtracking).</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Given an integer array of unique elements, return all possible subsets (Backtracking).</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Backtracking:</strong> Backtracking tries a choice, explores it, and undoes it if it cannot lead to a solution.<br>It is like testing routes in a maze and returning to the last junction when one is blocked.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[1,2]
+Output: [[],[1],[2],[1,2]]</code></pre></section><pre><code>package com.practice.datastructures;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -15,6 +15,14 @@
     .complexity { color:var(--muted); font-size:.92rem; margin:.8rem 0 .3rem; }
     pre { max-width:100%; overflow-x:auto; background:var(--code); color:#eef2ff; border-radius:6px; padding:1rem; margin:.35rem 0 0; }
     code { font-family:Consolas,"Courier New",monospace; font-size:.92rem; }
+  
+    .learning-notes { margin: 14px 0 18px; padding: 14px 16px; border-left: 3px solid var(--accent); border-radius: 6px; background: #f7f8fa; }
+    .learning-notes h3 { margin: 0 0 5px; font-size: .98rem; }
+    .learning-notes p { margin: 5px 0; }
+    .term-list { margin: 5px 0 0; padding-left: 20px; }
+    .term-list li { margin: 5px 0; }
+    .sample-io { margin: 10px 0 0; padding: 12px; border: 1px solid var(--border); border-radius: 7px; background: #f1f3f6; color: var(--text); overflow-x: auto; font: .9rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; }
+    .sample-label { font-weight: 700; }
   </style>
 </head>
 <body>
@@ -22,7 +30,8 @@
   <main>
     <article class="problem" id="problem-1">
       <h2><span class="problem-number">1.</span> Print Even and Odd</h2>
-      <p class="statement">Use two threads to print even and odd numbers alternately from 1 to 100.</p>
+      <p class="statement">Use two threads to print even and odd numbers alternately from 1 to 100.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Use two threads to print even and odd numbers alternately from 1 to 100.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: limit=10
+Output: 1 2 3 4 5 6 7 8 9 10 in alternating odd/even turns</code></pre></section>
       <p class="complexity">Time: O(n); Space: O(1)</p>
       <pre><code>// Time: O(n); Space: O(1)
 package com.practice.multithreading;
@@ -55,7 +64,8 @@ public class EvenOddPrinter {
     </article>
     <article class="problem" id="problem-2">
       <h2><span class="problem-number">2.</span> Print 1-2-3 in Sequence</h2>
-      <p class="statement">Use three threads to print 1, 2, 3 sequentially in a loop up to N.</p>
+      <p class="statement">Use three threads to print 1, 2, 3 sequentially in a loop up to N.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Use three threads to print 1, 2, 3 sequentially in a loop up to N.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: N=6
+Output: 1 2 3 1 2 3</code></pre></section>
       <p class="complexity">Time: O(n); Space: O(1)</p>
       <pre><code>// Time: O(n); Space: O(1)
 package com.practice.multithreading;
@@ -92,7 +102,8 @@ public class ThreeThreadPrinter {
     </article>
     <article class="problem" id="problem-3">
       <h2><span class="problem-number">3.</span> Producer-Consumer (wait/notify)</h2>
-      <p class="statement">Implement a classic bounded buffer using <code>synchronized</code>, <code>wait()</code>, and <code>notifyAll()</code>.</p>
+      <p class="statement">Implement a classic bounded buffer using <code>synchronized</code>, <code>wait()</code>, and <code>notifyAll()</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Implement a classic bounded buffer using synchronized, wait(), and notifyAll().</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Producer-Consumer:</strong> Producer-consumer is a pattern where one task creates items and another task processes them through a shared buffer.<br>A bakery makes bread while a counter worker serves each loaf.</li><li><strong>wait/notify:</strong> wait and notify let threads pause until another thread signals that shared work is ready.<br>It is like a customer waiting until a clerk calls the next ticket number.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: producer puts &quot;tea&quot; into a one-slot buffer
+Output: consumer takes &quot;tea&quot;</code></pre></section>
       <p class="complexity">Time: O(1) per operation; Space: O(capacity)</p>
       <pre><code>// Time: O(1) per operation; Space: O(capacity)
 package com.practice.multithreading;
@@ -121,7 +132,8 @@ public class SynchronizedBuffer&lt;T&gt; {
     </article>
     <article class="problem" id="problem-4">
       <h2><span class="problem-number">4.</span> Producer-Consumer (BlockingQueue)</h2>
-      <p class="statement">Implement Producer-Consumer using <code>ArrayBlockingQueue</code>.</p>
+      <p class="statement">Implement Producer-Consumer using <code>ArrayBlockingQueue</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Implement Producer-Consumer using ArrayBlockingQueue.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Producer-Consumer:</strong> Producer-consumer is a pattern where one task creates items and another task processes them through a shared buffer.<br>A bakery makes bread while a counter worker serves each loaf.</li><li><strong>BlockingQueue:</strong> A BlockingQueue safely passes items between threads and waits when it is empty or full.<br>It is like a delivery shelf where workers wait for space or a package.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: producer sends 1, 2, 3 through an ArrayBlockingQueue
+Output: consumer receives 1, 2, 3</code></pre></section>
       <p class="complexity">Time: O(1) per operation; Space: O(capacity)</p>
       <pre><code>// Time: O(1) per operation; Space: O(capacity)
 package com.practice.multithreading;
@@ -146,7 +158,8 @@ public class BlockingQueueProducerConsumer {
     </article>
     <article class="problem" id="problem-5">
       <h2><span class="problem-number">5.</span> FizzBuzz Multithreaded (LC #1195)</h2>
-      <p class="statement">Coordinate 4 threads to print Fizz, Buzz, FizzBuzz, and numbers sequentially.</p>
+      <p class="statement">Coordinate 4 threads to print Fizz, Buzz, FizzBuzz, and numbers sequentially.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Coordinate 4 threads to print Fizz, Buzz, FizzBuzz, and numbers sequentially.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: n=15
+Output: 1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz</code></pre></section>
       <p class="complexity">Time: O(n); Space: O(1)</p>
       <pre><code>// Time: O(n); Space: O(1)
 package com.practice.multithreading;
@@ -181,7 +194,8 @@ public class FizzBuzz {
     </article>
     <article class="problem" id="problem-6">
       <h2><span class="problem-number">6.</span> Print Zero Even Odd (LC #1116)</h2>
-      <p class="statement">Coordinate 3 threads to print <code>01020304...</code>.</p>
+      <p class="statement">Coordinate 3 threads to print <code>01020304...</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Coordinate 3 threads to print 01020304....</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: n=5
+Output: 0102030405</code></pre></section>
       <p class="complexity">Time: O(n); Space: O(1)</p>
       <pre><code>// Time: O(n); Space: O(1)
 package com.practice.multithreading;
@@ -227,7 +241,8 @@ public class ZeroEvenOdd {
     </article>
     <article class="problem" id="problem-7">
       <h2><span class="problem-number">7.</span> Deadlock Simulation &amp; Fix</h2>
-      <p class="statement">Write a program that intentionally causes a deadlock between two threads, then fix it using lock ordering.</p>
+      <p class="statement">Write a program that intentionally causes a deadlock between two threads, then fix it using lock ordering.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Write a program that intentionally causes a deadlock between two threads, then fix it using lock ordering.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Deadlock:</strong> A deadlock happens when tasks wait forever for resources held by each other.<br>It is like two cars facing each other on a one-lane bridge, each waiting for the other to reverse.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: two workers acquire the same locks in a consistent order
+Output: both complete without deadlock</code></pre></section>
       <p class="complexity">Time: O(1) deadlock, O(1) fixed; Space: O(1)</p>
       <pre><code>// Time: O(1) deadlock, O(1) fixed; Space: O(1)
 package com.practice.multithreading;
@@ -255,7 +270,8 @@ public class DeadlockDemo {
     </article>
     <article class="problem" id="problem-8">
       <h2><span class="problem-number">8.</span> Thread-Safe Singleton</h2>
-      <p class="statement">Implement a lazy, thread-safe Singleton using Double-Checked Locking with <code>volatile</code>.</p>
+      <p class="statement">Implement a lazy, thread-safe Singleton using Double-Checked Locking with <code>volatile</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Implement a lazy, thread-safe Singleton using Double-Checked Locking with volatile.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Singleton:</strong> A singleton allows only one shared instance of a class.<br>A building may use one shared central clock instead of giving every room its own clock.</li><li><strong>volatile:</strong> volatile makes a thread see the latest value written by another thread, but does not make multi-step updates atomic.<br>It is like a shared notice that workers can all see as soon as it changes.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: request the singleton twice
+Output: both references point to the same instance</code></pre></section>
       <p class="complexity">Time: O(1); Space: O(1)</p>
       <pre><code>// Time: O(1); Space: O(1)
 package com.practice.multithreading;
@@ -278,7 +294,8 @@ public class LazySingleton {
     </article>
     <article class="problem" id="problem-9">
       <h2><span class="problem-number">9.</span> Custom Thread Pool</h2>
-      <p class="statement">Implement a basic custom ThreadPool with a task queue and fixed worker threads.</p>
+      <p class="statement">Implement a basic custom ThreadPool with a task queue and fixed worker threads.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Implement a basic custom ThreadPool with a task queue and fixed worker threads.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Thread Pool:</strong> A thread pool reuses a fixed group of worker threads to handle many tasks.<br>It is like a small team of delivery drivers completing many orders in shifts.</li><li><strong>Queue:</strong> A queue processes items in the order they arrive.<br>A line at a ticket counter serves the person who arrived first.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: submit three numbered tasks to two workers
+Output: all three tasks complete; completion order may vary</code></pre></section>
       <p class="complexity">Time: O(1) submit average; Space: O(queue size + workers)</p>
       <pre><code>// Time: O(1) submit average; Space: O(queue size + workers)
 package com.practice.multithreading;
@@ -317,7 +334,8 @@ public class SimpleThreadPool implements AutoCloseable {
     </article>
     <article class="problem" id="problem-10">
       <h2><span class="problem-number">10.</span> Dining Philosophers (LC #1226)</h2>
-      <p class="statement">Implement a deadlock-free solution to the Dining Philosophers problem.</p>
+      <p class="statement">Implement a deadlock-free solution to the Dining Philosophers problem.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Implement a deadlock-free solution to the Dining Philosophers problem.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Deadlock:</strong> A deadlock happens when tasks wait forever for resources held by each other.<br>It is like two cars facing each other on a one-lane bridge, each waiting for the other to reverse.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: five philosophers request adjacent forks
+Output: each can eat in turn without a deadlock</code></pre></section>
       <p class="complexity">Time: O(n) state transitions; Space: O(n)</p>
       <pre><code>// Time: O(n) state transitions; Space: O(n)
 package com.practice.multithreading;
@@ -351,7 +369,8 @@ public class DiningPhilosophers {
     </article>
     <article class="problem" id="problem-11">
       <h2><span class="problem-number">11.</span> Building H2O (LC #1117)</h2>
-      <p class="statement">Coordinate Hydrogen and Oxygen threads using Semaphores to form H2O molecules.</p>
+      <p class="statement">Coordinate Hydrogen and Oxygen threads using Semaphores to form H2O molecules.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Coordinate Hydrogen and Oxygen threads using Semaphores to form H2O molecules.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: six hydrogen and three oxygen callbacks
+Output: three H2O groups are formed</code></pre></section>
       <p class="complexity">Time: O(n); Space: O(1)</p>
       <pre><code>// Time: O(n); Space: O(1)
 package com.practice.multithreading;
@@ -382,7 +401,8 @@ public class H2O {
     </article>
     <article class="problem" id="problem-12">
       <h2><span class="problem-number">12.</span> Rate Limiter (Token Bucket)</h2>
-      <p class="statement">Implement a thread-safe Token Bucket rate limiter.</p>
+      <p class="statement">Implement a thread-safe Token Bucket rate limiter.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Implement a thread-safe Token Bucket rate limiter.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Token Bucket:</strong> A token bucket adds permission tokens over time and allows a request only when a token is available.<br>It is like a ticket dispenser that releases a few service tickets each minute.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: capacity=2, refill=1 token/second; make 3 immediate requests
+Output: first two allowed, third denied</code></pre></section>
       <p class="complexity">Time: O(1) tryAcquire; Space: O(1)</p>
       <pre><code>// Time: O(1) tryAcquire; Space: O(1)
 package com.practice.multithreading;
@@ -416,7 +436,8 @@ public class TokenBucket {
     </article>
     <article class="problem" id="problem-13">
       <h2><span class="problem-number">13.</span> Custom CountDownLatch</h2>
-      <p class="statement">Implement your own simplified version of <code>CountDownLatch</code> using <code>wait/notify</code>.</p>
+      <p class="statement">Implement your own simplified version of <code>CountDownLatch</code> using <code>wait/notify</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Implement your own simplified version of CountDownLatch using wait/notify.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>CountDownLatch:</strong> A CountDownLatch makes tasks wait until a fixed number of signals arrive.<br>A race starts only after every runner has checked in.</li><li><strong>wait/notify:</strong> wait and notify let threads pause until another thread signals that shared work is ready.<br>It is like a customer waiting until a clerk calls the next ticket number.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: latch count=2; call countDown twice
+Output: await continues after the second signal</code></pre></section>
       <p class="complexity">Time: O(1) countDown and O(n) wakeup; Space: O(1)</p>
       <pre><code>// Time: O(1) countDown and O(n) wakeup; Space: O(1)
 package com.practice.multithreading;
@@ -440,7 +461,8 @@ public class SimpleCountDownLatch {
     </article>
     <article class="problem" id="problem-14">
       <h2><span class="problem-number">14.</span> Custom CyclicBarrier</h2>
-      <p class="statement">Implement a simplified <code>CyclicBarrier</code> that trips when N threads arrive.</p>
+      <p class="statement">Implement a simplified <code>CyclicBarrier</code> that trips when N threads arrive.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Implement a simplified CyclicBarrier that trips when N threads arrive.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>CyclicBarrier:</strong> A CyclicBarrier makes a group of tasks wait at the same point before continuing together.<br>A tour group waits for everyone before leaving a stop.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: three threads arrive at a three-party barrier
+Output: all three are released together</code></pre></section>
       <p class="complexity">Time: O(n) trip generation; Space: O(1)</p>
       <pre><code>// Time: O(n) trip generation; Space: O(1)
 package com.practice.multithreading;
@@ -471,7 +493,8 @@ public class SimpleCyclicBarrier {
     </article>
     <article class="problem" id="problem-15">
       <h2><span class="problem-number">15.</span> Parallel Array Sum</h2>
-      <p class="statement">Sum a large array of integers using <code>ForkJoinPool</code> (<code>RecursiveTask</code>).</p>
+      <p class="statement">Sum a large array of integers using <code>ForkJoinPool</code> (<code>RecursiveTask</code>).</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Sum a large array of integers using ForkJoinPool (RecursiveTask).</p><h3>Real-life example</h3><p>A shop totals receipts and counts how often each product is sold.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>ForkJoinPool:</strong> A ForkJoinPool splits a large task into smaller tasks and combines their results.<br>It is like several workers sorting separate boxes before adding their totals.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: array [1,2,3,4,5]
+Output: sum=15</code></pre></section>
       <p class="complexity">Time: O(n / p) parallel work; Space: O(log n) task stack</p>
       <pre><code>// Time: O(n / p) parallel work; Space: O(log n) task stack
 package com.practice.multithreading;
@@ -505,7 +528,8 @@ public class ParallelArraySum extends RecursiveTask&lt;Long&gt; {
     </article>
     <article class="problem" id="problem-16">
       <h2><span class="problem-number">16.</span> Reader-Writer Lock</h2>
-      <p class="statement">Implement a cache using <code>ReentrantReadWriteLock</code> allowing concurrent reads and exclusive writes.</p>
+      <p class="statement">Implement a cache using <code>ReentrantReadWriteLock</code> allowing concurrent reads and exclusive writes.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Implement a cache using ReentrantReadWriteLock allowing concurrent reads and exclusive writes.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Reader-Writer Lock:</strong> A reader-writer lock allows many readers together but gives a writer exclusive access.<br>Several people may read a notice board, but one person must have it alone to edit it.</li><li><strong>Cache:</strong> A cache keeps recently useful data nearby so it can be reused quickly.<br>A browser saves page files locally so it does not need to download them again.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: two readers request a value while a writer updates it
+Output: both reads are safe; the write is exclusive</code></pre></section>
       <p class="complexity">Time: O(1) average cache operation; Space: O(n)</p>
       <pre><code>// Time: O(1) average cache operation; Space: O(n)
 package com.practice.multithreading;
@@ -530,7 +554,8 @@ public class LockedCache&lt;K, V&gt; {
     </article>
     <article class="problem" id="problem-17">
       <h2><span class="problem-number">17.</span> Async Pipeline with CompletableFuture</h2>
-      <p class="statement">Fetch user info, orders, and recommendations asynchronously in parallel and combine results.</p>
+      <p class="statement">Fetch user info, orders, and recommendations asynchronously in parallel and combine results.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Fetch user info, orders, and recommendations asynchronously in parallel and combine results.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>CompletableFuture:</strong> A CompletableFuture represents work that will finish later and can be combined with other work.<br>It is like tracking several deliveries and assembling an order when all arrive.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: user=42, orders=[A1], recommendations=[R1]
+Output: one combined result contains all three</code></pre></section>
       <p class="complexity">Time: O(max(fetch times)); Space: O(request results)</p>
       <pre><code>// Time: O(max(fetch times)); Space: O(request results)
 package com.practice.multithreading;
@@ -554,7 +579,8 @@ public class AsyncPipeline {
     </article>
     <article class="problem" id="problem-18">
       <h2><span class="problem-number">18.</span> Timeout Handling</h2>
-      <p class="statement">Execute a slow task using <code>ExecutorService</code> and <code>Future.get(timeout)</code> and handle <code>TimeoutException</code>.</p>
+      <p class="statement">Execute a slow task using <code>ExecutorService</code> and <code>Future.get(timeout)</code> and handle <code>TimeoutException</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Execute a slow task using ExecutorService and Future.get(timeout) and handle TimeoutException.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: task needs 3 seconds, timeout=1 second
+Output: timeout is reported after about 1 second</code></pre></section>
       <p class="complexity">Time: bounded by timeout; Space: O(1)</p>
       <pre><code>// Time: bounded by timeout; Space: O(1)
 package com.practice.multithreading;
@@ -583,7 +609,8 @@ public class TimeoutHandling {
     </article>
     <article class="problem" id="problem-19">
       <h2><span class="problem-number">19.</span> Thread-Safe Counter Benchmark</h2>
-      <p class="statement">Compare performance and accuracy of <code>synchronized</code>, <code>ReentrantLock</code>, <code>AtomicInteger</code>, and <code>LongAdder</code>.</p>
+      <p class="statement">Compare performance and accuracy of <code>synchronized</code>, <code>ReentrantLock</code>, <code>AtomicInteger</code>, and <code>LongAdder</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Compare performance and accuracy of synchronized, ReentrantLock, AtomicInteger, and LongAdder.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>AtomicInteger:</strong> An AtomicInteger safely changes an integer shared by threads as one indivisible operation.<br>It is like a single click counter that cannot lose a tap when several people press it.</li><li><strong>LongAdder:</strong> A LongAdder counts frequent updates from many threads with less contention than one shared counter.<br>It is like giving each cashier a tally sheet and adding the totals later.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: 4 threads increment 10000 times each
+Output: each counter reports 40000</code></pre></section>
       <p class="complexity">Time: O(workers * increments); Space: O(1) counter state</p>
       <pre><code>// Time: O(workers * increments); Space: O(1) counter state
 package com.practice.multithreading;
@@ -616,7 +643,8 @@ public class CounterBenchmark {
     </article>
     <article class="problem" id="problem-20">
       <h2><span class="problem-number">20.</span> Ping-Pong Threads</h2>
-      <p class="statement">Two threads alternating printing "Ping" and "Pong" 10 times.</p>
+      <p class="statement">Two threads alternating printing "Ping" and "Pong" 10 times.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Two threads alternating printing &quot;Ping&quot; and &quot;Pong&quot; 10 times.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: run 10 ping-pong turns
+Output: Ping Pong repeats 10 times</code></pre></section>
       <p class="complexity">Time: O(20); Space: O(1)</p>
       <pre><code>// Time: O(20); Space: O(1)
 package com.practice.multithreading;
@@ -648,7 +676,8 @@ public class PingPong {
     </article>
     <article class="problem" id="problem-21">
       <h2><span class="problem-number">21.</span> Parallel File Word Counter</h2>
-      <p class="statement">Read multiple files concurrently using an ExecutorService and aggregate total word counts into a <code>ConcurrentHashMap</code>.</p>
+      <p class="statement">Read multiple files concurrently using an ExecutorService and aggregate total word counts into a <code>ConcurrentHashMap</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Read multiple files concurrently using an ExecutorService and aggregate total word counts into a ConcurrentHashMap.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: file1=&quot;red blue&quot;, file2=&quot;blue green&quot;
+Output: {red=1, blue=2, green=1}</code></pre></section>
       <p class="complexity">Time: O(total bytes / parallelism); Space: O(files + unique words)</p>
       <pre><code>// Time: O(total bytes / parallelism); Space: O(files + unique words)
 package com.practice.multithreading;
@@ -680,7 +709,8 @@ public class ParallelFileWordCounter {
     </article>
     <article class="problem" id="problem-22">
       <h2><span class="problem-number">22.</span> Virtual Threads Demo (Java 21)</h2>
-      <p class="statement">Spawn 10,000 virtual threads performing simulated I/O (<code>Thread.sleep</code>) and compare memory/time with platform threads.</p>
+      <p class="statement">Spawn 10,000 virtual threads performing simulated I/O (<code>Thread.sleep</code>) and compare memory/time with platform threads.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Spawn 10,000 virtual threads performing simulated I/O (Thread.sleep) and compare memory/time with platform threads.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: start 10000 short I/O tasks on Java 21
+Output: 10000 virtual tasks complete</code></pre></section>
       <p class="complexity">Time: O(n); Space: O(n virtual thread state)</p>
       <pre><code>// Time: O(n); Space: O(n virtual thread state)
 package com.practice.multithreading;
@@ -709,7 +739,8 @@ public class VirtualThreadDemo {
     </article>
     <article class="problem" id="problem-23">
       <h2><span class="problem-number">23.</span> Graceful Shutdown</h2>
-      <p class="statement">Demonstrate proper shutdown of an <code>ExecutorService</code> (<code>shutdown()</code>, <code>awaitTermination()</code>, <code>shutdownNow()</code>).</p>
+      <p class="statement">Demonstrate proper shutdown of an <code>ExecutorService</code> (<code>shutdown()</code>, <code>awaitTermination()</code>, <code>shutdownNow()</code>).</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Demonstrate proper shutdown of an ExecutorService (shutdown(), awaitTermination(), shutdownNow()).</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: submit a task, then shut down the executor
+Output: task completes and executor terminates</code></pre></section>
       <p class="complexity">Time: bounded by await timeout; Space: O(active tasks)</p>
       <pre><code>// Time: bounded by await timeout; Space: O(active tasks)
 package com.practice.multithreading;
@@ -735,7 +766,8 @@ public class GracefulShutdown {
     </article>
     <article class="problem" id="problem-24">
       <h2><span class="problem-number">24.</span> UncaughtExceptionHandler</h2>
-      <p class="statement">Handle uncaught exceptions across multiple worker threads gracefully.</p>
+      <p class="statement">Handle uncaught exceptions across multiple worker threads gracefully.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Handle uncaught exceptions across multiple worker threads gracefully.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: worker throws IllegalStateException
+Output: uncaught exception handler reports it</code></pre></section>
       <p class="complexity">Time: O(1) handler notification; Space: O(1)</p>
       <pre><code>// Time: O(1) handler notification; Space: O(1)
 package com.practice.multithreading;
@@ -751,7 +783,8 @@ public class UncaughtExceptionDemo {
     </article>
     <article class="problem" id="problem-25">
       <h2><span class="problem-number">25.</span> ThreadLocal User Context</h2>
-      <p class="statement">Simulate a web server storing a per-request Transaction ID using <code>ThreadLocal</code> (and cleaning it up properly).</p>
+      <p class="statement">Simulate a web server storing a per-request Transaction ID using <code>ThreadLocal</code> (and cleaning it up properly).</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Simulate a web server storing a per-request Transaction ID using ThreadLocal (and cleaning it up properly).</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>ThreadLocal:</strong> ThreadLocal gives each thread its own copy of a value.<br>It is like each worker carrying a separate order slip that other workers cannot accidentally overwrite.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: request transaction id=&quot;tx-7&quot;
+Output: worker sees tx-7; ThreadLocal is cleared afterward</code></pre></section>
       <p class="complexity">Time: O(1) context get and set; Space: O(active threads)</p>
       <pre><code>// Time: O(1) context get and set; Space: O(active threads)
 package com.practice.multithreading;
@@ -769,7 +802,8 @@ public class RequestContext {
     </article>
     <article class="problem" id="problem-26">
       <h2><span class="problem-number">26.</span> Stop Thread Safely</h2>
-      <p class="statement">Demonstrate stopping a running background thread cleanly using a <code>volatile boolean</code> flag and <code>Thread.interrupt()</code>.</p>
+      <p class="statement">Demonstrate stopping a running background thread cleanly using a <code>volatile boolean</code> flag and <code>Thread.interrupt()</code>.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Demonstrate stopping a running background thread cleanly using a volatile boolean flag and Thread.interrupt().</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>volatile:</strong> volatile makes a thread see the latest value written by another thread, but does not make multi-step updates atomic.<br>It is like a shared notice that workers can all see as soon as it changes.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: signal a worker running a loop
+Output: worker stops cleanly</code></pre></section>
       <p class="complexity">Time: O(1) stop; Space: O(1)</p>
       <pre><code>// Time: O(1) stop; Space: O(1)
 package com.practice.multithreading;
@@ -795,7 +829,8 @@ public class SafeStop {
     </article>
     <article class="problem" id="problem-27">
       <h2><span class="problem-number">27.</span> Barrier-Based Matrix Multiplication</h2>
-      <p class="statement">Multiply two matrices concurrently by assigning rows to different threads.</p>
+      <p class="statement">Multiply two matrices concurrently by assigning rows to different threads.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Multiply two matrices concurrently by assigning rows to different threads.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: A=[[1,2],[3,4]], B=[[5,6],[7,8]]
+Output: [[19,22],[43,50]]</code></pre></section>
       <p class="complexity">Time: O(r * c * k) total; Space: O(r * c)</p>
       <pre><code>// Time: O(r * c * k) total; Space: O(r * c)
 package com.practice.multithreading;
@@ -829,7 +864,8 @@ public class ParallelMatrixMultiply {
     </article>
     <article class="problem" id="problem-28">
       <h2><span class="problem-number">28.</span> Bounded Blocking Queue with Locks</h2>
-      <p class="statement">Implement a bounded blocking queue using <code>ReentrantLock</code> and two <code>Condition</code> objects (<code>notFull</code>, <code>notEmpty</code>).</p>
+      <p class="statement">Implement a bounded blocking queue using <code>ReentrantLock</code> and two <code>Condition</code> objects (<code>notFull</code>, <code>notEmpty</code>).</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Implement a bounded blocking queue using ReentrantLock and two Condition objects (notFull, notEmpty).</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Queue:</strong> A queue processes items in the order they arrive.<br>A line at a ticket counter serves the person who arrived first.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: capacity=2; put A, put B, take
+Output: returns A and signals that space is available</code></pre></section>
       <p class="complexity">Time: O(1) put and take; Space: O(capacity)</p>
       <pre><code>// Time: O(1) put and take; Space: O(capacity)
 package com.practice.multithreading;
@@ -861,7 +897,8 @@ public class LockedBlockingQueue&lt;T&gt; {
     </article>
     <article class="problem" id="problem-29">
       <h2><span class="problem-number">29.</span> Asynchronous Retry Mechanism</h2>
-      <p class="statement">Write a wrapper using <code>CompletableFuture</code> that retries a failing async operation up to 3 times with backoff.</p>
+      <p class="statement">Write a wrapper using <code>CompletableFuture</code> that retries a failing async operation up to 3 times with backoff.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Write a wrapper using CompletableFuture that retries a failing async operation up to 3 times with backoff.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>CompletableFuture:</strong> A CompletableFuture represents work that will finish later and can be combined with other work.<br>It is like tracking several deliveries and assembling an order when all arrive.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: async operation fails twice then succeeds
+Output: succeeds on attempt 3</code></pre></section>
       <p class="complexity">Time: up to 3 operation costs plus backoff; Space: O(1)</p>
       <pre><code>// Time: up to 3 operation costs plus backoff; Space: O(1)
 package com.practice.multithreading;
@@ -894,7 +931,8 @@ public class AsyncRetry {
     </article>
     <article class="problem" id="problem-30">
       <h2><span class="problem-number">30.</span> Livelock Demonstration</h2>
-      <p class="statement">Create a simple livelock scenario between two polite threads yielding to each other, then resolve it.</p>
+      <p class="statement">Create a simple livelock scenario between two polite threads yielding to each other, then resolve it.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Create a simple livelock scenario between two polite threads yielding to each other, then resolve it.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Livelock:</strong> A livelock happens when tasks keep reacting to each other but make no progress.<br>It is like two people repeatedly stepping aside in the same direction in a hallway.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: two polite workers share one resource
+Output: randomized backoff lets one proceed and the livelock ends</code></pre></section>
       <p class="complexity">Time: O(1) resolution; Space: O(1)</p>
       <pre><code>// Time: O(1) resolution; Space: O(1)
 package com.practice.multithreading;

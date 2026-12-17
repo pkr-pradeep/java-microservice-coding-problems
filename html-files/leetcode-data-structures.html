@@ -19,7 +19,15 @@ h1 { margin:0; font-size:clamp(1.8rem,5vw,2.5rem); line-height:1.2; }
 pre { margin:0; padding:16px; border:1px solid var(--border); border-radius:8px; background:var(--code); overflow-x:auto; }
 code { font:0.88rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; }
 .note { color:var(--muted); font-size:.9rem; }
-</style>
+
+    .learning-notes { margin: 14px 0 18px; padding: 14px 16px; border-left: 3px solid var(--accent); border-radius: 6px; background: #f7f8fa; }
+    .learning-notes h3 { margin: 0 0 5px; font-size: .98rem; }
+    .learning-notes p { margin: 5px 0; }
+    .term-list { margin: 5px 0 0; padding-left: 20px; }
+    .term-list li { margin: 5px 0; }
+    .sample-io { margin: 10px 0 0; padding: 12px; border: 1px solid var(--border); border-radius: 7px; background: #f1f3f6; color: var(--text); overflow-x: auto; font: .9rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; }
+    .sample-label { font-weight: 700; }
+  </style>
 </head>
 <body>
 <main>
@@ -29,7 +37,8 @@ code { font:0.88rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; }
 <section aria-label="Problems">
 <article class="problem">
 <h2>1. Two Sum (LC #1)</h2>
-<p>Two Sum (LC #1): Find indices of two numbers that add up to a target.</p>
+<p>Two Sum (LC #1): Find indices of two numbers that add up to a target.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Two Sum (LC #1): Find indices of two numbers that add up to a target.</p><h3>Real-life example</h3><p>A shop totals receipts and counts how often each product is sold.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[2,7,11,15], target=9
+Output: [0,1]</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 import java.util.*;
@@ -49,7 +58,8 @@ public class Solution01 {
 </article>
 <article class="problem">
 <h2>2. Best Time to Buy and Sell Stock (LC #121)</h2>
-<p>Best Time to Buy and Sell Stock (LC #121): Maximize profit from a single buy and sell.</p>
+<p>Best Time to Buy and Sell Stock (LC #121): Maximize profit from a single buy and sell.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Best Time to Buy and Sell Stock (LC #121): Maximize profit from a single buy and sell.</p><h3>Real-life example</h3><p>A shop totals receipts and counts how often each product is sold.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: prices=[7,1,5,3,6,4]
+Output: 5</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 public class Solution121 {
@@ -66,7 +76,8 @@ public class Solution121 {
 </article>
 <article class="problem">
 <h2>3. Contains Duplicate (LC #217)</h2>
-<p>Contains Duplicate (LC #217): Return true if any value appears at least twice.</p>
+<p>Contains Duplicate (LC #217): Return true if any value appears at least twice.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Contains Duplicate (LC #217): Return true if any value appears at least twice.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[1,2,3,1]
+Output: true</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 import java.util.*;
@@ -82,7 +93,8 @@ public class Solution217 {
 </article>
 <article class="problem">
 <h2>4. Product of Array Except Self (LC #238)</h2>
-<p>Product of Array Except Self (LC #238): Return array where output[i] is product of all elements except nums[i] without division.</p>
+<p>Product of Array Except Self (LC #238): Return array where output[i] is product of all elements except nums[i] without division.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Product of Array Except Self (LC #238): Return array where output[i] is product of all elements except nums[i] without division.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[1,2,3,4]
+Output: [24,12,8,6]</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 public class Solution238 {
@@ -102,7 +114,8 @@ public class Solution238 {
 </article>
 <article class="problem">
 <h2>5. Maximum Subarray / Kadane&#x27;s Algorithm (LC #53)</h2>
-<p>Maximum Subarray / Kadane&#x27;s Algorithm (LC #53): Find contiguous subarray with the largest sum.</p>
+<p>Maximum Subarray / Kadane&#x27;s Algorithm (LC #53): Find contiguous subarray with the largest sum.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Maximum Subarray / Kadane&#x27;s Algorithm (LC #53): Find contiguous subarray with the largest sum.</p><h3>Real-life example</h3><p>A leaderboard or sorted catalog makes the best match quick to find.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Kadane:</strong> Kadane's algorithm keeps the best sum ending at each position to find the strongest continuous range.<br>It is like tracking the best running profit streak without restarting every possible day.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[-2,1,-3,4,-1,2,1,-5,4]
+Output: 6</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 public class Solution53 {
@@ -119,7 +132,8 @@ public class Solution53 {
 </article>
 <article class="problem">
 <h2>6. Merge Intervals (LC #56)</h2>
-<p>Merge Intervals (LC #56): Merge all overlapping intervals.</p>
+<p>Merge Intervals (LC #56): Merge all overlapping intervals.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Merge Intervals (LC #56): Merge all overlapping intervals.</p><h3>Real-life example</h3><p>Several workers share a workbench, so they coordinate safely and finish each task.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: intervals=[[1,3],[2,6],[8,10],[15,18]]
+Output: [[1,6],[8,10],[15,18]]</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 import java.util.*;
@@ -141,7 +155,8 @@ public class Solution56 {
 </article>
 <article class="problem">
 <h2>7. Rotate Array (LC #189)</h2>
-<p>Rotate Array (LC #189): Rotate an array to the right by k steps in-place.</p>
+<p>Rotate Array (LC #189): Rotate an array to the right by k steps in-place.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Rotate Array (LC #189): Rotate an array to the right by k steps in-place.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[1,2,3,4,5], k=2
+Output: [4,5,1,2,3]</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 public class Solution189 {
@@ -161,7 +176,8 @@ public class Solution189 {
 </article>
 <article class="problem">
 <h2>8. Move Zeroes (LC #283)</h2>
-<p>Move Zeroes (LC #283): Move all 0s to the end while maintaining relative order of non-zero elements.</p>
+<p>Move Zeroes (LC #283): Move all 0s to the end while maintaining relative order of non-zero elements.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Move Zeroes (LC #283): Move all 0s to the end while maintaining relative order of non-zero elements.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[0,1,0,3,12]
+Output: [1,3,12,0,0]</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 public class Solution283 {
@@ -175,7 +191,8 @@ public class Solution283 {
 </article>
 <article class="problem">
 <h2>9. 3Sum (LC #15)</h2>
-<p>3Sum (LC #15): Find all unique triplets in the array that sum to zero.</p>
+<p>3Sum (LC #15): Find all unique triplets in the array that sum to zero.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>3Sum (LC #15): Find all unique triplets in the array that sum to zero.</p><h3>Real-life example</h3><p>A shop totals receipts and counts how often each product is sold.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[-1,0,1,2,-1,-4]
+Output: [[-1,-1,2],[-1,0,1]]</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 import java.util.*;
@@ -205,7 +222,8 @@ public class Solution15 {
 </article>
 <article class="problem">
 <h2>10. Container With Most Water (LC #11)</h2>
-<p>Container With Most Water (LC #11): Find two lines that together with the x-axis form a container holding the most water.</p>
+<p>Container With Most Water (LC #11): Find two lines that together with the x-axis form a container holding the most water.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Container With Most Water (LC #11): Find two lines that together with the x-axis form a container holding the most water.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: height=[1,8,6,2,5,4,8,3,7]
+Output: 49</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 public class Solution11 {
@@ -223,7 +241,8 @@ public class Solution11 {
 </article>
 <article class="problem">
 <h2>11. Valid Parentheses (LC #20)</h2>
-<p>Valid Parentheses (LC #20): Determine if the input string of brackets is valid.</p>
+<p>Valid Parentheses (LC #20): Determine if the input string of brackets is valid.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Valid Parentheses (LC #20): Determine if the input string of brackets is valid.</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: s=&quot;()[]{}&quot;
+Output: true</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 import java.util.*;
@@ -246,7 +265,8 @@ public class Solution20 {
 </article>
 <article class="problem">
 <h2>12. Min Stack (LC #155)</h2>
-<p>Min Stack (LC #155): Design a stack supporting push, pop, top, and retrieving minimum element in O(1) time.</p>
+<p>Min Stack (LC #155): Design a stack supporting push, pop, top, and retrieving minimum element in O(1) time.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Min Stack (LC #155): Design a stack supporting push, pop, top, and retrieving minimum element in O(1) time.</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Stack:</strong> A stack processes the newest item before older items.<br>A stack of trays gives you the tray placed on top most recently.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: push(-2), push(0), push(-3), getMin()
+Output: -3</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 import java.util.*;
@@ -269,7 +289,8 @@ public class MinStack {
 </article>
 <article class="problem">
 <h2>13. Evaluate Reverse Polish Notation (LC #150)</h2>
-<p>Evaluate Reverse Polish Notation (LC #150): Evaluate an arithmetic expression in RPN.</p>
+<p>Evaluate Reverse Polish Notation (LC #150): Evaluate an arithmetic expression in RPN.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Evaluate Reverse Polish Notation (LC #150): Evaluate an arithmetic expression in RPN.</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>RPN:</strong> RPN means Reverse Polish Notation: operators come after the numbers they use.<br>A simple calculator can process &quot;2 3 +&quot; as 2 plus 3 using a stack.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: tokens=[&quot;2&quot;,&quot;1&quot;,&quot;+&quot;,&quot;3&quot;,&quot;*&quot;]
+Output: 9</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 import java.util.*;
@@ -293,7 +314,8 @@ public class Solution150 {
 </article>
 <article class="problem">
 <h2>14. Daily Temperatures (LC #739)</h2>
-<p>Daily Temperatures (LC #739): For each day, find how many days until a warmer temperature (Monotonic Stack).</p>
+<p>Daily Temperatures (LC #739): For each day, find how many days until a warmer temperature (Monotonic Stack).</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Daily Temperatures (LC #739): For each day, find how many days until a warmer temperature (Monotonic Stack).</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Monotonic Stack:</strong> A monotonic stack keeps its values in increasing or decreasing order to answer nearest-value questions quickly.<br>It is like keeping only the tallest useful buildings while scanning a skyline.</li><li><strong>Stack:</strong> A stack processes the newest item before older items.<br>A stack of trays gives you the tray placed on top most recently.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: temperatures=[73,74,75,71,69,72,76,73]
+Output: [1,1,4,2,1,1,0,0]</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 import java.util.*;
@@ -316,7 +338,8 @@ public class Solution739 {
 </article>
 <article class="problem">
 <h2>15. Next Greater Element I (LC #496)</h2>
-<p>Next Greater Element I (LC #496): Find the next greater element for each element in nums1 inside nums2.</p>
+<p>Next Greater Element I (LC #496): Find the next greater element for each element in nums1 inside nums2.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Next Greater Element I (LC #496): Find the next greater element for each element in nums1 inside nums2.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums1=[4,1,2], nums2=[1,3,4,2]
+Output: [-1,3,-1]</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 import java.util.*;
@@ -338,7 +361,8 @@ public class Solution496 {
 </article>
 <article class="problem">
 <h2>16. Decode String (LC #394)</h2>
-<p>Decode String (LC #394): Decode encoded strings like `3[a2[c]]` -&gt; `accaccacc`.</p>
+<p>Decode String (LC #394): Decode encoded strings like `3[a2[c]]` -&gt; `accaccacc`.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Decode String (LC #394): Decode encoded strings like 3[a2[c]] -&gt; accaccacc.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: s=&quot;3[a2[c]]&quot;
+Output: &quot;accaccacc&quot;</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 import java.util.*;
@@ -367,7 +391,8 @@ public class Solution394 {
 </article>
 <article class="problem">
 <h2>17. Asteroid Collision (LC #735)</h2>
-<p>Asteroid Collision (LC #735): Simulate collisions of asteroids moving left and right.</p>
+<p>Asteroid Collision (LC #735): Simulate collisions of asteroids moving left and right.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Asteroid Collision (LC #735): Simulate collisions of asteroids moving left and right.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: asteroids=[5,10,-5]
+Output: [5,10]</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 import java.util.*;
@@ -394,7 +419,8 @@ public class Solution735 {
 </article>
 <article class="problem">
 <h2>18. Largest Rectangle in Histogram (LC #84)</h2>
-<p>Largest Rectangle in Histogram (LC #84): Find the area of the largest rectangle in a histogram.</p>
+<p>Largest Rectangle in Histogram (LC #84): Find the area of the largest rectangle in a histogram.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Largest Rectangle in Histogram (LC #84): Find the area of the largest rectangle in a histogram.</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: heights=[2,1,5,6,2,3]
+Output: 10</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 import java.util.*;
@@ -419,7 +445,8 @@ public class Solution84 {
 </article>
 <article class="problem">
 <h2>19. Simplify Path (LC #71)</h2>
-<p>Simplify Path (LC #71): Simplify an absolute Unix-style file path.</p>
+<p>Simplify Path (LC #71): Simplify an absolute Unix-style file path.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Simplify Path (LC #71): Simplify an absolute Unix-style file path.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: path=&quot;/home//foo/&quot;
+Output: &quot;/home/foo&quot;</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 import java.util.*;
@@ -441,7 +468,8 @@ public class Solution71 {
 </article>
 <article class="problem">
 <h2>20. Car Fleet (LC #853)</h2>
-<p>Car Fleet (LC #853): Determine how many car fleets will arrive at the destination.</p>
+<p>Car Fleet (LC #853): Determine how many car fleets will arrive at the destination.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Car Fleet (LC #853): Determine how many car fleets will arrive at the destination.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: target=12, positions=[10,8,0,5,3], speeds=[2,4,1,1,3]
+Output: 3 fleets</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 import java.util.*;
@@ -466,7 +494,8 @@ public class Solution853 {
 </article>
 <article class="problem">
 <h2>21. Implement Queue using Stacks (LC #232)</h2>
-<p>Implement Queue using Stacks (LC #232): Implement a FIFO queue using only two stacks.</p>
+<p>Implement Queue using Stacks (LC #232): Implement a FIFO queue using only two stacks.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Implement Queue using Stacks (LC #232): Implement a FIFO queue using only two stacks.</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Queue:</strong> A queue processes items in the order they arrive.<br>A line at a ticket counter serves the person who arrived first.</li><li><strong>FIFO:</strong> FIFO means First In, First Out: the item added earliest is handled first.<br>A grocery checkout line serves the customer who arrived first.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: push(1), push(2), peek(), pop()
+Output: 1, then 1</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 import java.util.*;
@@ -486,7 +515,8 @@ public class MyQueue {
 </article>
 <article class="problem">
 <h2>22. Implement Stack using Queues (LC #225)</h2>
-<p>Implement Stack using Queues (LC #225): Implement a LIFO stack using only two queues.</p>
+<p>Implement Stack using Queues (LC #225): Implement a LIFO stack using only two queues.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Implement Stack using Queues (LC #225): Implement a LIFO stack using only two queues.</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Stack:</strong> A stack processes the newest item before older items.<br>A stack of trays gives you the tray placed on top most recently.</li><li><strong>LIFO:</strong> LIFO means Last In, First Out: the newest item is handled first.<br>A stack of plates gives you the plate placed on top most recently.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: push(1), push(2), top(), pop()
+Output: 2, then 2</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 import java.util.*;
@@ -505,7 +535,8 @@ public class MyStack {
 </article>
 <article class="problem">
 <h2>23. Number of Recent Calls (LC #933)</h2>
-<p>Number of Recent Calls (LC #933): Count requests that happened in the past 3000 milliseconds.</p>
+<p>Number of Recent Calls (LC #933): Count requests that happened in the past 3000 milliseconds.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Number of Recent Calls (LC #933): Count requests that happened in the past 3000 milliseconds.</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: ping(1), ping(100), ping(3001), ping(3002)
+Output: 3 requests in the last call window</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 import java.util.*;
@@ -522,7 +553,8 @@ public class RecentCounter {
 </article>
 <article class="problem">
 <h2>24. Sliding Window Maximum (LC #239)</h2>
-<p>Sliding Window Maximum (LC #239): Return the max element in each sliding window of size k using a Monotonic Deque.</p>
+<p>Sliding Window Maximum (LC #239): Return the max element in each sliding window of size k using a Monotonic Deque.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Sliding Window Maximum (LC #239): Return the max element in each sliding window of size k using a Monotonic Deque.</p><h3>Real-life example</h3><p>A person organizes a small set of everyday items and checks that the result follows the stated rule.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Monotonic Deque:</strong> A monotonic deque keeps candidate values ordered while a window moves through data.<br>It is like tracking the tallest person in each moving group without recounting everyone.</li><li><strong>Sliding Window:</strong> A sliding window tracks a fixed-size portion of a sequence as it moves along.<br>It is like looking at the last seven days of weather and shifting the view by one day.</li><li><strong>Window:</strong> A window is the current consecutive range of items being examined.<br>A weather report might calculate the average temperature over the most recent five days.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[1,3,-1,-3,5,3,6,7], k=3
+Output: [3,3,5,5,6,7]</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 import java.util.*;
@@ -545,7 +577,8 @@ public class Solution239 {
 </article>
 <article class="problem">
 <h2>25. Design Circular Queue (LC #622)</h2>
-<p>Design Circular Queue (LC #622): Implement a circular queue using a fixed-size array.</p>
+<p>Design Circular Queue (LC #622): Implement a circular queue using a fixed-size array.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Design Circular Queue (LC #622): Implement a circular queue using a fixed-size array.</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Queue:</strong> A queue processes items in the order they arrive.<br>A line at a ticket counter serves the person who arrived first.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: capacity=3; enqueue 1,2,3; front(); rear()
+Output: front=1, rear=3</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 public class MyCircularQueue {
@@ -576,7 +609,8 @@ public class MyCircularQueue {
 </article>
 <article class="problem">
 <h2>26. Rotting Oranges (LC #994)</h2>
-<p>Rotting Oranges (LC #994): Find minimum minutes until no fresh orange remains using BFS Queue.</p>
+<p>Rotting Oranges (LC #994): Find minimum minutes until no fresh orange remains using BFS Queue.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Rotting Oranges (LC #994): Find minimum minutes until no fresh orange remains using BFS Queue.</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Queue:</strong> A queue processes items in the order they arrive.<br>A line at a ticket counter serves the person who arrived first.</li><li><strong>BFS:</strong> BFS means Breadth-First Search: it checks nearby nodes before moving farther away.<br>It is like exploring every street one block from home before checking the next block.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: grid=[[2,1,1],[1,1,0],[0,1,1]]
+Output: 4 minutes</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 import java.util.*;
@@ -610,7 +644,8 @@ public class Solution994 {
 </article>
 <article class="problem">
 <h2>27. Task Scheduler (LC #621)</h2>
-<p>Task Scheduler (LC #621): Find least number of units of time CPU needs to finish tasks with cooldowns (PriorityQueue + Queue).</p>
+<p>Task Scheduler (LC #621): Find least number of units of time CPU needs to finish tasks with cooldowns (PriorityQueue + Queue).</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Task Scheduler (LC #621): Find least number of units of time CPU needs to finish tasks with cooldowns (PriorityQueue + Queue).</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>PriorityQueue:</strong> A PriorityQueue returns the item with the highest priority before lower-priority items.<br>An emergency room sees the most urgent patient first.</li><li><strong>Queue:</strong> A queue processes items in the order they arrive.<br>A line at a ticket counter serves the person who arrived first.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: tasks=[A,A,A,B,B,B], cooldown=2
+Output: 8 units</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 public class Solution621 {
@@ -630,7 +665,8 @@ public class Solution621 {
 </article>
 <article class="problem">
 <h2>28. Dota2 Senate (LC #649)</h2>
-<p>Dota2 Senate (LC #649): Predict which party will win using two queues.</p>
+<p>Dota2 Senate (LC #649): Predict which party will win using two queues.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Dota2 Senate (LC #649): Predict which party will win using two queues.</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: senate=&quot;RDD&quot;
+Output: &quot;Dire&quot;</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 import java.util.*;
@@ -655,7 +691,8 @@ public class Solution649 {
 </article>
 <article class="problem">
 <h2>29. First Unique Character in a String (LC #387)</h2>
-<p>First Unique Character in a String (LC #387): Use a frequency map and queue (or array) to find the first non-repeating character index.</p>
+<p>First Unique Character in a String (LC #387): Use a frequency map and queue (or array) to find the first non-repeating character index.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>First Unique Character in a String (LC #387): Use a frequency map and queue (or array) to find the first non-repeating character index.</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Key terms, in simple words</h3><ul class="term-list"><li><strong>Frequency Map:</strong> A frequency map stores how many times each value appears.<br>A shop can tally how many of each product was sold today.</li><li><strong>Queue:</strong> A queue processes items in the order they arrive.<br>A line at a ticket counter serves the person who arrived first.</li></ul><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: s=&quot;leetcode&quot;
+Output: 0</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 public class Solution387 {
@@ -671,7 +708,8 @@ public class Solution387 {
 </article>
 <article class="problem">
 <h2>30. Design Hit Counter (LC #362)</h2>
-<p>Design Hit Counter (LC #362): Design a hit counter counting hits received in the past 5 minutes.</p>
+<p>Design Hit Counter (LC #362): Design a hit counter counting hits received in the past 5 minutes.</p><section class="learning-notes" aria-label="Explanation and example"><h3>Problem in simple terms</h3><p>Design Hit Counter (LC #362): Design a hit counter counting hits received in the past 5 minutes.</p><h3>Real-life example</h3><p>A checkout line or stack of trays shows how items are processed in order.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: hit(1), hit(2), hit(3), getHits(4)
+Output: 3</code></pre></section>
 <pre><code>package com.practice.datastructures;
 
 import java.util.*;
