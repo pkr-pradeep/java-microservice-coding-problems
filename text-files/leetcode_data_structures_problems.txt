@@ -1,0 +1,39 @@
+================================================================
+30 LEETCODE PROBLEMS (ARRAY, STACK, QUEUE)
+================================================================
+
+--- ARRAYS (10 Problems) ---
+1. Two Sum (LC #1): Find indices of two numbers that add up to a target.
+2. Best Time to Buy and Sell Stock (LC #121): Maximize profit from a single buy and sell.
+3. Contains Duplicate (LC #217): Return true if any value appears at least twice.
+4. Product of Array Except Self (LC #238): Return array where output[i] is product of all elements except nums[i] without division.
+5. Maximum Subarray / Kadane's Algorithm (LC #53): Find contiguous subarray with the largest sum.
+6. Merge Intervals (LC #56): Merge all overlapping intervals.
+7. Rotate Array (LC #189): Rotate an array to the right by k steps in-place.
+8. Move Zeroes (LC #283): Move all 0s to the end while maintaining relative order of non-zero elements.
+9. 3Sum (LC #15): Find all unique triplets in the array that sum to zero.
+10. Container With Most Water (LC #11): Find two lines that together with the x-axis form a container holding the most water.
+
+--- STACKS (10 Problems) ---
+11. Valid Parentheses (LC #20): Determine if the input string of brackets is valid.
+12. Min Stack (LC #155): Design a stack supporting push, pop, top, and retrieving minimum element in O(1) time.
+13. Evaluate Reverse Polish Notation (LC #150): Evaluate an arithmetic expression in RPN.
+14. Daily Temperatures (LC #739): For each day, find how many days until a warmer temperature (Monotonic Stack).
+15. Next Greater Element I (LC #496): Find the next greater element for each element in nums1 inside nums2.
+16. Decode String (LC #394): Decode encoded strings like `3[a2[c]]` -> `accaccacc`.
+17. Asteroid Collision (LC #735): Simulate collisions of asteroids moving left and right.
+18. Largest Rectangle in Histogram (LC #84): Find the area of the largest rectangle in a histogram.
+19. Simplify Path (LC #71): Simplify an absolute Unix-style file path.
+20. Car Fleet (LC #853): Determine how many car fleets will arrive at the destination.
+
+--- QUEUES & DEQUES (10 Problems) ---
+21. Implement Queue using Stacks (LC #232): Implement a FIFO queue using only two stacks.
+22. Implement Stack using Queues (LC #225): Implement a LIFO stack using only two queues.
+23. Number of Recent Calls (LC #933): Count requests that happened in the past 3000 milliseconds.
+24. Sliding Window Maximum (LC #239): Return the max element in each sliding window of size k using a Monotonic Deque.
+25. Design Circular Queue (LC #622): Implement a circular queue using a fixed-size array.
+26. Rotting Oranges (LC #994): Find minimum minutes until no fresh orange remains using BFS Queue.
+27. Task Scheduler (LC #621): Find least number of units of time CPU needs to finish tasks with cooldowns (PriorityQueue + Queue).
+28. Dota2 Senate (LC #649): Predict which party will win using two queues.
+29. First Unique Character in a String (LC #387): Use a frequency map and queue (or array) to find the first non-repeating character index.
+30. Design Hit Counter (LC #362): Design a hit counter counting hits received in the past 5 minutes.

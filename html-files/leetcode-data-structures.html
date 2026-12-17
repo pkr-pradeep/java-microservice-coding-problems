@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arrays, Stacks and Queues</title>
+<style>
+:root { color-scheme:light; --page:#f5f6f8; --surface:#fff; --text:#202a35; --muted:#647181; --accent:#40566f; --border:#dce2e8; --code:#f2f4f7; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--text); font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { width:min(980px,calc(100% - 32px)); margin:0 auto; padding:36px 0 52px; }
+nav,footer { margin:0 0 24px; } footer { margin-top:32px; margin-bottom:0; }
+a { color:var(--accent); }
+h1 { margin:0; font-size:clamp(1.8rem,5vw,2.5rem); line-height:1.2; }
+.source-title { color:var(--muted); margin:10px 0 24px; }
+.problem { margin:14px 0; padding:18px 20px; border:1px solid var(--border); border-radius:10px; background:var(--surface); }
+.problem h2 { margin:0 0 8px; font-size:1.08rem; }
+.problem p { margin:0 0 12px; }
+pre { margin:0; padding:16px; border:1px solid var(--border); border-radius:8px; background:var(--code); overflow-x:auto; }
+code { font:0.88rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; }
+.note { color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="home.html">Back to Home</a></nav>
+<h1>Arrays, Stacks and Queues</h1>
+<p class="source-title">30 LEETCODE PROBLEMS (ARRAY, STACK, QUEUE)</p>
+<section aria-label="Problems">
+<article class="problem">
+<h2>1. Two Sum (LC #1)</h2>
+<p>Two Sum (LC #1): Find indices of two numbers that add up to a target.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+public class Solution01 {
+    // Time O(n), space O(n).
+    public int[] twoSum(int[] nums, int target) {
+        Map&lt;Integer, Integer&gt; seen = new HashMap&lt;&gt;();
+        for (int i = 0; i &lt; nums.length; i++) {
+            int need = target - nums[i];
+            if (seen.containsKey(need)) return new int[]{seen.get(need), i};
+            seen.put(nums[i], i);
+        }
+        return new int[]{};
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>2. Best Time to Buy and Sell Stock (LC #121)</h2>
+<p>Best Time to Buy and Sell Stock (LC #121): Maximize profit from a single buy and sell.</p>
+<pre><code>package com.practice.datastructures;
+
+public class Solution121 {
+    // Time O(n), space O(1).
+    public int maxProfit(int[] prices) {
+        int low = Integer.MAX_VALUE, profit = 0;
+        for (int price : prices) {
+            low = Math.min(low, price);
+            profit = Math.max(profit, price - low);
+        }
+        return profit;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>3. Contains Duplicate (LC #217)</h2>
+<p>Contains Duplicate (LC #217): Return true if any value appears at least twice.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+public class Solution217 {
+    // Time O(n), space O(n).
+    public boolean containsDuplicate(int[] nums) {
+        Set&lt;Integer&gt; seen = new HashSet&lt;&gt;();
+        for (int n : nums) if (!seen.add(n)) return true;
+        return false;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>4. Product of Array Except Self (LC #238)</h2>
+<p>Product of Array Except Self (LC #238): Return array where output[i] is product of all elements except nums[i] without division.</p>
+<pre><code>package com.practice.datastructures;
+
+public class Solution238 {
+    // Time O(n), space O(1) excluding output.
+    public int[] productExceptSelf(int[] nums) {
+        int[] output = new int[nums.length];
+        output[0] = 1;
+        for (int i = 1; i &lt; nums.length; i++) output[i] = output[i - 1] * nums[i - 1];
+        int right = 1;
+        for (int i = nums.length - 1; i &gt;= 0; i--) {
+            output[i] *= right;
+            right *= nums[i];
+        }
+        return output;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>5. Maximum Subarray / Kadane&#x27;s Algorithm (LC #53)</h2>
+<p>Maximum Subarray / Kadane&#x27;s Algorithm (LC #53): Find contiguous subarray with the largest sum.</p>
+<pre><code>package com.practice.datastructures;
+
+public class Solution53 {
+    // Time O(n), space O(1).
+    public int maxSubArray(int[] nums) {
+        int best = nums[0], current = nums[0];
+        for (int i = 1; i &lt; nums.length; i++) {
+            current = Math.max(nums[i], current + nums[i]);
+            best = Math.max(best, current);
+        }
+        return best;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>6. Merge Intervals (LC #56)</h2>
+<p>Merge Intervals (LC #56): Merge all overlapping intervals.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+public class Solution56 {
+    // Time O(n log n), space O(n).
+    public int[][] merge(int[][] intervals) {
+        Arrays.sort(intervals, Comparator.comparingInt(a -&gt; a[0]));
+        List&lt;int[]&gt; result = new ArrayList&lt;&gt;();
+        for (int[] interval : intervals) {
+            if (result.isEmpty() || result.get(result.size() - 1)[1] &lt; interval[0])
+                result.add(interval);
+            else result.get(result.size() - 1)[1] =
+                Math.max(result.get(result.size() - 1)[1], interval[1]);
+        }
+        return result.toArray(int[][]::new);
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>7. Rotate Array (LC #189)</h2>
+<p>Rotate Array (LC #189): Rotate an array to the right by k steps in-place.</p>
+<pre><code>package com.practice.datastructures;
+
+public class Solution189 {
+    // Time O(n), space O(1).
+    public void rotate(int[] nums, int k) {
+        k %= nums.length;
+        reverse(nums, 0, nums.length - 1);
+        reverse(nums, 0, k - 1);
+        reverse(nums, k, nums.length - 1);
+    }
+    private void reverse(int[] nums, int left, int right) {
+        while (left &lt; right) {
+            int t = nums[left]; nums[left++] = nums[right]; nums[right--] = t;
+        }
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>8. Move Zeroes (LC #283)</h2>
+<p>Move Zeroes (LC #283): Move all 0s to the end while maintaining relative order of non-zero elements.</p>
+<pre><code>package com.practice.datastructures;
+
+public class Solution283 {
+    // Time O(n), space O(1).
+    public void moveZeroes(int[] nums) {
+        int position = 0;
+        for (int n : nums) if (n != 0) nums[position++] = n;
+        while (position &lt; nums.length) nums[position++] = 0;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>9. 3Sum (LC #15)</h2>
+<p>3Sum (LC #15): Find all unique triplets in the array that sum to zero.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+public class Solution15 {
+    // Time O(n^2), space O(n).
+    public List&lt;List&lt;Integer&gt;&gt; threeSum(int[] nums) {
+        Arrays.sort(nums);
+        List&lt;List&lt;Integer&gt;&gt; result = new ArrayList&lt;&gt;();
+        for (int i = 0; i &lt; nums.length - 2; i++) {
+            if (i &gt; 0 &amp;&amp; nums[i] == nums[i - 1]) continue;
+            int left = i + 1, right = nums.length - 1;
+            while (left &lt; right) {
+                int sum = nums[i] + nums[left] + nums[right];
+                if (sum == 0) {
+                    result.add(List.of(nums[i], nums[left], nums[right]));
+                    while (left &lt; right &amp;&amp; nums[left] == nums[left + 1]) left++;
+                    while (left &lt; right &amp;&amp; nums[right] == nums[right - 1]) right--;
+                    left++; right--;
+                } else if (sum &lt; 0) left++;
+                else right--;
+            }
+        }
+        return result;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>10. Container With Most Water (LC #11)</h2>
+<p>Container With Most Water (LC #11): Find two lines that together with the x-axis form a container holding the most water.</p>
+<pre><code>package com.practice.datastructures;
+
+public class Solution11 {
+    // Time O(n), space O(1).
+    public int maxArea(int[] height) {
+        int left = 0, right = height.length - 1, best = 0;
+        while (left &lt; right) {
+            best = Math.max(best, Math.min(height[left], height[right]) * (right - left));
+            if (height[left] &lt; height[right]) left++;
+            else right--;
+        }
+        return best;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>11. Valid Parentheses (LC #20)</h2>
+<p>Valid Parentheses (LC #20): Determine if the input string of brackets is valid.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+public class Solution20 {
+    // Time O(n), space O(n).
+    public boolean isValid(String s) {
+        Deque&lt;Character&gt; stack = new ArrayDeque&lt;&gt;();
+        for (char c : s.toCharArray()) {
+            if (c == &#x27;(&#x27; || c == &#x27;[&#x27; || c == &#x27;{&#x27;) stack.push(c);
+            else if (stack.isEmpty() ||
+                (c == &#x27;)&#x27; &amp;&amp; stack.peek() != &#x27;(&#x27;) ||
+                (c == &#x27;]&#x27; &amp;&amp; stack.peek() != &#x27;[&#x27;) ||
+                (c == &#x27;}&#x27; &amp;&amp; stack.peek() != &#x27;{&#x27;)) return false;
+            else stack.pop();
+        }
+        return stack.isEmpty();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>12. Min Stack (LC #155)</h2>
+<p>Min Stack (LC #155): Design a stack supporting push, pop, top, and retrieving minimum element in O(1) time.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+public class MinStack {
+    // Time O(1) per operation, space O(n).
+    private Deque&lt;Integer&gt; values = new ArrayDeque&lt;&gt;();
+    private Deque&lt;Integer&gt; minimums = new ArrayDeque&lt;&gt;();
+    public void push(int value) {
+        values.push(value);
+        if (minimums.isEmpty() || value &lt;= minimums.peek()) minimums.push(value);
+    }
+    public void pop() {
+        int value = values.pop();
+        if (value == minimums.peek()) minimums.pop();
+    }
+    public int top() { return values.peek(); }
+    public int getMin() { return minimums.peek(); }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>13. Evaluate Reverse Polish Notation (LC #150)</h2>
+<p>Evaluate Reverse Polish Notation (LC #150): Evaluate an arithmetic expression in RPN.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+public class Solution150 {
+    // Time O(n), space O(n).
+    public int evalRPN(String[] tokens) {
+        Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+        for (String token : tokens) {
+            switch (token) {
+                case &quot;+&quot; -&gt; stack.push(stack.pop() + stack.pop());
+                case &quot;-&quot; -&gt; { int right = stack.pop(); stack.push(stack.pop() - right); }
+                case &quot;*&quot; -&gt; stack.push(stack.pop() * stack.pop());
+                case &quot;/&quot; -&gt; { int right = stack.pop(); stack.push(stack.pop() / right); }
+                default -&gt; stack.push(Integer.parseInt(token));
+            }
+        }
+        return stack.pop();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>14. Daily Temperatures (LC #739)</h2>
+<p>Daily Temperatures (LC #739): For each day, find how many days until a warmer temperature (Monotonic Stack).</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+public class Solution739 {
+    // Time O(n), space O(n).
+    public int[] dailyTemperatures(int[] temperatures) {
+        int[] answer = new int[temperatures.length];
+        Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+        for (int i = 0; i &lt; temperatures.length; i++) {
+            while (!stack.isEmpty() &amp;&amp; temperatures[i] &gt; temperatures[stack.peek()]) {
+                int prior = stack.pop();
+                answer[prior] = i - prior;
+            }
+            stack.push(i);
+        }
+        return answer;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>15. Next Greater Element I (LC #496)</h2>
+<p>Next Greater Element I (LC #496): Find the next greater element for each element in nums1 inside nums2.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+public class Solution496 {
+    // Time O(n + m), space O(n).
+    public int[] nextGreaterElement(int[] nums1, int[] nums2) {
+        Map&lt;Integer, Integer&gt; next = new HashMap&lt;&gt;();
+        Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+        for (int n : nums2) {
+            while (!stack.isEmpty() &amp;&amp; n &gt; stack.peek()) next.put(stack.pop(), n);
+            stack.push(n);
+        }
+        int[] answer = new int[nums1.length];
+        for (int i = 0; i &lt; nums1.length; i++) answer[i] = next.getOrDefault(nums1[i], -1);
+        return answer;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>16. Decode String (LC #394)</h2>
+<p>Decode String (LC #394): Decode encoded strings like `3[a2[c]]` -&gt; `accaccacc`.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+public class Solution394 {
+    // Time O(output length), space O(output length).
+    public String decodeString(String s) {
+        Deque&lt;Integer&gt; counts = new ArrayDeque&lt;&gt;();
+        Deque&lt;StringBuilder&gt; parts = new ArrayDeque&lt;&gt;();
+        StringBuilder current = new StringBuilder();
+        int count = 0;
+        for (char c : s.toCharArray()) {
+            if (Character.isDigit(c)) count = count * 10 + (c - &#x27;0&#x27;);
+            else if (c == &#x27;[&#x27;) {
+                counts.push(count); count = 0; parts.push(current); current = new StringBuilder();
+            } else if (c == &#x27;]&#x27;) {
+                StringBuilder decoded = parts.pop();
+                int repeat = counts.pop();
+                for (int i = 0; i &lt; repeat; i++) decoded.append(current);
+                current = decoded;
+            } else current.append(c);
+        }
+        return current.toString();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>17. Asteroid Collision (LC #735)</h2>
+<p>Asteroid Collision (LC #735): Simulate collisions of asteroids moving left and right.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+public class Solution735 {
+    // Time O(n), space O(n).
+    public int[] asteroidCollision(int[] asteroids) {
+        Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+        for (int asteroid : asteroids) {
+            boolean gone = false;
+            while (!gone &amp;&amp; !stack.isEmpty() &amp;&amp; stack.peek() &gt; 0 &amp;&amp; asteroid &lt; 0) {
+                if (-asteroid &gt; stack.peek()) stack.pop();
+                else if (-asteroid == stack.peek()) { stack.pop(); gone = true; }
+                else gone = true;
+            }
+            if (!gone &amp;&amp; (asteroid &gt; 0 || stack.isEmpty() || stack.peek() &lt; 0))
+                stack.push(asteroid);
+        }
+        int[] result = new int[stack.size()];
+        for (int i = result.length - 1; i &gt;= 0; i--) result[i] = stack.pop();
+        return result;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>18. Largest Rectangle in Histogram (LC #84)</h2>
+<p>Largest Rectangle in Histogram (LC #84): Find the area of the largest rectangle in a histogram.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+public class Solution84 {
+    // Time O(n), space O(n).
+    public int largestRectangleArea(int[] heights) {
+        Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+        int best = 0;
+        for (int i = 0; i &lt;= heights.length; i++) {
+            int height = i == heights.length ? 0 : heights[i];
+            while (!stack.isEmpty() &amp;&amp; height &lt; heights[stack.peek()]) {
+                int h = heights[stack.pop()];
+                int left = stack.isEmpty() ? 0 : stack.peek() + 1;
+                best = Math.max(best, h * (i - left));
+            }
+            stack.push(i);
+        }
+        return best;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>19. Simplify Path (LC #71)</h2>
+<p>Simplify Path (LC #71): Simplify an absolute Unix-style file path.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+public class Solution71 {
+    // Time O(n), space O(n).
+    public String simplifyPath(String path) {
+        Deque&lt;String&gt; stack = new ArrayDeque&lt;&gt;();
+        for (String part : path.split(&quot;/&quot;)) {
+            if (part.isEmpty() || part.equals(&quot;.&quot;)) continue;
+            if (part.equals(&quot;..&quot;)) { if (!stack.isEmpty()) stack.pop(); }
+            else stack.push(part);
+        }
+        List&lt;String&gt; parts = new ArrayList&lt;&gt;(stack);
+        Collections.reverse(parts);
+        return &quot;/&quot; + String.join(&quot;/&quot;, parts);
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>20. Car Fleet (LC #853)</h2>
+<p>Car Fleet (LC #853): Determine how many car fleets will arrive at the destination.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+public class Solution853 {
+    // Time O(n log n), space O(n).
+    public int carFleet(int target, int[] position, int[] speed) {
+        int n = position.length;
+        double[][] cars = new double[n][2];
+        for (int i = 0; i &lt; n; i++)
+            cars[i] = new double[]{position[i], (double) (target - position[i]) / speed[i]};
+        Arrays.sort(cars, (a, b) -&gt; Double.compare(b[0], a[0]));
+        int fleets = 0;
+        double slowest = -1;
+        for (double[] car : cars) if (car[1] &gt; slowest) {
+            fleets++;
+            slowest = car[1];
+        }
+        return fleets;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>21. Implement Queue using Stacks (LC #232)</h2>
+<p>Implement Queue using Stacks (LC #232): Implement a FIFO queue using only two stacks.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+public class MyQueue {
+    // Time O(1) amortized push/pop, space O(n).
+    private Deque&lt;Integer&gt; input = new ArrayDeque&lt;&gt;();
+    private Deque&lt;Integer&gt; output = new ArrayDeque&lt;&gt;();
+    public void push(int value) { input.push(value); }
+    public int pop() { move(); return output.pop(); }
+    public int peek() { move(); return output.peek(); }
+    public boolean empty() { return input.isEmpty() &amp;&amp; output.isEmpty(); }
+    private void move() {
+        if (output.isEmpty()) while (!input.isEmpty()) output.push(input.pop());
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>22. Implement Stack using Queues (LC #225)</h2>
+<p>Implement Stack using Queues (LC #225): Implement a LIFO stack using only two queues.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+public class MyStack {
+    // Time O(n) push, O(1) pop/top, space O(n).
+    private Queue&lt;Integer&gt; queue = new ArrayDeque&lt;&gt;();
+    public void push(int value) {
+        queue.offer(value);
+        for (int i = 1; i &lt; queue.size(); i++) queue.offer(queue.poll());
+    }
+    public int pop() { return queue.poll(); }
+    public int top() { return queue.peek(); }
+    public boolean empty() { return queue.isEmpty(); }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>23. Number of Recent Calls (LC #933)</h2>
+<p>Number of Recent Calls (LC #933): Count requests that happened in the past 3000 milliseconds.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+public class RecentCounter {
+    // Time O(1) amortized, space O(3000).
+    private Deque&lt;Integer&gt; calls = new ArrayDeque&lt;&gt;();
+    public int ping(int timestamp) {
+        calls.offer(timestamp);
+        while (calls.peek() &lt; timestamp - 3000) calls.poll();
+        return calls.size();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>24. Sliding Window Maximum (LC #239)</h2>
+<p>Sliding Window Maximum (LC #239): Return the max element in each sliding window of size k using a Monotonic Deque.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+public class Solution239 {
+    // Time O(n), space O(k).
+    public int[] maxSlidingWindow(int[] nums, int k) {
+        if (nums.length == 0 || k == 0) return new int[0];
+        Deque&lt;Integer&gt; deque = new ArrayDeque&lt;&gt;();
+        int[] output = new int[nums.length - k + 1];
+        for (int i = 0; i &lt; nums.length; i++) {
+            while (!deque.isEmpty() &amp;&amp; deque.peek() &lt; i - k + 1) deque.poll();
+            while (!deque.isEmpty() &amp;&amp; nums[deque.peekLast()] &lt;= nums[i]) deque.pollLast();
+            deque.offer(i);
+            if (i &gt;= k - 1) output[i - k + 1] = nums[deque.peek()];
+        }
+        return output;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>25. Design Circular Queue (LC #622)</h2>
+<p>Design Circular Queue (LC #622): Implement a circular queue using a fixed-size array.</p>
+<pre><code>package com.practice.datastructures;
+
+public class MyCircularQueue {
+    // Time O(1) per operation, space O(k).
+    private int[] values;
+    private int head = -1, tail = -1, size;
+    public MyCircularQueue(int k) { values = new int[k]; }
+    public boolean enQueue(int value) {
+        if (isFull()) return false;
+        if (isEmpty()) head = 0;
+        tail = (tail + 1) % values.length;
+        values[tail] = value;
+        size++;
+        return true;
+    }
+    public boolean deQueue() {
+        if (isEmpty()) return false;
+        if (size == 1) head = tail = -1;
+        else head = (head + 1) % values.length;
+        size--;
+        return true;
+    }
+    public int Front() { return isEmpty() ? -1 : values[head]; }
+    public int Rear() { return isEmpty() ? -1 : values[tail]; }
+    public boolean isEmpty() { return size == 0; }
+    public boolean isFull() { return size == values.length; }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>26. Rotting Oranges (LC #994)</h2>
+<p>Rotting Oranges (LC #994): Find minimum minutes until no fresh orange remains using BFS Queue.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+public class Solution994 {
+    // Time O(rows * columns), space O(rows * columns).
+    public int orangesRotting(int[][] grid) {
+        int rows = grid.length, cols = grid[0].length, fresh = 0, minutes = 0;
+        Queue&lt;int[]&gt; queue = new ArrayDeque&lt;&gt;();
+        for (int r = 0; r &lt; rows; r++) for (int c = 0; c &lt; cols; c++) {
+            if (grid[r][c] == 2) queue.offer(new int[]{r, c});
+            else if (grid[r][c] == 1) fresh++;
+        }
+        int[][] directions = {{1,0},{-1,0},{0,1},{0,-1}};
+        while (!queue.isEmpty() &amp;&amp; fresh &gt; 0) {
+            minutes++;
+            int size = queue.size();
+            for (int i = 0; i &lt; size; i++) {
+                int[] position = queue.poll();
+                for (int[] direction : directions) {
+                    int r = position[0] + direction[0], c = position[1] + direction[1];
+                    if (r &gt;= 0 &amp;&amp; r &lt; rows &amp;&amp; c &gt;= 0 &amp;&amp; c &lt; cols &amp;&amp; grid[r][c] == 1) {
+                        grid[r][c] = 2; fresh--; queue.offer(new int[]{r, c});
+                    }
+                }
+            }
+        }
+        return fresh == 0 ? minutes : -1;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>27. Task Scheduler (LC #621)</h2>
+<p>Task Scheduler (LC #621): Find least number of units of time CPU needs to finish tasks with cooldowns (PriorityQueue + Queue).</p>
+<pre><code>package com.practice.datastructures;
+
+public class Solution621 {
+    // Time O(n), space O(1).
+    public int leastInterval(char[] tasks, int n) {
+        int[] count = new int[26];
+        int maximum = 0;
+        for (char task : tasks) {
+            count[task - &#x27;A&#x27;]++;
+            maximum = Math.max(maximum, count[task - &#x27;A&#x27;]);
+        }
+        int maxCount = 0;
+        for (int c : count) if (c == maximum) maxCount++;
+        return Math.max(tasks.length, (maximum - 1) * (n + 1) + maxCount);
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>28. Dota2 Senate (LC #649)</h2>
+<p>Dota2 Senate (LC #649): Predict which party will win using two queues.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+public class Solution649 {
+    // Time O(n), space O(n).
+    public String predictPartyVictory(String senate) {
+        Queue&lt;Integer&gt; radiant = new ArrayDeque&lt;&gt;();
+        Queue&lt;Integer&gt; dire = new ArrayDeque&lt;&gt;();
+        for (int i = 0; i &lt; senate.length(); i++)
+            (senate.charAt(i) == &#x27;R&#x27; ? radiant : dire).offer(i);
+        int nextRound = senate.length();
+        while (!radiant.isEmpty() &amp;&amp; !dire.isEmpty()) {
+            int r = radiant.poll(), d = dire.poll();
+            if (r &lt; d) radiant.offer(r + nextRound);
+            else dire.offer(d + nextRound);
+            nextRound++;
+        }
+        return radiant.isEmpty() ? &quot;Dire&quot; : &quot;Radiant&quot;;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>29. First Unique Character in a String (LC #387)</h2>
+<p>First Unique Character in a String (LC #387): Use a frequency map and queue (or array) to find the first non-repeating character index.</p>
+<pre><code>package com.practice.datastructures;
+
+public class Solution387 {
+    // Time O(n), space O(k).
+    public int firstUniqChar(String s) {
+        int[] count = new int[26];
+        for (char c : s.toCharArray()) count[c - &#x27;a&#x27;]++;
+        for (int i = 0; i &lt; s.length(); i++)
+            if (count[s.charAt(i) - &#x27;a&#x27;] == 1) return i;
+        return -1;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>30. Design Hit Counter (LC #362)</h2>
+<p>Design Hit Counter (LC #362): Design a hit counter counting hits received in the past 5 minutes.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+public class HitCounter {
+    // Time O(hits) amortized, space O(hits in window).
+    private Deque&lt;int[]&gt; hits = new ArrayDeque&lt;&gt;();
+    private int total;
+    public void hit(int timestamp) {
+        if (!hits.isEmpty() &amp;&amp; hits.peekLast()[0] == timestamp)
+            hits.peekLast()[1]++;
+        else hits.offerLast(new int[]{timestamp, 1});
+        total++;
+    }
+    public int getHits(int timestamp) {
+        while (!hits.isEmpty() &amp;&amp; hits.peek()[0] &lt;= timestamp - 300)
+            total -= hits.poll()[1];
+        return total;
+    }
+}</code></pre>
+</article>
+</section>
+<footer><a href="home.html">Back to Home</a></footer>
+</main>
+</body>
+</html>

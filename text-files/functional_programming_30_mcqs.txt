@@ -1,0 +1,190 @@
+================================================================
+30 MCQs: FUNCTIONAL PROGRAMMING IN JAVA
+================================================================
+
+1. What is a Functional Interface in Java?
+   A) An interface with no methods
+   B) An interface with exactly one abstract method (SAM)
+   C) An interface with only static methods
+   D) An interface with only default methods
+
+2. Is the `@FunctionalInterface` annotation mandatory for an interface to be used with lambda expressions?
+   A) Yes
+   B) No, it's optional but helps enforce the single abstract method rule at compile time
+   C) Only in Java 17+
+   D) Only for generic interfaces
+
+3. Can a Functional Interface contain multiple `default` and `static` methods?
+   A) Yes
+   B) No
+   C) Only static methods
+   D) Only default methods
+
+4. Which functional interface takes an argument of type `T` and returns a `boolean`?
+   A) Consumer<T>
+   B) Supplier<T>
+   C) Predicate<T>
+   D) Function<T, R>
+
+5. Which functional interface takes an argument of type `T` and returns `void`?
+   A) Consumer<T>
+   B) Supplier<T>
+   C) Function<T, R>
+   D) Predicate<T>
+
+6. Which functional interface takes NO arguments and returns a value of type `T`?
+   A) Consumer<T>
+   B) Supplier<T>
+   C) Function<T, R>
+   D) UnaryOperator<T>
+
+7. Which functional interface takes an argument of type `T` and returns a result of type `R`?
+   A) Predicate<T>
+   B) Consumer<T>
+   C) Function<T, R>
+   D) BiConsumer<T, U>
+
+8. What is `UnaryOperator<T>`?
+   A) A specialization of `Function<T, T>` where input and output have the same type
+   B) A function taking 2 arguments
+   C) A boolean test
+   D) A supplier
+
+9. What is `BinaryOperator<T>`?
+   A) A specialization of `BiFunction<T, T, T>` where both inputs and output have the same type
+   B) A function returning boolean
+   C) A bitwise operator
+   D) A consumer taking two values
+
+10. What is the abstract method name of `Predicate<T>`?
+    A) apply()
+    B) accept()
+    C) test()
+    D) get()
+
+11. What is the abstract method name of `Consumer<T>`?
+    A) accept()
+    B) apply()
+    C) get()
+    D) test()
+
+12. What is the abstract method name of `Supplier<T>`?
+    A) accept()
+    B) apply()
+    C) get()
+    D) supply()
+
+13. What is the abstract method name of `Function<T, R>`?
+    A) apply()
+    B) accept()
+    C) compute()
+    D) test()
+
+14. Which restriction applies to local variables captured by a lambda expression?
+    A) Must be `static`
+    B) Must be `final` or effectively final
+    C) Must be `volatile`
+    D) Must be `public`
+
+15. How do you compose two `Predicate` objects with a logical AND?
+    A) p1.combine(p2)
+    B) p1.and(p2)
+    C) Predicate.and(p1, p2)
+    D) p1 && p2
+
+16. What is the difference between `f1.andThen(f2)` and `f1.compose(f2)` in `Function`?
+    A) `andThen` runs `f1` then `f2`; `compose` runs `f2` then `f1`
+    B) `compose` runs `f1` then `f2`; `andThen` runs `f2` then `f1`
+    C) They are identical
+    D) `compose` only works on Strings
+
+17. What are the 4 types of Method References in Java?
+    A) Static, Instance of particular object, Instance of arbitrary object, Constructor (`::new`)
+    B) Public, Private, Protected, Default
+    C) Getter, Setter, Builder, Factory
+    D) Unary, Binary, Ternary, Variadic
+
+18. Which method reference is equivalent to `(s) -> System.out.println(s)`?
+    A) System::println
+    B) System.out::println
+    C) System.out.println()
+    D) PrintStream::println
+
+19. Which method reference is equivalent to `() -> new ArrayList<>()`?
+    A) ArrayList::create
+    B) ArrayList::new
+    C) new::ArrayList
+    D) List::new
+
+20. What is a "Pure Function"?
+    A) A function with no loops
+    B) A function whose output depends only on its inputs and has no side effects
+    C) A static method
+    D) A method that returns void
+
+21. What is `Optional<T>` primarily designed for?
+    A) Replacing all arrays
+    B) Representing a method return value that may be absent, reducing NullPointerExceptions
+    C) Storing key-value pairs
+    D) Synchronizing threads
+
+22. What is the difference between `optional.orElse(compute())` and `optional.orElseGet(() -> compute())`?
+    A) `orElse` always evaluates `compute()` even if present; `orElseGet` is lazy and evaluates only if empty
+    B) `orElseGet` always evaluates `compute()`
+    C) They behave identically
+    D) `orElse` throws exception if null
+
+23. Which method transforms the value inside an `Optional` if present?
+    A) transform()
+    B) map()
+    C) filter()
+    D) accept()
+
+24. Inside a lambda expression, what does the `this` keyword refer to?
+    A) The lambda expression itself
+    B) The enclosing class instance
+    C) The functional interface instance
+    D) null
+
+25. Which functional interface takes two arguments `T`, `U` and returns a `boolean`?
+    A) BiFunction<T, U, R>
+    B) BiPredicate<T, U>
+    C) BiConsumer<T, U>
+    D) BinaryOperator<T>
+
+26. Which functional interface is equivalent to `Runnable`?
+    A) Takes nothing, returns nothing (`() -> void`)
+    B) Takes nothing, returns T
+    C) Takes T, returns nothing
+    D) Takes T, returns R
+
+27. Which functional interface is equivalent to `Callable<V>`?
+    A) Supplier<V> (except Callable can throw a checked Exception)
+    B) Consumer<V>
+    C) Predicate<V>
+    D) Function<V, V>
+
+28. What is Currying in functional programming?
+    A) Converting a function with multiple arguments into a sequence of functions each taking a single argument
+    B) Combining two lists
+    C) Memoizing results
+    D) Avoiding recursion
+
+29. Does a lambda expression create a separate `.class` file during compilation?
+    A) Yes, always
+    B) No, Java uses `invokedynamic` at runtime
+    C) Only in Java 8
+    D) Yes, named `Lambda$1.class`
+
+30. Which method on `Optional` runs a Consumer only if a value is present?
+    A) ifPresent(Consumer)
+    B) isPresent(Consumer)
+    C) whenPresent(Consumer)
+    D) onPresent(Consumer)
+
+================================================================
+ANSWER KEY
+================================================================
+1.B  2.B  3.A  4.C  5.A  6.B  7.C  8.A  9.A  10.C
+11.A 12.C 13.A 14.B 15.B 16.A 17.A 18.B 19.B 20.B
+21.B 22.A 23.B 24.B 25.B 26.A 27.A 28.A 29.B 30.A

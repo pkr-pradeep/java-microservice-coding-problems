@@ -1,0 +1,34 @@
+================================================================
+30 JAVA STREAMS CODING PROBLEMS
+================================================================
+
+1. Filter Even Numbers: Given a list of integers, return a list containing only the even numbers.
+2. Convert Strings to Uppercase: Given a list of strings, convert all strings to uppercase using streams.
+3. Find First Element: Find the first element in a list of strings that starts with the letter "A".
+4. Sum of Elements: Calculate the sum of all integers in a list using reduce() and sum().
+5. Find Maximum and Minimum: Find the max and min values in a list of integers without using Collections.max/min.
+6. Remove Duplicates: Given a list of integers with duplicates, return a list of distinct integers.
+7. Sort Strings: Sort a list of strings in ascending and descending alphabetical order.
+8. Count Elements Matching Condition: Count how many strings in a list have a length greater than 5.
+9. Flatten a List of Lists: Convert a List<List<Integer>> into a single List<Integer> using flatMap().
+10. Group Strings by Length: Given a list of strings, group them by their length into a Map<Integer, List<String>>.
+11. Partition Numbers: Partition a list of integers into even and odd numbers using partitioningBy().
+12. Join Strings: Concatenate a list of strings into a single comma-separated string.
+13. Find Second Highest Number: Find the second largest distinct integer in a list.
+14. Word Frequency Count: Given a list of words, count the frequency of each word into a Map<String, Long>.
+15. Character Frequency in String: Count the frequency of each character in a given string using streams.
+16. Find Duplicate Elements: Return a Set of elements that appear more than once in a given list.
+17. First Non-Repeated Character: Find the first non-repeated character in a string using LinkedHashMap and streams.
+18. First Repeated Character: Find the first repeated character in a string using streams.
+19. Convert List to Map: Given a list of Employee objects (id, name), convert it to a Map<Integer, String>. (Handle duplicate keys).
+20. Average of Numbers: Calculate the average of a list of integers using IntStream.
+21. Check Any/All/None Match: Check if any number in a list is negative, all are positive, or none are zero.
+22. Generate Fibonacci Series: Generate the first 10 Fibonacci numbers using Stream.iterate().
+23. Sort Map by Values: Given a Map<String, Integer>, sort it by values in descending order and collect into a LinkedHashMap.
+24. Find Longest String: Find the longest string in a list of strings using reduce() or max().
+25. Top N Elements: Given a list of Employee objects with salaries, find the top 3 highest-paid employees.
+26. Average Salary by Department: Group employees by department and calculate the average salary for each department.
+27. Filter and Map: Given a list of integers, square each odd number and return a list of the results.
+28. Merge Two Lists and Remove Duplicates: Combine two lists of integers, sort them, and remove duplicates.
+29. Find Missing Number: Given a list of integers from 1 to N with one missing, find the missing number using streams.
+30. Summary Statistics: Use IntSummaryStatistics to get count, sum, min, max, and average of a list of integers in one pass.

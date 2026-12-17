@@ -1,0 +1,190 @@
+================================================================
+30 MCQs: MULTITHREADING, SYNCHRONIZATION, JAVA 17+ & VIRTUAL THREADS
+================================================================
+
+1. Which method is used to start a new thread of execution?
+   A) run()
+   B) start()
+   C) execute()
+   D) init()
+
+2. What happens if you call `t.run()` directly instead of `t.start()`?
+   A) It throws IllegalThreadStateException
+   B) It runs in a new daemon thread
+   C) It executes on the current calling thread without starting a new thread
+   D) It does nothing
+
+3. Which keyword guarantees visibility of changes to a variable across threads without providing atomicity?
+   A) synchronized
+   B) volatile
+   C) transient
+   D) static
+
+4. Which of the following must be called from within a `synchronized` block or method?
+   A) sleep()
+   B) yield()
+   C) wait(), notify(), notifyAll()
+   D) join()
+
+5. What is the main difference between `Thread.sleep()` and `Object.wait()`?
+   A) sleep() releases the lock; wait() holds the lock
+   B) wait() releases the monitor lock; sleep() retains the lock
+   C) sleep() cannot be interrupted
+   D) wait() is a static method
+
+6. In which Java version were Virtual Threads finalized as a standard feature?
+   A) Java 17
+   B) Java 19
+   C) Java 21
+   D) Java 23
+
+7. How do you create and start a Virtual Thread directly in Java 21+?
+   A) `new VirtualThread(runnable).start()`
+   B) `Thread.ofVirtual().start(runnable)`
+   C) `Thread.startVirtual(runnable)`
+   D) `Executors.newVirtualPool(runnable)`
+
+8. Which ExecutorService factory method creates one Virtual Thread per submitted task?
+   A) `Executors.newFixedVirtualThreadPool()`
+   B) `Executors.newVirtualThreadPerTaskExecutor()`
+   C) `Executors.newCachedVirtualExecutor()`
+   D) `Executors.newLightweightExecutor()`
+
+9. Virtual threads are always:
+   A) Platform threads
+   B) Daemon threads
+   C) High-priority threads
+   D) Single-core threads
+
+10. What is "pinning" in the context of Virtual Threads (Java 21)?
+    A) Assigning a virtual thread permanently to a CPU core
+    B) When a virtual thread cannot unmount from its carrier thread (e.g., inside a `synchronized` block doing blocking I/O)
+    C) Setting thread priority to MAX_PRIORITY
+    D) Locking a database row
+
+11. Which Java 17 feature restricts which classes can extend or implement a class/interface?
+    A) Records
+    B) Sealed Classes (`sealed`, `permits`)
+    C) Text Blocks
+    D) Pattern Matching
+
+12. Which keywords are allowed for subclasses of a `sealed` class in Java 17?
+    A) `public`, `private`, `protected`
+    B) `final`, `sealed`, `non-sealed`
+    C) `static`, `abstract`, `final`
+    D) `open`, `closed`, `fixed`
+
+13. Are Java `record` classes (standardized in Java 16/17) immutable and implicitly final?
+    A) Yes
+    B) No, they can be extended
+    C) Only if marked `final`
+    D) Only if fields are `private`
+
+14. Which Java 17 feature allows multi-line strings using `"""`?
+    A) String Interpolation
+    B) Text Blocks (standardized in Java 15, widely used in 17)
+    C) Raw Literals
+    D) Heredoc Strings
+
+15. Which lock class allows multiple concurrent readers but only one exclusive writer?
+    A) ReentrantLock
+    B) ReentrantReadWriteLock
+    C) Semaphore
+    D) CountDownLatch
+
+16. Which concurrency utility allows a thread to wait until a set of operations in other threads completes (one-time use)?
+    A) CyclicBarrier
+    B) CountDownLatch
+    C) Semaphore
+    D) Exchanger
+
+17. Which concurrency utility is reusable after all waiting threads reach the barrier point?
+    A) CountDownLatch
+    B) CyclicBarrier
+    C) FutureTask
+    D) AtomicInteger
+
+18. What does `ReentrantLock.tryLock()` do if the lock is already held by another thread?
+    A) Blocks indefinitely
+    B) Throws IllegalMonitorStateException
+    C) Immediately returns `false` without blocking
+    D) Terminates the thread
+
+19. Which class provides lock-free thread-safe integer operations using CAS (Compare-And-Swap)?
+    A) VolatileInteger
+    B) AtomicInteger
+    C) SyncInteger
+    D) SafeInteger
+
+20. For extremely high contention counters across many threads, which class generally outperforms `AtomicLong`?
+    A) LongAdder
+    B) SynchronizedLong
+    C) VolatileLong
+    D) BigInteger
+
+21. What is a Deadlock?
+    A) A thread running forever
+    B) Two or more threads waiting permanently for each other to release locks
+    C) A thread losing CPU time to higher-priority threads
+    D) An unhandled exception in a worker thread
+
+22. Which condition is best to use when avoiding `synchronized` pinning with Virtual Threads in Java 21?
+    A) `volatile`
+    B) `ReentrantLock`
+    C) `Thread.yield()`
+    D) `Object.wait()`
+
+23. What does `Thread.join()` do?
+    A) Merges two threads into one
+    B) Makes the current thread wait until the target thread terminates
+    C) Starts both threads simultaneously
+    D) Interrupts the target thread
+
+24. Which method returns a `CompletableFuture` that completes when ALL given futures complete?
+    A) `CompletableFuture.anyOf()`
+    B) `CompletableFuture.allOf()`
+    C) `CompletableFuture.waitAll()`
+    D) `CompletableFuture.joinAll()`
+
+25. In Java `synchronized` static methods, what object is used as the monitor lock?
+    A) `this`
+    B) The `Class<?>` object (e.g., `MyClass.class`)
+    C) The current `Thread` object
+    D) A new dummy `Object()`
+
+26. What is the difference between `ThreadLocal` and normal variables?
+    A) ThreadLocal is stored in the database
+    B) Each thread accessing a ThreadLocal gets its own independently initialized copy
+    C) ThreadLocal is automatically synchronized across threads
+    D) ThreadLocal cannot hold objects
+
+27. What happens if you call `start()` twice on the same `Thread` instance?
+    A) The thread runs twice
+    B) Throws `IllegalThreadStateException`
+    C) The second call is ignored
+    D) Resets the thread state to NEW
+
+28. What is the best use case for Virtual Threads?
+    A) Heavy CPU-bound video encoding
+    B) High-throughput I/O-bound applications (HTTP calls, DB queries)
+    C) Matrix multiplication
+    D) Real-time garbage collection
+
+29. Which feature was previewed in Java 17 and finalized in Java 21 for switch statements?
+    A) Pattern Matching for switch
+    B) Multi-case fallthrough
+    C) String in switch
+    D) Enum in switch
+
+30. Which concurrency class controls access to a resource through a fixed number of permits?
+    A) CountDownLatch
+    B) Semaphore
+    C) Phaser
+    D) Exchanger
+
+================================================================
+ANSWER KEY
+================================================================
+1.B  2.C  3.B  4.C  5.B  6.C  7.B  8.B  9.B  10.B
+11.B 12.B 13.A 14.B 15.B 16.B 17.B 18.C 19.B 20.A
+21.B 22.B 23.B 24.B 25.B 26.B 27.B 28.B 29.A 30.B

@@ -1,0 +1,72 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30 MCQs: JAVA HEAP AND STACK MEMORY | Java Practice</title>
+  <style>
+    :root { color-scheme: light; --page: #f5f6f8; --surface: #fff; --text: #202a35; --muted: #647181; --accent: #40566f; --border: #dce2e8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { width: min(900px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 52px; }
+    nav { margin-bottom: 24px; } a { color: var(--accent); }
+    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.2; }
+    .intro { margin: 12px 0 28px; color: var(--muted); }
+    .package { margin: -18px 0 26px; color: var(--muted); font: .9rem ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .question, .answer-key { margin: 14px 0; padding: 18px 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+    .question h2 { margin: 0 0 8px; font-size: 1rem; } .question ol { margin: 0; padding-left: 24px; } .question li { padding-left: 3px; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; background: #f0f2f5; padding: .08em .25em; border-radius: 3px; }
+    .answer-key { margin-top: 28px; } .answer-key h2 { margin: 0 0 10px; font-size: 1.15rem; }
+    .answers { margin: 0; font: .94rem/1.9 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+    footer { margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="home.html">Back to Home</a></nav>
+    <h1>30 MCQs: JAVA HEAP AND STACK MEMORY</h1>
+    <p class="intro">30 multiple-choice questions. The answer key is reproduced from the source file.</p>
+    <p class="package">Package group: com.practice.memory</p>
+    <section aria-label="Questions">
+      <article class="question"><h2>1. Where are local primitive variables stored in Java?</h2><ol type="A"><li>Heap memory</li><li>Stack memory</li><li>Method Area (Metaspace)</li><li>Constant Pool</li></ol></article>
+      <article class="question"><h2>2. Where are objects created using the <code>new</code> keyword stored?</h2><ol type="A"><li>Stack memory</li><li>Heap memory</li><li>CPU Registers</li><li>Native Method Stack</li></ol></article>
+      <article class="question"><h2>3. What happens when the Stack memory becomes full?</h2><ol type="A"><li>OutOfMemoryError</li><li>StackOverflowError</li><li>MemoryLeakException</li><li>HeapSpaceException</li></ol></article>
+      <article class="question"><h2>4. What happens when the Heap memory becomes full and GC cannot free space?</h2><ol type="A"><li>StackOverflowError</li><li>NullPointerException</li><li>OutOfMemoryError: Java heap space</li><li>BufferOverflowException</li></ol></article>
+      <article class="question"><h2>5. Which memory area is shared among all threads in a JVM?</h2><ol type="A"><li>Stack memory</li><li>Program Counter (PC) Register</li><li>Heap memory</li><li>Local Variable Table</li></ol></article>
+      <article class="question"><h2>6. Each thread in Java has its own:</h2><ol type="A"><li>Heap</li><li>Stack</li><li>Metaspace</li><li>String Pool</li></ol></article>
+      <article class="question"><h2>7. Which of the following follows the LIFO (Last-In-First-Out) order?</h2><ol type="A"><li>Heap</li><li>Stack</li><li>Garbage Collector</li><li>String Constant Pool</li></ol></article>
+      <article class="question"><h2>8. When a method is called, what is pushed onto the Stack?</h2><ol type="A"><li>Object instance</li><li>Stack Frame</li><li>Class bytecode</li><li>GC Root</li></ol></article>
+      <article class="question"><h2>9. What is stored in a Stack Frame for an object reference variable?</h2><ol type="A"><li>The entire object data</li><li>A copy of the object's fields</li><li>The memory address (reference) pointing to the object on the Heap</li><li>The object's class definition</li></ol></article>
+      <article class="question"><h2>10. Which JVM flag is used to set the maximum Heap size?</h2><ol type="A"><li>-Xss</li><li>-Xms</li><li>-Xmx</li><li>-XX:MaxStack</li></ol></article>
+      <article class="question"><h2>11. Which JVM flag is used to set the initial Heap size?</h2><ol type="A"><li>-Xms</li><li>-Xmx</li><li>-Xss</li><li>-Xmn</li></ol></article>
+      <article class="question"><h2>12. Which JVM flag sets the thread Stack size?</h2><ol type="A"><li>-Xms</li><li>-Xmx</li><li>-Xss</li><li>-XX:StackSize</li></ol></article>
+      <article class="question"><h2>13. Where is the String Constant Pool located in Java 8 and later?</h2><ol type="A"><li>PermGen</li><li>Stack</li><li>Heap</li><li>Native Memory</li></ol></article>
+      <article class="question"><h2>14. When does a Stack Frame get destroyed?</h2><ol type="A"><li>During Garbage Collection</li><li>When the JVM shuts down</li><li>Immediately when the method finishes execution</li><li>When the Heap is full</li></ol></article>
+      <article class="question"><h2>15. Which of these is managed automatically by the Garbage Collector?</h2><ol type="A"><li>Stack memory</li><li>Heap memory</li><li>PC Register</li><li>Thread local stack frames</li></ol></article>
+      <article class="question"><h2>16. In Java, where are instance variables (non-static fields) of an object stored?</h2><ol type="A"><li>Stack</li><li>Heap (inside the object)</li><li>Metaspace</li><li>Code Cache</li></ol></article>
+      <article class="question"><h2>17. In Java 8+, where is class metadata (static definitions, method bytecode) stored?</h2><ol type="A"><li>PermGen</li><li>Stack</li><li>Metaspace (Native Memory)</li><li>Young Generation</li></ol></article>
+      <article class="question"><h2>18. Which part of the Heap holds newly created objects?</h2><ol type="A"><li>Old Generation (Tenured)</li><li>Eden Space (Young Generation)</li><li>Survivor Space S2</li><li>Metaspace</li></ol></article>
+      <article class="question"><h2>19. Objects that survive multiple Minor GC cycles are promoted to:</h2><ol type="A"><li>Stack</li><li>Eden Space</li><li>Old Generation (Tenured)</li><li>String Pool</li></ol></article>
+      <article class="question"><h2>20. What is the typical cause of a <code>StackOverflowError</code>?</h2><ol type="A"><li>Creating too many large arrays</li><li>Infinite or excessively deep recursion</li><li>Holding references in a static List</li><li>Memory leaks in a HashMap</li></ol></article>
+      <article class="question"><h2>21. Which memory access is generally faster?</h2><ol type="A"><li>Heap allocation</li><li>Stack allocation</li><li>Disk allocation</li><li>Metaspace allocation</li></ol></article>
+      <article class="question"><h2>22. If <code>Person p = new Person();</code> is executed inside <code>main()</code>, where is <code>p</code> stored and where is <code>new Person()</code> stored?</h2><ol type="A"><li>Both on Stack</li><li>Both on Heap</li><li><code>p</code> on Stack, <code>new Person()</code> on Heap</li><li><code>p</code> on Heap, <code>new Person()</code> on Stack</li></ol></article>
+      <article class="question"><h2>23. What is Escape Analysis in the JVM?</h2><ol type="A"><li>Checking if a thread throws an uncaught exception</li><li>Optimization allowing the JVM to allocate non-escaping objects on the Stack instead of the Heap</li><li>Preventing SQL injection</li><li>Measuring GC pause times</li></ol></article>
+      <article class="question"><h2>24. Are objects on the Heap thread-safe by default?</h2><ol type="A"><li>Yes</li><li>No, because Heap is shared across threads</li><li>Only if they are smaller than 1KB</li><li>Only in Java 17+</li></ol></article>
+      <article class="question"><h2>25. Are local variables on the Stack thread-safe by default?</h2><ol type="A"><li>Yes, because each thread has its own private Stack</li><li>No, they are shared</li><li>Only if declared <code>volatile</code></li><li>Only if declared <code>synchronized</code></li></ol></article>
+      <article class="question"><h2>26. Which generation in the Heap is cleaned during a Minor GC?</h2><ol type="A"><li>Old Generation</li><li>Young Generation (Eden + Survivor)</li><li>Metaspace</li><li>Entire Heap</li></ol></article>
+      <article class="question"><h2>27. What is a "memory leak" in Java Heap?</h2><ol type="A"><li>Forgetting to call <code>free()</code></li><li>Objects that are no longer needed by the app but are still referenced, preventing GC</li><li>Running out of Stack frames</li><li>Using too many primitive variables</li></ol></article>
+      <article class="question"><h2>28. Which data structure represents the method call hierarchy in a thread?</h2><ol type="A"><li>Call Queue</li><li>Call Stack</li><li>Heap Tree</li><li>Hash Table</li></ol></article>
+      <article class="question"><h2>29. Which of these references is a GC Root?</h2><ol type="A"><li>Unreferenced local variable</li><li>Active thread's local variables on the Stack and static fields</li><li>An object with no incoming references</li><li>Deleted array elements</li></ol></article>
+      <article class="question"><h2>30. In a recursive method with no base case, what happens first?</h2><ol type="A"><li>Garbage Collector runs indefinitely</li><li>StackOverflowError</li><li>OutOfMemoryError</li><li>JVM converts recursion to a loop</li></ol></article>
+    </section>
+    <section class="answer-key" aria-labelledby="answer-key-title">
+      <h2 id="answer-key-title">Answer Key</h2>
+      <p class="answers">1.B 2.B 3.B 4.C 5.C 6.B 7.B 8.B 9.C 10.C<br>
+        11.A 12.C 13.C 14.C 15.B 16.B 17.C 18.B 19.C 20.B<br>
+        21.B 22.C 23.B 24.B 25.A 26.B 27.B 28.B 29.B 30.B</p>
+    </section>
+    <footer><a href="home.html">Back to Home</a></footer>
+  </main>
+</body>
+</html>
+

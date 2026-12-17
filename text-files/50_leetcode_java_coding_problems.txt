@@ -1,0 +1,162 @@
+================================================================
+50 LEETCODE JAVA CODING PROBLEMS (INTERVIEW FAVORITES)
+================================================================
+
+--- ARRAYS & HASHING (8 Problems) ---
+1. Two Sum (LC #1) [Easy]
+   Find indices of two numbers in an array that add up to a target value.
+
+2. Best Time to Buy and Sell Stock (LC #121) [Easy]
+   Maximize profit from a single buy and single sell given daily prices.
+
+3. Contains Duplicate (LC #217) [Easy]
+   Return true if any value appears at least twice in the array.
+
+4. Product of Array Except Self (LC #238) [Medium]
+   Return an array where output[i] equals the product of all elements except nums[i], without using division.
+
+5. Maximum Subarray (LC #53) [Medium]
+   Find the contiguous subarray with the largest sum (Kadane's Algorithm).
+
+6. Merge Intervals (LC #56) [Medium]
+   Given an array of intervals, merge all overlapping intervals.
+
+7. Top K Frequent Elements (LC #347) [Medium]
+   Return the k most frequent elements from an integer array.
+
+8. Longest Consecutive Sequence (LC #128) [Medium]
+   Find the length of the longest consecutive elements sequence in O(n) time.
+
+--- TWO POINTERS & SLIDING WINDOW (7 Problems) ---
+9. Valid Palindrome (LC #125) [Easy]
+   Determine if a string is a palindrome considering only alphanumeric characters.
+
+10. 3Sum (LC #15) [Medium]
+    Find all unique triplets in the array that sum to zero.
+
+11. Container With Most Water (LC #11) [Medium]
+    Find two lines that together with the x-axis form a container holding the most water.
+
+12. Trapping Rain Water (LC #42) [Hard]
+    Compute how much water can be trapped after raining given an elevation map.
+
+13. Longest Substring Without Repeating Characters (LC #3) [Medium]
+    Find the length of the longest substring without duplicate characters.
+
+14. Minimum Window Substring (LC #76) [Hard]
+    Find the minimum window substring in s that contains all characters of t.
+
+15. Sliding Window Maximum (LC #239) [Hard]
+    Return the maximum element in each sliding window of size k using a deque.
+
+--- STRINGS (5 Problems) ---
+16. Valid Anagram (LC #242) [Easy]
+    Check if two strings are anagrams of each other.
+
+17. Group Anagrams (LC #49) [Medium]
+    Group an array of strings into lists of anagrams.
+
+18. Longest Palindromic Substring (LC #5) [Medium]
+    Find the longest palindromic substring in a given string.
+
+19. Longest Common Prefix (LC #14) [Easy]
+    Find the longest common prefix string among an array of strings.
+
+20. String to Integer - atoi (LC #8) [Medium]
+    Implement the myAtoi(string s) function handling whitespace, signs, and overflow.
+
+--- LINKED LISTS (6 Problems) ---
+21. Reverse Linked List (LC #206) [Easy]
+    Reverse a singly linked list iteratively and recursively.
+
+22. Merge Two Sorted Lists (LC #21) [Easy]
+    Merge two sorted linked lists and return it as a new sorted list.
+
+23. Linked List Cycle (LC #141) [Easy]
+    Determine if a linked list has a cycle using Floyd's slow/fast pointers.
+
+24. Remove Nth Node From End of List (LC #19) [Medium]
+    Remove the nth node from the end of a list in a single pass.
+
+25. LRU Cache (LC #146) [Medium]
+    Design a Least Recently Used cache supporting O(1) get and put.
+
+26. Merge k Sorted Lists (LC #23) [Hard]
+    Merge k sorted linked lists into one sorted list using a PriorityQueue.
+
+--- STACKS & QUEUES (5 Problems) ---
+27. Valid Parentheses (LC #20) [Easy]
+    Determine if an input string of brackets is valid.
+
+28. Min Stack (LC #155) [Medium]
+    Design a stack supporting push, pop, top, and getMin in O(1) time.
+
+29. Daily Temperatures (LC #739) [Medium]
+    For each day, find how many days until a warmer temperature (Monotonic Stack).
+
+30. Evaluate Reverse Polish Notation (LC #150) [Medium]
+    Evaluate the value of an arithmetic expression in Reverse Polish Notation.
+
+31. Implement Queue using Stacks (LC #232) [Easy]
+    Implement a FIFO queue using only two LIFO stacks.
+
+--- BINARY SEARCH (4 Problems) ---
+32. Binary Search (LC #704) [Easy]
+    Search for a target value in a sorted array in O(log n) time.
+
+33. Search in Rotated Sorted Array (LC #33) [Medium]
+    Find the index of a target in a rotated sorted array with distinct values.
+
+34. Find Minimum in Rotated Sorted Array (LC #153) [Medium]
+    Find the minimum element in a rotated sorted array in O(log n) time.
+
+35. Koko Eating Bananas (LC #875) [Medium]
+    Find the minimum eating speed k so all bananas are eaten within h hours.
+
+--- TREES (6 Problems) ---
+36. Maximum Depth of Binary Tree (LC #104) [Easy]
+    Find the maximum depth of a binary tree using DFS or BFS.
+
+37. Invert Binary Tree (LC #226) [Easy]
+    Invert a binary tree by swapping left and right children.
+
+38. Binary Tree Level Order Traversal (LC #102) [Medium]
+    Return the level order traversal of a binary tree's nodes using a Queue.
+
+39. Validate Binary Search Tree (LC #98) [Medium]
+    Determine if a binary tree is a valid BST using min/max bounds.
+
+40. Lowest Common Ancestor of a BST (LC #235) [Medium]
+    Find the lowest common ancestor of two given nodes in a BST.
+
+41. Serialize and Deserialize Binary Tree (LC #297) [Hard]
+    Design an algorithm to serialize a binary tree to a string and deserialize it back.
+
+--- GRAPHS (4 Problems) ---
+42. Number of Islands (LC #200) [Medium]
+    Count the number of islands in a 2D grid using DFS or BFS.
+
+43. Clone Graph (LC #133) [Medium]
+    Return a deep copy of a connected undirected graph.
+
+44. Course Schedule (LC #207) [Medium]
+    Determine if you can finish all courses given prerequisites (Cycle detection / Topological Sort).
+
+45. Rotting Oranges (LC #994) [Medium]
+    Find the minimum minutes until no fresh orange remains using multi-source BFS.
+
+--- DYNAMIC PROGRAMMING & BACKTRACKING (5 Problems) ---
+46. Climbing Stairs (LC #70) [Easy]
+    Count distinct ways to climb to the top taking 1 or 2 steps at a time.
+
+47. Coin Change (LC #322) [Medium]
+    Return the fewest number of coins needed to make up a given amount.
+
+48. House Robber (LC #198) [Medium]
+    Maximize the amount of money robbed without robbing two adjacent houses.
+
+49. Longest Increasing Subsequence (LC #300) [Medium]
+    Return the length of the longest strictly increasing subsequence.
+
+50. Subsets (LC #78) [Medium]
+    Given an integer array of unique elements, return all possible subsets (Backtracking).

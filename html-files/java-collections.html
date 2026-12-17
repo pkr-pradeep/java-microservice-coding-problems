@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java Collections Framework Coding Problems</title>
+  <style>
+    :root { --bg:#f5f7fa; --panel:#fff; --text:#20242a; --muted:#606a73; --border:#d8dee4; --accent:#285a8e; --code:#111827; }
+    * { box-sizing:border-box; } body { margin:0; font-family:Segoe UI,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    header,main,footer { max-width:1100px; margin:auto; padding:1rem 1.25rem; }
+    header { text-align:center; } h1 { font-size:clamp(1.55rem,4vw,2.25rem); margin:.25rem 0; } h2 { margin-top:0; }
+    a { color:var(--accent); } .back { display:inline-block; margin:.5rem 0; font-weight:700; }
+    .problem { background:var(--panel); border:1px solid var(--border); border-radius:8px; margin:1rem 0; padding:1rem 1.25rem; }
+    .problem-number { color:var(--accent); } .statement { border-left:4px solid #8795a1; padding:.25rem .75rem; background:#f8fafc; }
+    .complexity { color:var(--muted); font-size:.92rem; margin:.8rem 0 .3rem; }
+    pre { max-width:100%; overflow-x:auto; background:var(--code); color:#eef2ff; border-radius:6px; padding:1rem; margin:.35rem 0 0; }
+    code { font-family:Consolas,"Courier New",monospace; font-size:.92rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="back" href="home.html">Back to Home</a>
+    <h1>30 Java Collections Framework Coding Problems</h1>
+  </header>
+  <main>
+    <article class="problem" id="problem-1">
+      <h2><span class="problem-number">1.</span> Custom ArrayList</h2>
+      <p class="statement">Implement a simplified dynamic array supporting <code>add()</code>, <code>get()</code>, <code>remove()</code>, and automatic resizing.</p>
+      <p class="complexity">Time: O(1) amortized add, O(n) remove; Space: O(n)</p>
+      <pre><code>// Time: O(1) amortized add, O(n) remove; Space: O(n)
+package com.practice.collections;
+
+import java.util.Arrays;
+
+public class CustomArrayList {
+    private Object[] data = new Object[10];
+    private int size;
+
+    public void add(Object value) {
+        if (size == data.length) data = Arrays.copyOf(data, data.length * 2);
+        data[size++] = value;
+    }
+
+    public Object get(int index) {
+        checkIndex(index);
+        return data[index];
+    }
+
+    public Object remove(int index) {
+        checkIndex(index);
+        Object removed = data[index];
+        System.arraycopy(data, index + 1, data, index, size - index - 1);
+        data[--size] = null;
+        return removed;
+    }
+
+    private void checkIndex(int index) {
+        if (index &lt; 0 || index &gt;= size) throw new IndexOutOfBoundsException(index);
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-2">
+      <h2><span class="problem-number">2.</span> LRU Cache</h2>
+      <p class="statement">Implement a Least Recently Used (LRU) cache using <code>LinkedHashMap</code> by overriding <code>removeEldestEntry</code>.</p>
+      <p class="complexity">Time: O(1) get and put; Space: O(capacity)</p>
+      <pre><code>// Time: O(1) get and put; Space: O(capacity)
+package com.practice.collections;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public class LruCache&lt;K, V&gt; extends LinkedHashMap&lt;K, V&gt; {
+    private final int capacity;
+
+    public LruCache(int capacity) {
+        super(capacity, 0.75f, true);
+        this.capacity = capacity;
+    }
+
+    @Override
+    protected boolean removeEldestEntry(Map.Entry&lt;K, V&gt; eldest) {
+        return size() &gt; capacity;
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-3">
+      <h2><span class="problem-number">3.</span> LFU Cache</h2>
+      <p class="statement">Implement a Least Frequently Used (LFU) cache using <code>HashMap</code> and <code>LinkedHashSet</code>.</p>
+      <p class="complexity">Time: O(1) average get and put; Space: O(n)</p>
+      <pre><code>// Time: O(1) average get and put; Space: O(n)
+package com.practice.collections;
+
+import java.util.*;
+
+public class LfuCache&lt;K, V&gt; {
+    private final int capacity;
+    private final Map&lt;K, V&gt; values = new HashMap&lt;&gt;();
+    private final Map&lt;K, Integer&gt; frequencies = new HashMap&lt;&gt;();
+    private final Map&lt;Integer, LinkedHashSet&lt;K&gt;&gt; buckets = new HashMap&lt;&gt;();
+    private int minimumFrequency = 1;
+
+    public LfuCache(int capacity) { this.capacity = capacity; }
+
+    public V get(K key) {
+        if (!values.containsKey(key)) return null;
+        int oldFrequency = frequencies.get(key);
+        buckets.get(oldFrequency).remove(key);
+        if (oldFrequency == minimumFrequency &amp;&amp; buckets.get(oldFrequency).isEmpty()) minimumFrequency++;
+        int newFrequency = oldFrequency + 1;
+        frequencies.put(key, newFrequency);
+        buckets.computeIfAbsent(newFrequency, f -&gt; new LinkedHashSet&lt;&gt;()).add(key);
+        return values.get(key);
+    }
+
+    public void put(K key, V value) {
+        if (capacity &lt;= 0) return;
+        if (values.containsKey(key)) { values.put(key, value); get(key); return; }
+        if (values.size() &gt;= capacity) {
+            K evicted = buckets.get(minimumFrequency).iterator().next();
+            buckets.get(minimumFrequency).remove(evicted);
+            values.remove(evicted);
+            frequencies.remove(evicted);
+        }
+        values.put(key, value);
+        frequencies.put(key, 1);
+        buckets.computeIfAbsent(1, f -&gt; new LinkedHashSet&lt;&gt;()).add(key);
+        minimumFrequency = 1;
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-4">
+      <h2><span class="problem-number">4.</span> Custom HashMap Key</h2>
+      <p class="statement">Create an <code>Employee</code> class to be used as a <code>HashMap</code> key, properly overriding <code>equals()</code> and <code>hashCode()</code>.</p>
+      <p class="complexity">Time: O(1) average lookup; Space: O(n)</p>
+      <pre><code>// Time: O(1) average lookup; Space: O(n)
+package com.practice.collections;
+
+import java.util.Objects;
+
+public record Employee(int id, String name) {
+    // Records provide value-based equals(), hashCode(), and accessors.
+    public static void main(String[] args) {
+        var employees = new java.util.HashMap&lt;Employee, String&gt;();
+        employees.put(new Employee(7, "Asha"), "Engineering");
+        System.out.println(employees.get(new Employee(7, "Asha")));
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-5">
+      <h2><span class="problem-number">5.</span> Sort Map by Value</h2>
+      <p class="statement">Write a method to sort a <code>HashMap&lt;String, Integer&gt;</code> by its values in ascending and descending order.</p>
+      <p class="complexity">Time: O(n log n); Space: O(n)</p>
+      <pre><code>// Time: O(n log n); Space: O(n)
+package com.practice.collections;
+
+import java.util.*;
+
+public class SortMapByValue {
+    public static List&lt;Map.Entry&lt;String, Integer&gt;&gt; ascending(Map&lt;String, Integer&gt; map) {
+        var result = new ArrayList&lt;&gt;(map.entrySet());
+        result.sort(Map.Entry.comparingByValue());
+        return result;
+    }
+
+    public static List&lt;Map.Entry&lt;String, Integer&gt;&gt; descending(Map&lt;String, Integer&gt; map) {
+        var result = new ArrayList&lt;&gt;(map.entrySet());
+        result.sort(Map.Entry.&lt;String, Integer&gt;comparingByValue().reversed());
+        return result;
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-6">
+      <h2><span class="problem-number">6.</span> Sort Objects with Comparable &amp; Comparator</h2>
+      <p class="statement">Sort a list of <code>Student</code> objects by GPA descending, then by Name ascending.</p>
+      <p class="complexity">Time: O(n log n); Space: O(n)</p>
+      <pre><code>// Time: O(n log n); Space: O(n)
+package com.practice.collections;
+
+import java.util.*;
+
+public record Student(String name, double gpa) implements Comparable&lt;Student&gt; {
+    @Override
+    public int compareTo(Student other) {
+        return name.compareTo(other.name);
+    }
+
+    public static void sort(List&lt;Student&gt; students) {
+        students.sort(Comparator.comparingDouble(Student::gpa).reversed()
+                .thenComparing(Student::name));
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-7">
+      <h2><span class="problem-number">7.</span> Find Intersection &amp; Union</h2>
+      <p class="statement">Given two <code>List&lt;Integer&gt;</code>, find their intersection and union using <code>Set</code> operations.</p>
+      <p class="complexity">Time: O(n + m); Space: O(n + m)</p>
+      <pre><code>// Time: O(n + m); Space: O(n + m)
+package com.practice.collections;
+
+import java.util.*;
+
+public class SetOperations {
+    public static Set&lt;Integer&gt; intersection(List&lt;Integer&gt; a, List&lt;Integer&gt; b) {
+        Set&lt;Integer&gt; result = new HashSet&lt;&gt;(a);
+        result.retainAll(new HashSet&lt;&gt;(b));
+        return result;
+    }
+
+    public static Set&lt;Integer&gt; union(List&lt;Integer&gt; a, List&lt;Integer&gt; b) {
+        Set&lt;Integer&gt; result = new HashSet&lt;&gt;(a);
+        result.addAll(b);
+        return result;
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-8">
+      <h2><span class="problem-number">8.</span> Detect Anagrams</h2>
+      <p class="statement">Group a list of strings into anagram groups using <code>Map&lt;String, List&lt;String&gt;&gt;</code>.</p>
+      <p class="complexity">Time: O(n k log k), k is word length; Space: O(n k)</p>
+      <pre><code>// Time: O(n k log k), k is word length; Space: O(n k)
+package com.practice.collections;
+
+import java.util.*;
+
+public class AnagramGroups {
+    public static Map&lt;String, List&lt;String&gt;&gt; group(List&lt;String&gt; words) {
+        Map&lt;String, List&lt;String&gt;&gt; groups = new HashMap&lt;&gt;();
+        for (String word : words) {
+            char[] chars = word.toLowerCase().toCharArray();
+            Arrays.sort(chars);
+            groups.computeIfAbsent(new String(chars), k -&gt; new ArrayList&lt;&gt;()).add(word);
+        }
+        return groups;
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-9">
+      <h2><span class="problem-number">9.</span> Fail-Fast vs Fail-Safe</h2>
+      <p class="statement">Write a program demonstrating <code>ConcurrentModificationException</code> on an <code>ArrayList</code> and resolve it using <code>Iterator.remove()</code> or <code>CopyOnWriteArrayList</code>.</p>
+      <p class="complexity">Time: O(n); Space: O(n) for the fail-safe copy</p>
+      <pre><code>// Time: O(n); Space: O(n) for the fail-safe copy
+package com.practice.collections;
+
+import java.util.*;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+public class FailFastAndSafe {
+    public static void failFast() {
+        List&lt;String&gt; names = new ArrayList&lt;&gt;(List.of("A", "B"));
+        try {
+            for (String name : names) names.remove(name);
+        } catch (ConcurrentModificationException expected) {
+            System.out.println("Fail-fast detected");
+        }
+    }
+
+    public static void iteratorRemove(List&lt;String&gt; names) {
+        var iterator = names.iterator();
+        while (iterator.hasNext()) if (iterator.next().equals("B")) iterator.remove();
+    }
+
+    public static void failSafe() {
+        var names = new CopyOnWriteArrayList&lt;&gt;(List.of("A", "B"));
+        for (String name : names) names.remove(name);
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-10">
+      <h2><span class="problem-number">10.</span> Convert Array to List &amp; Vice Versa</h2>
+      <p class="statement">Demonstrate pitfalls of <code>Arrays.asList()</code> (fixed size) vs <code>List.of()</code> (immutable) vs <code>new ArrayList&lt;&gt;()</code>.</p>
+      <p class="complexity">Time: O(n); Space: O(n)</p>
+      <pre><code>// Time: O(n); Space: O(n)
+package com.practice.collections;
+
+import java.util.*;
+
+public class ArrayListConversions {
+    public static void demo() {
+        String[] array = {"A", "B"};
+        List&lt;String&gt; fixed = Arrays.asList(array);
+        fixed.set(0, "X"); // Changes the backing array.
+        // fixed.add("C") throws UnsupportedOperationException.
+
+        List&lt;String&gt; immutable = List.of(array);
+        // immutable.set(0, "Y") throws UnsupportedOperationException.
+
+        List&lt;String&gt; mutable = new ArrayList&lt;&gt;(Arrays.asList(array));
+        mutable.add("C");
+        String[] result = mutable.toArray(String[]::new);
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-11">
+      <h2><span class="problem-number">11.</span> Reverse a LinkedList In-Place</h2>
+      <p class="statement">Reverse a <code>LinkedList</code> (or custom singly linked list) iteratively and recursively.</p>
+      <p class="complexity">Time: O(n); Space: O(1) iterative, O(n) recursive</p>
+      <pre><code>// Time: O(n); Space: O(1) iterative, O(n) recursive
+package com.practice.collections;
+
+import java.util.*;
+
+public class ReverseLinkedList {
+    static class Node {
+        int value;
+        Node next;
+        Node(int value) { this.value = value; }
+    }
+
+    public static Node reverseIterative(Node head) {
+        Node previous = null;
+        while (head != null) {
+            Node next = head.next;
+            head.next = previous;
+            previous = head;
+            head = next;
+        }
+        return previous;
+    }
+
+    public static Node reverseRecursive(Node head) {
+        if (head == null || head.next == null) return head;
+        Node reversed = reverseRecursive(head.next);
+        head.next.next = head;
+        head.next = null;
+        return reversed;
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-12">
+      <h2><span class="problem-number">12.</span> Find Kth Largest Element</h2>
+      <p class="statement">Find the Kth largest element in an unsorted array using a <code>PriorityQueue</code> (Min-Heap).</p>
+      <p class="complexity">Time: O(n log k); Space: O(k)</p>
+      <pre><code>// Time: O(n log k); Space: O(k)
+package com.practice.collections;
+
+import java.util.*;
+
+public class KthLargest {
+    public static int find(int[] values, int k) {
+        if (k &lt;= 0 || k &gt; values.length) throw new IllegalArgumentException();
+        PriorityQueue&lt;Integer&gt; heap = new PriorityQueue&lt;&gt;(k);
+        for (int value : values) {
+            heap.offer(value);
+            if (heap.size() &gt; k) heap.poll();
+        }
+        return heap.peek();
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-13">
+      <h2><span class="problem-number">13.</span> Top K Frequent Elements</h2>
+      <p class="statement">Return the k most frequent elements from an integer array using a <code>HashMap</code> and <code>PriorityQueue</code>.</p>
+      <p class="complexity">Time: O(n log k); Space: O(n)</p>
+      <pre><code>// Time: O(n log k); Space: O(n)
+package com.practice.collections;
+
+import java.util.*;
+
+public class TopKFrequent {
+    public static List&lt;Integer&gt; topK(int[] values, int k) {
+        Map&lt;Integer, Integer&gt; frequencies = new HashMap&lt;&gt;();
+        for (int value : values) frequencies.merge(value, 1, Integer::sum);
+        PriorityQueue&lt;Map.Entry&lt;Integer, Integer&gt;&gt; heap =
+                new PriorityQueue&lt;&gt;(Comparator.comparingInt(Map.Entry::getValue));
+        for (var entry : frequencies.entrySet()) {
+            heap.offer(entry);
+            if (heap.size() &gt; k) heap.poll();
+        }
+        List&lt;Integer&gt; result = new ArrayList&lt;&gt;();
+        for (var entry : heap) result.add(entry.getKey());
+        return result;
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-14">
+      <h2><span class="problem-number">14.</span> Merge K Sorted Lists</h2>
+      <p class="statement">Merge K sorted <code>List&lt;Integer&gt;</code> into one sorted list using a <code>PriorityQueue</code>.</p>
+      <p class="complexity">Time: O(N log k), N is total elements; Space: O(k)</p>
+      <pre><code>// Time: O(N log k), N is total elements; Space: O(k)
+package com.practice.collections;
+
+import java.util.*;
+
+public class MergeKSortedLists {
+    public static List&lt;Integer&gt; merge(List&lt;List&lt;Integer&gt;&gt; lists) {
+        PriorityQueue&lt;int[]&gt; heap = new PriorityQueue&lt;&gt;(Comparator.comparingInt(a -&gt; a[0]));
+        for (int i = 0; i &lt; lists.size(); i++) {
+            if (!lists.get(i).isEmpty()) heap.offer(new int[]{lists.get(i).get(0), i, 0});
+        }
+        List&lt;Integer&gt; result = new ArrayList&lt;&gt;();
+        while (!heap.isEmpty()) {
+            int[] item = heap.poll();
+            result.add(item[0]);
+            int nextIndex = item[2] + 1;
+            if (nextIndex &lt; lists.get(item[1]).size()) {
+                heap.offer(new int[]{lists.get(item[1]).get(nextIndex), item[1], nextIndex});
+            }
+        }
+        return result;
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-15">
+      <h2><span class="problem-number">15.</span> Remove Duplicates Preserving Order</h2>
+      <p class="statement">Remove duplicates from an <code>ArrayList</code> while keeping the original insertion order.</p>
+      <p class="complexity">Time: O(n); Space: O(n)</p>
+      <pre><code>// Time: O(n); Space: O(n)
+package com.practice.collections;
+
+import java.util.*;
+
+public class UniquePreservingOrder {
+    public static &lt;T&gt; List&lt;T&gt; removeDuplicates(List&lt;T&gt; input) {
+        Set&lt;T&gt; seen = new LinkedHashSet&lt;&gt;(input);
+        return new ArrayList&lt;&gt;(seen);
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-16">
+      <h2><span class="problem-number">16.</span> Rotate List</h2>
+      <p class="statement">Rotate elements in a <code>List</code> to the right by <code>k</code> positions using <code>Collections.rotate()</code>.</p>
+      <p class="complexity">Time: O(n); Space: O(1)</p>
+      <pre><code>// Time: O(n); Space: O(1)
+package com.practice.collections;
+
+import java.util.Collections;
+import java.util.List;
+
+public class RotateList {
+    public static &lt;T&gt; void rotateRight(List&lt;T&gt; values, int k) {
+        if (!values.isEmpty()) Collections.rotate(values, k % values.size());
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-17">
+      <h2><span class="problem-number">17.</span> Frequency Counter with merge()</h2>
+      <p class="statement">Count word occurrences in a text using <code>Map.merge()</code> instead of <code>containsKey()</code>.</p>
+      <p class="complexity">Time: O(n); Space: O(u), u is unique words</p>
+      <pre><code>// Time: O(n); Space: O(u), u is unique words
+package com.practice.collections;
+
+import java.util.*;
+
+public class FrequencyCounter {
+    public static Map&lt;String, Integer&gt; count(String text) {
+        Map&lt;String, Integer&gt; counts = new HashMap&lt;&gt;();
+        for (String word : text.toLowerCase().split("\\W+")) {
+            if (!word.isEmpty()) counts.merge(word, 1, Integer::sum);
+        }
+        return counts;
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-18">
+      <h2><span class="problem-number">18.</span> Range Queries with TreeMap</h2>
+      <p class="statement">Store timestamps and values in a <code>TreeMap</code> and query entries within a given range using <code>subMap()</code>, <code>floorEntry()</code>, and <code>ceilingEntry()</code>.</p>
+      <p class="complexity">Time: O(log n + k) for subMap output, O(log n) for floor and ceiling; Space: O(k)</p>
+      <pre><code>// Time: O(log n + k) for subMap output, O(log n) for floor and ceiling; Space: O(k)
+package com.practice.collections;
+
+import java.util.*;
+
+public class TimeRangeQueries {
+    private final NavigableMap&lt;Long, String&gt; values = new TreeMap&lt;&gt;();
+
+    public void put(long timestamp, String value) { values.put(timestamp, value); }
+
+    public Map&lt;Long, String&gt; inRange(long start, long end) {
+        return values.subMap(start, true, end, true);
+    }
+
+    public Map.Entry&lt;Long, String&gt; floor(long timestamp) {
+        return values.floorEntry(timestamp);
+    }
+
+    public Map.Entry&lt;Long, String&gt; ceiling(long timestamp) {
+        return values.ceilingEntry(timestamp);
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-19">
+      <h2><span class="problem-number">19.</span> NavigableSet Operations</h2>
+      <p class="statement">Use <code>TreeSet</code> to find the nearest lower and higher numbers for a given target.</p>
+      <p class="complexity">Time: O(log n) per lookup; Space: O(n)</p>
+      <pre><code>// Time: O(log n) per lookup; Space: O(n)
+package com.practice.collections;
+
+import java.util.NavigableSet;
+import java.util.TreeSet;
+
+public class NearestNumbers {
+    public static Integer lower(NavigableSet&lt;Integer&gt; numbers, int target) {
+        return numbers.lower(target);
+    }
+
+    public static Integer higher(NavigableSet&lt;Integer&gt; numbers, int target) {
+        return numbers.higher(target);
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-20">
+      <h2><span class="problem-number">20.</span> Bidirectional Map</h2>
+      <p class="statement">Implement a simple <code>BiMap</code> allowing O(1) lookup by both key and value.</p>
+      <p class="complexity">Time: O(1) average get and put; Space: O(n)</p>
+      <pre><code>// Time: O(1) average get and put; Space: O(n)
+package com.practice.collections;
+
+import java.util.*;
+
+public class BiMap&lt;K, V&gt; {
+    private final Map&lt;K, V&gt; forward = new HashMap&lt;&gt;();
+    private final Map&lt;V, K&gt; reverse = new HashMap&lt;&gt;();
+
+    public void put(K key, V value) {
+        V oldValue = forward.put(key, value);
+        if (oldValue != null) reverse.remove(oldValue);
+        K oldKey = reverse.put(value, key);
+        if (oldKey != null &amp;&amp; !oldKey.equals(key)) forward.remove(oldKey);
+    }
+
+    public V getByKey(K key) { return forward.get(key); }
+    public K getByValue(V value) { return reverse.get(value); }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-21">
+      <h2><span class="problem-number">21.</span> Deep Copy vs Shallow Copy</h2>
+      <p class="statement">Demonstrate the difference between cloning a <code>List</code> of mutable objects (shallow) vs deep copying each element.</p>
+      <p class="complexity">Time: O(n); Space: O(n)</p>
+      <pre><code>// Time: O(n); Space: O(n)
+package com.practice.collections;
+
+import java.util.*;
+
+record MutableValue(int value) {}
+
+public class DeepAndShallowCopy {
+    public static &lt;T&gt; List&lt;T&gt; shallowCopy(List&lt;T&gt; source) {
+        return new ArrayList&lt;&gt;(source);
+    }
+
+    public static List&lt;MutableValue&gt; deepCopy(List&lt;MutableValue&gt; source) {
+        List&lt;MutableValue&gt; copy = new ArrayList&lt;&gt;(source.size());
+        for (MutableValue item : source) copy.add(new MutableValue(item.value()));
+        return copy;
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-22">
+      <h2><span class="problem-number">22.</span> Unmodifiable View vs Immutable Copy</h2>
+      <p class="statement">Show how modifying the backing list affects <code>Collections.unmodifiableList()</code> compared to <code>List.copyOf()</code>.</p>
+      <p class="complexity">Time: O(n) copy; O(1) view creation; Space: O(n) for copy</p>
+      <pre><code>// Time: O(n) copy; O(1) view creation; Space: O(n) for copy
+package com.practice.collections;
+
+import java.util.*;
+
+public class UnmodifiableViewDemo {
+    public static void demo() {
+        List&lt;String&gt; backing = new ArrayList&lt;&gt;(List.of("A"));
+        List&lt;String&gt; view = Collections.unmodifiableList(backing);
+        List&lt;String&gt; copy = List.copyOf(backing);
+
+        backing.add("B");
+        System.out.println(view); // Sees "B".
+        System.out.println(copy); // Still only "A".
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-23">
+      <h2><span class="problem-number">23.</span> Custom PriorityQueue Comparator</h2>
+      <p class="statement">Create a Task Scheduler queue prioritizing high-urgency tasks, breaking ties by earliest timestamp.</p>
+      <p class="complexity">Time: O(log n) offer and poll; Space: O(n)</p>
+      <pre><code>// Time: O(log n) offer and poll; Space: O(n)
+package com.practice.collections;
+
+import java.util.*;
+
+record Task(int urgency, long timestamp, String name) {}
+
+public class TaskPriorityQueue {
+    public static PriorityQueue&lt;Task&gt; create() {
+        return new PriorityQueue&lt;&gt;(
+            Comparator.comparingInt(Task::urgency).reversed()
+                      .thenComparingLong(Task::timestamp));
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-24">
+      <h2><span class="problem-number">24.</span> Find First Non-Repeating Element</h2>
+      <p class="statement">Given an array, find the first element that appears only once using <code>LinkedHashMap</code>.</p>
+      <p class="complexity">Time: O(n); Space: O(n)</p>
+      <pre><code>// Time: O(n); Space: O(n)
+package com.practice.collections;
+
+import java.util.*;
+
+public class FirstUnique {
+    public static Integer find(int[] values) {
+        Map&lt;Integer, Integer&gt; counts = new LinkedHashMap&lt;&gt;();
+        for (int value : values) counts.merge(value, 1, Integer::sum);
+        for (var entry : counts.entrySet()) {
+            if (entry.getValue() == 1) return entry.getKey();
+        }
+        return null;
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-25">
+      <h2><span class="problem-number">25.</span> Check Sublist/Subset</h2>
+      <p class="statement">Efficiently check if one list is a subset of another using <code>HashSet</code>.</p>
+      <p class="complexity">Time: O(n + m); Space: O(n)</p>
+      <pre><code>// Time: O(n + m); Space: O(n)
+package com.practice.collections;
+
+import java.util.*;
+
+public class SubsetCheck {
+    public static &lt;T&gt; boolean isSubset(List&lt;T&gt; small, List&lt;T&gt; large) {
+        return new HashSet&lt;&gt;(large).containsAll(new HashSet&lt;&gt;(small));
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-26">
+      <h2><span class="problem-number">26.</span> Partition List into Chunks</h2>
+      <p class="statement">Write a utility method that splits a <code>List&lt;T&gt;</code> into sublists of a fixed size <code>N</code>.</p>
+      <p class="complexity">Time: O(n); Space: O(n)</p>
+      <pre><code>// Time: O(n); Space: O(n)
+package com.practice.collections;
+
+import java.util.*;
+
+public class PartitionList {
+    public static &lt;T&gt; List&lt;List&lt;T&gt;&gt; partition(List&lt;T&gt; values, int size) {
+        if (size &lt;= 0) throw new IllegalArgumentException("size must be positive");
+        List&lt;List&lt;T&gt;&gt; chunks = new ArrayList&lt;&gt;();
+        for (int i = 0; i &lt; values.size(); i += size) {
+            chunks.add(new ArrayList&lt;&gt;(values.subList(i, Math.min(i + size, values.size()))));
+        }
+        return chunks;
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-27">
+      <h2><span class="problem-number">27.</span> Swap Keys and Values in Map</h2>
+      <p class="statement">Invert a <code>Map&lt;K, V&gt;</code> into a <code>Map&lt;V, List&lt;K&gt;&gt;</code> handling duplicate values properly.</p>
+      <p class="complexity">Time: O(n); Space: O(n)</p>
+      <pre><code>// Time: O(n); Space: O(n)
+package com.practice.collections;
+
+import java.util.*;
+
+public class InvertMap {
+    public static &lt;K, V&gt; Map&lt;V, List&lt;K&gt;&gt; invert(Map&lt;K, V&gt; source) {
+        Map&lt;V, List&lt;K&gt;&gt; result = new HashMap&lt;&gt;();
+        for (var entry : source.entrySet()) {
+            result.computeIfAbsent(entry.getValue(), k -&gt; new ArrayList&lt;&gt;()).add(entry.getKey());
+        }
+        return result;
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-28">
+      <h2><span class="problem-number">28.</span> Remove Elements Matching Predicate</h2>
+      <p class="statement">Safely remove all null or empty strings from a <code>List</code> using <code>removeIf()</code>.</p>
+      <p class="complexity">Time: O(n); Space: O(1)</p>
+      <pre><code>// Time: O(n); Space: O(1)
+package com.practice.collections;
+
+import java.util.List;
+
+public class RemoveMatching {
+    public static void removeNullOrEmpty(List&lt;String&gt; values) {
+        values.removeIf(value -&gt; value == null || value.isBlank());
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-29">
+      <h2><span class="problem-number">29.</span> EnumMap &amp; EnumSet Demo</h2>
+      <p class="statement">Model days of the week and schedules using <code>EnumMap</code> and <code>EnumSet</code> for memory/performance efficiency.</p>
+      <p class="complexity">Time: O(1) operations; Space: O(days of week)</p>
+      <pre><code>// Time: O(1) operations; Space: O(days of week)
+package com.practice.collections;
+
+import java.util.*;
+
+public class ScheduleDemo {
+    enum Day { MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY }
+
+    private final EnumMap&lt;Day, String&gt; assignments = new EnumMap&lt;&gt;(Day.class);
+    private final EnumSet&lt;Day&gt; workDays =
+            EnumSet.range(Day.MONDAY, Day.FRIDAY);
+
+    public void schedule(Day day, String task) { assignments.put(day, task); }
+    public boolean isWorkDay(Day day) { return workDays.contains(day); }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-30">
+      <h2><span class="problem-number">30.</span> Flatten Nested Maps</h2>
+      <p class="statement">Given a <code>Map&lt;String, Object&gt;</code> containing nested maps, flatten it into a single map with dot-separated keys (e.g., <code>"user.address.city"</code>).</p>
+      <p class="complexity">Time: O(n) entries; Space: O(n + depth)</p>
+      <pre><code>// Time: O(n) entries; Space: O(n + depth)
+package com.practice.collections;
+
+import java.util.*;
+
+public class FlattenNestedMaps {
+    public static Map&lt;String, Object&gt; flatten(Map&lt;String, Object&gt; source) {
+        Map&lt;String, Object&gt; result = new LinkedHashMap&lt;&gt;();
+        flatten(source, "", result);
+        return result;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void flatten(Map&lt;String, Object&gt; source, String prefix,
+                                Map&lt;String, Object&gt; result) {
+        for (var entry : source.entrySet()) {
+            String key = prefix.isEmpty() ? entry.getKey() : prefix + "." + entry.getKey();
+            if (entry.getValue() instanceof Map&lt;?, ?&gt; nested) {
+                flatten((Map&lt;String, Object&gt;) nested, key, result);
+            } else {
+                result.put(key, entry.getValue());
+            }
+        }
+    }
+}</code></pre>
+    </article>
+  </main>
+  <footer><a class="back" href="home.html">Back to Home</a></footer>
+</body>
+</html>

@@ -1,0 +1,162 @@
+================================================================
+50 LEETCODE JAVA CODING PROBLEMS (WITH HARD INTERVIEW FAVORITES)
+================================================================
+
+--- ARRAYS & HASHING (6 Problems) ---
+1. Two Sum (LC #1) [Easy]
+   Find indices of two numbers in an array that add up to a target value.
+
+2. Product of Array Except Self (LC #238) [Medium]
+   Return an array where output[i] equals the product of all elements except nums[i], without using division.
+
+3. Maximum Subarray (LC #53) [Medium]
+   Find the contiguous subarray with the largest sum (Kadane's Algorithm).
+
+4. Merge Intervals (LC #56) [Medium]
+   Given an array of intervals, merge all overlapping intervals.
+
+5. First Missing Positive (LC #41) [Hard]
+   Find the smallest missing positive integer in O(n) time and O(1) extra space.
+
+6. Longest Consecutive Sequence (LC #128) [Medium]
+   Find the length of the longest consecutive elements sequence in O(n) time.
+
+--- TWO POINTERS & SLIDING WINDOW (6 Problems) ---
+7. 3Sum (LC #15) [Medium]
+   Find all unique triplets in the array that sum to zero.
+
+8. Container With Most Water (LC #11) [Medium]
+   Find two lines that together with the x-axis form a container holding the most water.
+
+9. Trapping Rain Water (LC #42) [Hard]
+   Compute how much water can be trapped after raining given an elevation map.
+
+10. Longest Substring Without Repeating Characters (LC #3) [Medium]
+    Find the length of the longest substring without duplicate characters.
+
+11. Minimum Window Substring (LC #76) [Hard]
+    Find the minimum window substring in s that contains all characters of t.
+
+12. Sliding Window Maximum (LC #239) [Hard]
+    Return the maximum element in each sliding window of size k using a monotonic deque.
+
+--- STRINGS & TRIES (4 Problems) ---
+13. Group Anagrams (LC #49) [Medium]
+    Group an array of strings into lists of anagrams.
+
+14. Longest Palindromic Substring (LC #5) [Medium]
+    Find the longest palindromic substring in a given string.
+
+15. Longest Valid Parentheses (LC #32) [Hard]
+    Find the length of the longest valid (well-formed) parentheses substring.
+
+16. Word Search II (LC #212) [Hard]
+    Find all words from a dictionary in a 2D board using a Trie and DFS backtracking.
+
+--- LINKED LISTS (5 Problems) ---
+17. Reverse Linked List (LC #206) [Easy]
+    Reverse a singly linked list iteratively and recursively.
+
+18. Linked List Cycle II (LC #142) [Medium]
+    Return the node where the cycle begins using Floyd's slow/fast pointers.
+
+19. LRU Cache (LC #146) [Medium]
+    Design a Least Recently Used cache supporting O(1) get and put.
+
+20. Reverse Nodes in k-Group (LC #25) [Hard]
+    Reverse the nodes of a linked list k at a time and return the modified list.
+
+21. Merge k Sorted Lists (LC #23) [Hard]
+    Merge k sorted linked lists into one sorted list using a PriorityQueue.
+
+--- STACKS, QUEUES & HEAPS (6 Problems) ---
+22. Valid Parentheses (LC #20) [Easy]
+    Determine if an input string of brackets is valid.
+
+23. Min Stack (LC #155) [Medium]
+    Design a stack supporting push, pop, top, and getMin in O(1) time.
+
+24. Daily Temperatures (LC #739) [Medium]
+    For each day, find how many days until a warmer temperature (Monotonic Stack).
+
+25. Largest Rectangle in Histogram (LC #84) [Hard]
+    Find the area of the largest rectangle in a histogram using a monotonic stack.
+
+26. Basic Calculator (LC #224) [Hard]
+    Implement a basic calculator to evaluate a string expression with +, -, and parentheses.
+
+27. Find Median from Data Stream (LC #295) [Hard]
+    Design a data structure supporting addNum and findMedian using two heaps.
+
+--- BINARY SEARCH (4 Problems) ---
+28. Search in Rotated Sorted Array (LC #33) [Medium]
+    Find the index of a target in a rotated sorted array with distinct values.
+
+29. Find Minimum in Rotated Sorted Array (LC #153) [Medium]
+    Find the minimum element in a rotated sorted array in O(log n) time.
+
+30. Koko Eating Bananas (LC #875) [Medium]
+    Find the minimum eating speed k so all bananas are eaten within h hours.
+
+31. Median of Two Sorted Arrays (LC #4) [Hard]
+    Find the median of two sorted arrays in O(log(min(m, n))) time.
+
+--- TREES (5 Problems) ---
+32. Binary Tree Level Order Traversal (LC #102) [Medium]
+    Return the level order traversal of a binary tree's nodes using a Queue.
+
+33. Validate Binary Search Tree (LC #98) [Medium]
+    Determine if a binary tree is a valid BST using min/max bounds.
+
+34. Lowest Common Ancestor of a Binary Tree (LC #236) [Medium]
+    Find the lowest common ancestor of two given nodes in a binary tree.
+
+35. Binary Tree Maximum Path Sum (LC #124) [Hard]
+    Find the maximum path sum between any two nodes in a binary tree.
+
+36. Serialize and Deserialize Binary Tree (LC #297) [Hard]
+    Design an algorithm to serialize a binary tree to a string and deserialize it back.
+
+--- GRAPHS (6 Problems) ---
+37. Number of Islands (LC #200) [Medium]
+    Count the number of islands in a 2D grid using DFS or BFS.
+
+38. Course Schedule (LC #207) [Medium]
+    Determine if you can finish all courses given prerequisites (Topological Sort).
+
+39. Rotting Oranges (LC #994) [Medium]
+    Find the minimum minutes until no fresh orange remains using multi-source BFS.
+
+40. Word Ladder (LC #127) [Hard]
+    Find the shortest transformation sequence length from beginWord to endWord using BFS.
+
+41. Alien Dictionary (LC #269) [Hard]
+    Derive the character order of an alien language from a sorted dictionary using Topological Sort.
+
+42. Reconstruct Itinerary (LC #332) [Hard]
+    Reconstruct the itinerary in lexical order using Hierholzer's algorithm (Eulerian path).
+
+--- DYNAMIC PROGRAMMING & BACKTRACKING (8 Problems) ---
+43. Coin Change (LC #322) [Medium]
+    Return the fewest number of coins needed to make up a given amount.
+
+44. House Robber (LC #198) [Medium]
+    Maximize the amount of money robbed without robbing two adjacent houses.
+
+45. Longest Increasing Subsequence (LC #300) [Medium]
+    Return the length of the longest strictly increasing subsequence.
+
+46. Edit Distance (LC #72) [Medium]
+    Find the minimum number of operations (insert, delete, replace) to convert word1 to word2.
+
+47. Regular Expression Matching (LC #10) [Hard]
+    Implement regular expression matching with support for '.' and '*' using DP.
+
+48. Burst Balloons (LC #312) [Hard]
+    Find the maximum coins collected by bursting balloons wisely (Interval DP).
+
+49. N-Queens (LC #51) [Hard]
+    Place n queens on an n x n chessboard so no two queens attack each other (Backtracking).
+
+50. Sudoku Solver (LC #37) [Hard]
+    Solve a partially filled 9x9 Sudoku puzzle in-place using backtracking.

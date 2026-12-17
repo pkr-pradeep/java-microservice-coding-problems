@@ -1,0 +1,72 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30 MCQs: JAVA EXCEPTION HANDLING | Java Practice</title>
+  <style>
+    :root { color-scheme: light; --page: #f5f6f8; --surface: #fff; --text: #202a35; --muted: #647181; --accent: #40566f; --border: #dce2e8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { width: min(900px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 52px; }
+    nav { margin-bottom: 24px; } a { color: var(--accent); }
+    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.2; }
+    .intro { margin: 12px 0 28px; color: var(--muted); }
+    .package { margin: -18px 0 26px; color: var(--muted); font: .9rem ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .question, .answer-key { margin: 14px 0; padding: 18px 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+    .question h2 { margin: 0 0 8px; font-size: 1rem; } .question ol { margin: 0; padding-left: 24px; } .question li { padding-left: 3px; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; background: #f0f2f5; padding: .08em .25em; border-radius: 3px; }
+    .answer-key { margin-top: 28px; } .answer-key h2 { margin: 0 0 10px; font-size: 1.15rem; }
+    .answers { margin: 0; font: .94rem/1.9 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+    footer { margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="home.html">Back to Home</a></nav>
+    <h1>30 MCQs: JAVA EXCEPTION HANDLING</h1>
+    <p class="intro">30 multiple-choice questions. The answer key is reproduced from the source file.</p>
+    <p class="package">Package group: com.practice.exceptions</p>
+    <section aria-label="Questions">
+      <article class="question"><h2>1. What is the root class of all exceptions and errors in Java?</h2><ol type="A"><li>Exception</li><li>Error</li><li>Throwable</li><li>Object</li></ol></article>
+      <article class="question"><h2>2. Which of the following are Checked Exceptions?</h2><ol type="A"><li>Subclasses of <code>RuntimeException</code></li><li>Subclasses of <code>Exception</code> excluding <code>RuntimeException</code></li><li>Subclasses of <code>Error</code></li><li>Only <code>IOException</code></li></ol></article>
+      <article class="question"><h2>3. Which of the following is an Unchecked Exception?</h2><ol type="A"><li>IOException</li><li>SQLException</li><li>NullPointerException</li><li>ClassNotFoundException</li></ol></article>
+      <article class="question"><h2>4. Should a typical Java application attempt to catch <code>Error</code> subclasses like <code>OutOfMemoryError</code> or <code>StackOverflowError</code>?</h2><ol type="A"><li>Yes, always</li><li>No, they represent serious JVM-level problems</li><li>Only in constructors</li><li>Only with multi-catch</li></ol></article>
+      <article class="question"><h2>5. What is the difference between <code>throw</code> and <code>throws</code>?</h2><ol type="A"><li><code>throw</code> explicitly throws an exception instance; <code>throws</code> declares exceptions in a method signature</li><li><code>throws</code> explicitly throws an exception; <code>throw</code> declares it</li><li>They are interchangeable</li><li><code>throw</code> is only for checked exceptions</li></ol></article>
+      <article class="question"><h2>6. Which block ALWAYS executes whether an exception is thrown or caught (unless JVM exits)?</h2><ol type="A"><li>try</li><li>catch</li><li>finally</li><li>else</li></ol></article>
+      <article class="question"><h2>7. Under what scenario will a <code>finally</code> block NOT execute?</h2><ol type="A"><li>When a <code>return</code> statement is inside <code>try</code></li><li>When <code>System.exit(0)</code> is called or JVM crashes</li><li>When an exception is thrown inside <code>catch</code></li><li>When no exception occurs</li></ol></article>
+      <article class="question"><h2>8. What interface must a class implement to be used in a <code>try-with-resources</code> statement?</h2><ol type="A"><li>Closeable only</li><li>AutoCloseable (which Closeable extends)</li><li>Serializable</li><li>Disposable</li></ol></article>
+      <article class="question"><h2>9. In what order are resources closed in a <code>try-with-resources</code> block?</h2><ol type="A"><li>In the order they were declared</li><li>In reverse order of their declaration</li><li>Alphabetical order</li><li>Random order</li></ol></article>
+      <article class="question"><h2>10. What happens if both the <code>try</code> block and the <code>close()</code> method throw an exception in <code>try-with-resources</code>?</h2><ol type="A"><li>The <code>try</code> exception is kept, and the <code>close()</code> exception is added as a suppressed exception</li><li>The <code>close()</code> exception overwrites the <code>try</code> exception</li><li>Both are ignored</li><li>JVM terminates immediately</li></ol></article>
+      <article class="question"><h2>11. What is the rule for ordering multiple <code>catch</code> blocks?</h2><ol type="A"><li>General (parent) exceptions must come before specific (child) exceptions</li><li>Specific (child) exceptions must come before general (parent) exceptions</li><li>Order does not matter</li><li>Alphabetical order</li></ol></article>
+      <article class="question"><h2>12. In a multi-catch block <code>catch (IOException | SQLException e)</code>, what is true about <code>e</code>?</h2><ol type="A"><li><code>e</code> is implicitly <code>final</code> and cannot be reassigned</li><li>The types can have a parent-child relationship</li><li><code>e</code> can be reassigned</li><li>Only unchecked exceptions are allowed</li></ol></article>
+      <article class="question"><h2>13. If both <code>try</code> and <code>finally</code> contain a <code>return</code> statement, which value is returned?</h2><ol type="A"><li>The value from <code>try</code></li><li>The value from <code>finally</code> (overrides <code>try</code>'s return)</li><li>Compile-time error</li><li>Runtime exception</li></ol></article>
+      <article class="question"><h2>14. When overriding a method in a subclass, which rule applies to checked exceptions in <code>throws</code>?</h2><ol type="A"><li>Subclass can throw broader checked exceptions</li><li>Subclass can throw the same, narrower (subtype), or NO checked exceptions</li><li>Subclass must throw the exact same checked exceptions</li><li>No restrictions apply</li></ol></article>
+      <article class="question"><h2>15. Which exception is thrown when dividing an integer by zero?</h2><ol type="A"><li>NumberFormatException</li><li>ArithmeticException</li><li>DivisionByZeroException</li><li>IllegalArgumentException</li></ol></article>
+      <article class="question"><h2>16. What happens when dividing a floating-point <code>double</code> by <code>0.0</code> in Java?</h2><ol type="A"><li>Throws ArithmeticException</li><li>Returns <code>Infinity</code>, <code>-Infinity</code>, or <code>NaN</code></li><li>Returns <code>0.0</code></li><li>Compile-time error</li></ol></article>
+      <article class="question"><h2>17. Which exception is thrown by <code>Integer.parseInt("abc")</code>?</h2><ol type="A"><li>ArithmeticException</li><li>NumberFormatException</li><li>IllegalStateException</li><li>ClassCastException</li></ol></article>
+      <article class="question"><h2>18. Which exception is thrown when casting an object to an incompatible class type?</h2><ol type="A"><li>TypeMismatchException</li><li>ClassCastException</li><li>IllegalArgumentException</li><li>NoClassDefFoundError</li></ol></article>
+      <article class="question"><h2>19. What is the difference between <code>ClassNotFoundException</code> and <code>NoClassDefFoundError</code>?</h2><ol type="A"><li>First is an exception (e.g., <code>Class.forName()</code> fails at runtime); second is an Error (class present at compile time, missing at runtime)</li><li>They are identical</li><li>First is an Error; second is a checked Exception</li><li>Both are checked exceptions</li></ol></article>
+      <article class="question"><h2>20. What is Exception Chaining?</h2><ol type="A"><li>Catching multiple exceptions in one line</li><li>Throwing a new exception while passing the original exception as the <code>cause</code></li><li>Re-throwing the same exception endlessly</li><li>Logging exceptions to a database</li></ol></article>
+      <article class="question"><h2>21. Which method retrieves the underlying cause of a chained exception?</h2><ol type="A"><li>getParent()</li><li>getCause()</li><li>getRoot()</li><li>getOriginal()</li></ol></article>
+      <article class="question"><h2>22. Can a <code>try</code> block exist without a <code>catch</code> block?</h2><ol type="A"><li>No</li><li>Yes, if it has a <code>finally</code> block or is a <code>try-with-resources</code> block</li><li>Only in Java 17+</li><li>Only in <code>main()</code></li></ol></article>
+      <article class="question"><h2>23. What is <code>Throwable.getSuppressed()</code> used for?</h2><ol type="A"><li>Getting ignored compiler warnings</li><li>Retrieving exceptions suppressed during <code>try-with-resources</code> closing</li><li>Getting the stack trace string</li><li>Clearing memory</li></ol></article>
+      <article class="question"><h2>24. What is the best practice when creating a custom checked exception?</h2><ol type="A"><li>Extend <code>Throwable</code></li><li>Extend <code>Exception</code></li><li>Extend <code>RuntimeException</code></li><li>Extend <code>Error</code></li></ol></article>
+      <article class="question"><h2>25. What is the best practice when creating a custom unchecked exception?</h2><ol type="A"><li>Extend <code>Exception</code></li><li>Extend <code>RuntimeException</code></li><li>Extend <code>Error</code></li><li>Extend <code>Object</code></li></ol></article>
+      <article class="question"><h2>26. Which exception is thrown when accessing index <code>5</code> of an array of length <code>5</code>?</h2><ol type="A"><li>NullPointerException</li><li>ArrayIndexOutOfBoundsException</li><li>StringIndexOutOfBoundsException</li><li>IndexError</li></ol></article>
+      <article class="question"><h2>27. Which exception is thrown when calling a method on an uninitialized object reference (<code>null</code>)?</h2><ol type="A"><li>EmptyReferenceException</li><li>NullPointerException</li><li>VoidPointerException</li><li>IllegalStateException</li></ol></article>
+      <article class="question"><h2>28. What feature was added in Java 14+ to make <code>NullPointerException</code> easier to debug?</h2><ol type="A"><li>Helpful NullPointerExceptions (pinpointing the exact null variable in chained calls)</li><li>Automatic null skipping</li><li>Converting NPE to Optional</li><li>Removing NPE completely</li></ol></article>
+      <article class="question"><h2>29. Which exception is thrown when calling <code>Iterator.next()</code> with no more elements?</h2><ol type="A"><li>IndexOutOfBoundsException</li><li>NoSuchElementException</li><li>EndOfStreamException</li><li>EmptyIteratorException</li></ol></article>
+      <article class="question"><h2>30. Is swallowing an exception (empty <code>catch (Exception e) {}</code> block) recommended?</h2><ol type="A"><li>Yes, it keeps logs clean</li><li>No, it hides bugs and makes debugging extremely difficult</li><li>Only for checked exceptions</li><li>Only in multithreading</li></ol></article>
+    </section>
+    <section class="answer-key" aria-labelledby="answer-key-title">
+      <h2 id="answer-key-title">Answer Key</h2>
+      <p class="answers">1.C 2.B 3.C 4.B 5.A 6.C 7.B 8.B 9.B 10.A<br>
+        11.B 12.A 13.B 14.B 15.B 16.B 17.B 18.B 19.A 20.B<br>
+        21.B 22.B 23.B 24.B 25.B 26.B 27.B 28.A 29.B 30.B</p>
+    </section>
+    <footer><a href="home.html">Back to Home</a></footer>
+  </main>
+</body>
+</html>
+

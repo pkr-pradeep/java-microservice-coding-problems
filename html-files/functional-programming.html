@@ -1,0 +1,72 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30 MCQs: FUNCTIONAL PROGRAMMING IN JAVA | Java Practice</title>
+  <style>
+    :root { color-scheme: light; --page: #f5f6f8; --surface: #fff; --text: #202a35; --muted: #647181; --accent: #40566f; --border: #dce2e8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { width: min(900px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 52px; }
+    nav { margin-bottom: 24px; } a { color: var(--accent); }
+    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.2; }
+    .intro { margin: 12px 0 28px; color: var(--muted); }
+    .package { margin: -18px 0 26px; color: var(--muted); font: .9rem ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .question, .answer-key { margin: 14px 0; padding: 18px 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+    .question h2 { margin: 0 0 8px; font-size: 1rem; } .question ol { margin: 0; padding-left: 24px; } .question li { padding-left: 3px; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; background: #f0f2f5; padding: .08em .25em; border-radius: 3px; }
+    .answer-key { margin-top: 28px; } .answer-key h2 { margin: 0 0 10px; font-size: 1.15rem; }
+    .answers { margin: 0; font: .94rem/1.9 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+    footer { margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="home.html">Back to Home</a></nav>
+    <h1>30 MCQs: FUNCTIONAL PROGRAMMING IN JAVA</h1>
+    <p class="intro">30 multiple-choice questions. The answer key is reproduced from the source file.</p>
+    <p class="package">Package group: com.practice.functionalprogramming</p>
+    <section aria-label="Questions">
+      <article class="question"><h2>1. What is a Functional Interface in Java?</h2><ol type="A"><li>An interface with no methods</li><li>An interface with exactly one abstract method (SAM)</li><li>An interface with only static methods</li><li>An interface with only default methods</li></ol></article>
+      <article class="question"><h2>2. Is the <code>@FunctionalInterface</code> annotation mandatory for an interface to be used with lambda expressions?</h2><ol type="A"><li>Yes</li><li>No, it's optional but helps enforce the single abstract method rule at compile time</li><li>Only in Java 17+</li><li>Only for generic interfaces</li></ol></article>
+      <article class="question"><h2>3. Can a Functional Interface contain multiple <code>default</code> and <code>static</code> methods?</h2><ol type="A"><li>Yes</li><li>No</li><li>Only static methods</li><li>Only default methods</li></ol></article>
+      <article class="question"><h2>4. Which functional interface takes an argument of type <code>T</code> and returns a <code>boolean</code>?</h2><ol type="A"><li>Consumer&lt;T&gt;</li><li>Supplier&lt;T&gt;</li><li>Predicate&lt;T&gt;</li><li>Function&lt;T, R&gt;</li></ol></article>
+      <article class="question"><h2>5. Which functional interface takes an argument of type <code>T</code> and returns <code>void</code>?</h2><ol type="A"><li>Consumer&lt;T&gt;</li><li>Supplier&lt;T&gt;</li><li>Function&lt;T, R&gt;</li><li>Predicate&lt;T&gt;</li></ol></article>
+      <article class="question"><h2>6. Which functional interface takes NO arguments and returns a value of type <code>T</code>?</h2><ol type="A"><li>Consumer&lt;T&gt;</li><li>Supplier&lt;T&gt;</li><li>Function&lt;T, R&gt;</li><li>UnaryOperator&lt;T&gt;</li></ol></article>
+      <article class="question"><h2>7. Which functional interface takes an argument of type <code>T</code> and returns a result of type <code>R</code>?</h2><ol type="A"><li>Predicate&lt;T&gt;</li><li>Consumer&lt;T&gt;</li><li>Function&lt;T, R&gt;</li><li>BiConsumer&lt;T, U&gt;</li></ol></article>
+      <article class="question"><h2>8. What is <code>UnaryOperator&lt;T&gt;</code>?</h2><ol type="A"><li>A specialization of <code>Function&lt;T, T&gt;</code> where input and output have the same type</li><li>A function taking 2 arguments</li><li>A boolean test</li><li>A supplier</li></ol></article>
+      <article class="question"><h2>9. What is <code>BinaryOperator&lt;T&gt;</code>?</h2><ol type="A"><li>A specialization of <code>BiFunction&lt;T, T, T&gt;</code> where both inputs and output have the same type</li><li>A function returning boolean</li><li>A bitwise operator</li><li>A consumer taking two values</li></ol></article>
+      <article class="question"><h2>10. What is the abstract method name of <code>Predicate&lt;T&gt;</code>?</h2><ol type="A"><li>apply()</li><li>accept()</li><li>test()</li><li>get()</li></ol></article>
+      <article class="question"><h2>11. What is the abstract method name of <code>Consumer&lt;T&gt;</code>?</h2><ol type="A"><li>accept()</li><li>apply()</li><li>get()</li><li>test()</li></ol></article>
+      <article class="question"><h2>12. What is the abstract method name of <code>Supplier&lt;T&gt;</code>?</h2><ol type="A"><li>accept()</li><li>apply()</li><li>get()</li><li>supply()</li></ol></article>
+      <article class="question"><h2>13. What is the abstract method name of <code>Function&lt;T, R&gt;</code>?</h2><ol type="A"><li>apply()</li><li>accept()</li><li>compute()</li><li>test()</li></ol></article>
+      <article class="question"><h2>14. Which restriction applies to local variables captured by a lambda expression?</h2><ol type="A"><li>Must be <code>static</code></li><li>Must be <code>final</code> or effectively final</li><li>Must be <code>volatile</code></li><li>Must be <code>public</code></li></ol></article>
+      <article class="question"><h2>15. How do you compose two <code>Predicate</code> objects with a logical AND?</h2><ol type="A"><li>p1.combine(p2)</li><li>p1.and(p2)</li><li>Predicate.and(p1, p2)</li><li>p1 &amp;&amp; p2</li></ol></article>
+      <article class="question"><h2>16. What is the difference between <code>f1.andThen(f2)</code> and <code>f1.compose(f2)</code> in <code>Function</code>?</h2><ol type="A"><li><code>andThen</code> runs <code>f1</code> then <code>f2</code>; <code>compose</code> runs <code>f2</code> then <code>f1</code></li><li><code>compose</code> runs <code>f1</code> then <code>f2</code>; <code>andThen</code> runs <code>f2</code> then <code>f1</code></li><li>They are identical</li><li><code>compose</code> only works on Strings</li></ol></article>
+      <article class="question"><h2>17. What are the 4 types of Method References in Java?</h2><ol type="A"><li>Static, Instance of particular object, Instance of arbitrary object, Constructor (<code>::new</code>)</li><li>Public, Private, Protected, Default</li><li>Getter, Setter, Builder, Factory</li><li>Unary, Binary, Ternary, Variadic</li></ol></article>
+      <article class="question"><h2>18. Which method reference is equivalent to <code>(s) -&gt; System.out.println(s)</code>?</h2><ol type="A"><li>System::println</li><li>System.out::println</li><li>System.out.println()</li><li>PrintStream::println</li></ol></article>
+      <article class="question"><h2>19. Which method reference is equivalent to <code>() -&gt; new ArrayList&lt;&gt;()</code>?</h2><ol type="A"><li>ArrayList::create</li><li>ArrayList::new</li><li>new::ArrayList</li><li>List::new</li></ol></article>
+      <article class="question"><h2>20. What is a "Pure Function"?</h2><ol type="A"><li>A function with no loops</li><li>A function whose output depends only on its inputs and has no side effects</li><li>A static method</li><li>A method that returns void</li></ol></article>
+      <article class="question"><h2>21. What is <code>Optional&lt;T&gt;</code> primarily designed for?</h2><ol type="A"><li>Replacing all arrays</li><li>Representing a method return value that may be absent, reducing NullPointerExceptions</li><li>Storing key-value pairs</li><li>Synchronizing threads</li></ol></article>
+      <article class="question"><h2>22. What is the difference between <code>optional.orElse(compute())</code> and <code>optional.orElseGet(() -&gt; compute())</code>?</h2><ol type="A"><li><code>orElse</code> always evaluates <code>compute()</code> even if present; <code>orElseGet</code> is lazy and evaluates only if empty</li><li><code>orElseGet</code> always evaluates <code>compute()</code></li><li>They behave identically</li><li><code>orElse</code> throws exception if null</li></ol></article>
+      <article class="question"><h2>23. Which method transforms the value inside an <code>Optional</code> if present?</h2><ol type="A"><li>transform()</li><li>map()</li><li>filter()</li><li>accept()</li></ol></article>
+      <article class="question"><h2>24. Inside a lambda expression, what does the <code>this</code> keyword refer to?</h2><ol type="A"><li>The lambda expression itself</li><li>The enclosing class instance</li><li>The functional interface instance</li><li>null</li></ol></article>
+      <article class="question"><h2>25. Which functional interface takes two arguments <code>T</code>, <code>U</code> and returns a <code>boolean</code>?</h2><ol type="A"><li>BiFunction&lt;T, U, R&gt;</li><li>BiPredicate&lt;T, U&gt;</li><li>BiConsumer&lt;T, U&gt;</li><li>BinaryOperator&lt;T&gt;</li></ol></article>
+      <article class="question"><h2>26. Which functional interface is equivalent to <code>Runnable</code>?</h2><ol type="A"><li>Takes nothing, returns nothing (<code>() -&gt; void</code>)</li><li>Takes nothing, returns T</li><li>Takes T, returns nothing</li><li>Takes T, returns R</li></ol></article>
+      <article class="question"><h2>27. Which functional interface is equivalent to <code>Callable&lt;V&gt;</code>?</h2><ol type="A"><li>Supplier&lt;V&gt; (except Callable can throw a checked Exception)</li><li>Consumer&lt;V&gt;</li><li>Predicate&lt;V&gt;</li><li>Function&lt;V, V&gt;</li></ol></article>
+      <article class="question"><h2>28. What is Currying in functional programming?</h2><ol type="A"><li>Converting a function with multiple arguments into a sequence of functions each taking a single argument</li><li>Combining two lists</li><li>Memoizing results</li><li>Avoiding recursion</li></ol></article>
+      <article class="question"><h2>29. Does a lambda expression create a separate <code>.class</code> file during compilation?</h2><ol type="A"><li>Yes, always</li><li>No, Java uses <code>invokedynamic</code> at runtime</li><li>Only in Java 8</li><li>Yes, named <code>Lambda$1.class</code></li></ol></article>
+      <article class="question"><h2>30. Which method on <code>Optional</code> runs a Consumer only if a value is present?</h2><ol type="A"><li>ifPresent(Consumer)</li><li>isPresent(Consumer)</li><li>whenPresent(Consumer)</li><li>onPresent(Consumer)</li></ol></article>
+    </section>
+    <section class="answer-key" aria-labelledby="answer-key-title">
+      <h2 id="answer-key-title">Answer Key</h2>
+      <p class="answers">1.B 2.B 3.A 4.C 5.A 6.B 7.C 8.A 9.A 10.C<br>
+        11.A 12.C 13.A 14.B 15.B 16.A 17.A 18.B 19.B 20.B<br>
+        21.B 22.A 23.B 24.B 25.B 26.A 27.A 28.A 29.B 30.A</p>
+    </section>
+    <footer><a href="home.html">Back to Home</a></footer>
+  </main>
+</body>
+</html>
+

@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java Practice Library</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f5f6f8;
+      --surface: #ffffff;
+      --text: #202a35;
+      --muted: #647181;
+      --accent: #40566f;
+      --border: #dce2e8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--page);
+      color: var(--text);
+      font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    main { width: min(1120px, calc(100% - 32px)); margin: 0 auto; padding: 56px 0; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; }
+    .intro { max-width: 700px; margin: 14px 0 32px; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+    .card {
+      display: block;
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: inherit;
+      text-decoration: none;
+      transition: border-color 140ms ease, transform 140ms ease;
+    }
+    .card:hover, .card:focus-visible { border-color: var(--accent); transform: translateY(-2px); }
+    .card h2 { margin: 0 0 8px; color: var(--accent); font-size: 1.15rem; }
+    .package { margin: 0 0 14px; color: var(--muted); font: 0.88rem/1.5 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+    .count { margin: 0; font-size: 0.92rem; }
+    .kind { display: inline-block; margin-bottom: 12px; color: var(--muted); font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    footer { margin-top: 32px; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Java Practice Library</h1>
+    <p class="intro">Browse coding challenges and multiple-choice practice. Coding pages include Java solutions; MCQ pages include the source answer key.</p>
+    <section class="grid" aria-label="Problem groups">
+      <a class="card" href="comparator-comparable-java-keywords.html">
+        <span class="kind">Multiple-choice questions</span>
+        <h2>Comparator, Comparable and Java Keywords</h2>
+        <p class="package">com.practice.comparable</p>
+        <p class="count">30 questions</p>
+      </a>
+      <a class="card" href="exception-handling.html">
+        <span class="kind">Multiple-choice questions</span>
+        <h2>Java Exception Handling</h2>
+        <p class="package">com.practice.exceptions</p>
+        <p class="count">30 questions</p>
+      </a>
+      <a class="card" href="functional-programming.html">
+        <span class="kind">Multiple-choice questions</span>
+        <h2>Functional Programming in Java</h2>
+        <p class="package">com.practice.functionalprogramming</p>
+        <p class="count">30 questions</p>
+      </a>
+      <a class="card" href="heap-and-stack.html">
+        <span class="kind">Multiple-choice questions</span>
+        <h2>Java Heap and Stack Memory</h2>
+        <p class="package">com.practice.memory</p>
+        <p class="count">30 questions</p>
+      </a>
+      <a class="card" href="java-collections-mcqs.html">
+        <span class="kind">Multiple-choice questions</span>
+        <h2>Java Collections Framework</h2>
+        <p class="package">com.practice.collections</p>
+        <p class="count">30 questions</p>
+      </a>
+      <a class="card" href="java-collections.html">
+        <span class="kind">Coding problems</span>
+        <h2>Java Collections Coding Problems</h2>
+        <p class="package">com.practice.collections</p>
+        <p class="count">30 problems</p>
+      </a>
+      <a class="card" href="java-multithreading.html">
+        <span class="kind">Coding problems</span>
+        <h2>Java Multithreading and Concurrency</h2>
+        <p class="package">com.practice.multithreading</p>
+        <p class="count">30 problems</p>
+      </a>
+      <a class="card" href="java-pattern-matching.html">
+        <span class="kind">Coding problems</span>
+        <h2>Java Pattern Matching and Regular Expressions</h2>
+        <p class="package">com.practice.patternmatching</p>
+        <p class="count">30 problems</p>
+      </a>
+      <a class="card" href="java-streams-mcqs.html">
+        <span class="kind">Multiple-choice questions</span>
+        <h2>Java Streams API</h2>
+        <p class="package">com.practice.streams</p>
+        <p class="count">30 questions</p>
+      </a>
+      <a class="card" href="java-streams.html">
+        <span class="kind">Coding problems</span>
+        <h2>Java Streams Coding Problems</h2>
+        <p class="package">com.practice.streams</p>
+        <p class="count">30 problems</p>
+      </a>
+      <a class="card" href="leetcode-data-structures.html">
+        <span class="kind">Coding problems</span>
+        <h2>Arrays, Stacks and Queues</h2>
+        <p class="package">com.practice.datastructures</p>
+        <p class="count">30 problems</p>
+      </a>
+      <a class="card" href="leetcode-50-interview-favorites.html">
+        <span class="kind">Coding problems</span>
+        <h2>50 LeetCode Interview Favorites</h2>
+        <p class="package">com.practice.datastructures</p>
+        <p class="count">50 problems</p>
+      </a>
+      <a class="card" href="leetcode-50-hard-interview.html">
+        <span class="kind">Coding problems</span>
+        <h2>50 LeetCode Hard Interview Favorites</h2>
+        <p class="package">com.practice.datastructures</p>
+        <p class="count">50 problems</p>
+      </a>
+      <a class="card" href="multithreading-virtual-threads-mcqs.html">
+        <span class="kind">Multiple-choice questions</span>
+        <h2>Multithreading, Java 17+ and Virtual Threads</h2>
+        <p class="package">com.practice.multithreading</p>
+        <p class="count">30 questions</p>
+      </a>
+    </section>
+    <footer>Java practice material for learning and interview preparation.</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,190 @@
+================================================================
+30 MCQs: COMPARATOR, COMPARABLE & JAVA KEYWORDS
+================================================================
+
+1. Which package is `Comparable` located in?
+   A) java.util
+   B) java.lang
+   C) java.io
+   D) java.compare
+
+2. Which package is `Comparator` located in?
+   A) java.lang
+   B) java.util
+   C) java.sort
+   D) java.math
+
+3. Which method must a class implement for `Comparable<T>`?
+   A) compare(T o1, T o2)
+   B) compareTo(T o)
+   C) equals(T o)
+   D) sort(T o)
+
+4. Which abstract method defines `Comparator<T>`?
+   A) compareTo(T o)
+   B) compare(T o1, T o2)
+   C) isGreater(T o1, T o2)
+   D) order(T o1, T o2)
+
+5. Which interface defines the "natural ordering" of a class by modifying the class itself?
+   A) Comparator
+   B) Comparable
+   C) Sortable
+   D) Orderable
+
+6. When you want multiple different sorting strategies (e.g., by age, by salary, by name) without modifying the class, use:
+   A) Comparable
+   B) Comparator
+   C) Iterable
+   D) Cloneable
+
+7. What does `compareTo()` return if `this` is LESS than the argument object?
+   A) Positive integer
+   B) Negative integer
+   C) Zero
+   D) false
+
+8. How do you chain a secondary sort in `Comparator` (Java 8+)?
+   A) .and()
+   B) .thenComparing()
+   C) .nextSort()
+   D) .chain()
+
+9. How do you safely sort objects that may contain `null` values using `Comparator`?
+   A) Comparator.nullsFirst() / Comparator.nullsLast()
+   B) Comparator.ignoreNulls()
+   C) Comparator.safeNull()
+   D) Not possible
+
+10. Is `Comparator<T>` a `@FunctionalInterface`?
+    A) Yes
+    B) No
+    C) Only in Java 17
+    D) Only for Strings
+
+11. What does the `final` keyword do when applied to a **class**?
+    A) Class cannot be instantiated
+    B) Class cannot be subclassed/extended
+    C) All fields become mutable
+    D) Class is loaded last
+
+12. What does the `final` keyword do when applied to a **method**?
+    A) Method cannot be overloaded
+    B) Method cannot be overridden by subclasses
+    C) Method runs only once
+    D) Method is implicitly static
+
+13. What does the `final` keyword do when applied to a **reference variable**?
+    A) The object's internal state becomes immutable
+    B) The reference variable cannot be reassigned to point to a different object
+    C) The variable is deleted after use
+    D) The variable is shared globally
+
+14. What is the purpose of the `transient` keyword?
+    A) Makes a variable thread-safe
+    B) Excludes a field from default Java serialization
+    C) Deletes a field during GC
+    D) Makes a field visible only in the same package
+
+15. What is the purpose of the `volatile` keyword?
+    A) Excludes a variable from serialization
+    B) Forces reads/writes directly to main memory for cross-thread visibility
+    C) Locks the object monitor
+    D) Makes a variable constant
+
+16. Can a `static` method be overridden in a subclass?
+    A) Yes
+    B) No, it is "method hiding" (resolved at compile time based on reference type)
+    C) Only if marked `final`
+    D) Only in abstract classes
+
+17. What does the `super` keyword refer to?
+    A) The current object instance
+    B) The immediate parent class instance/members
+    C) The Object class only
+    D) A static context
+
+18. What does the `instanceof` keyword do?
+    A) Creates a new instance
+    B) Tests if an object is an instance of a specific class, subclass, or interface
+    C) Returns the class name as String
+    D) Compares two objects for equality
+
+19. What does the `abstract` keyword mean on a class?
+    A) Class cannot have constructors
+    B) Class cannot be instantiated directly and may contain abstract methods
+    C) Class cannot have concrete methods
+    D) Class is final
+
+20. What does the `native` keyword indicate on a method?
+    A) Method is implemented in Java bytecode
+    B) Method is implemented in platform-dependent code (e.g., C/C++) via JNI
+    C) Method is built into `java.lang`
+    D) Method runs on Virtual Threads
+
+21. What is the purpose of the `strictfp` keyword (note: obsolete in Java 17)?
+    A) Strict file permissions
+    B) Ensures consistent IEEE 754 floating-point calculations across platforms
+    C) Strict null checking
+    D) Enforces final fields
+
+22. What does the `default` keyword allow inside an **interface** (Java 8+)?
+    A) Default access modifier
+    B) Defining a method with a concrete body that implementing classes inherit
+    C) Setting default field values
+    D) Catching exceptions
+
+23. What does the `var` keyword (Java 10+) do?
+    A) Dynamic typing like JavaScript
+    B) Compile-time local variable type inference (still statically typed)
+    C) Declares global variables
+    D) Creates mutable constants
+
+24. Where can `var` NOT be used?
+    A) Local variables with initializers
+    B) Enhanced for-loop variables
+    C) Class fields, method parameters, and return types
+    D) Try-with-resources variables
+
+25. What does the `synchronized` keyword prevent?
+    A) Serialization
+    B) Race conditions by enforcing mutual exclusion on a monitor lock
+    C) Garbage collection
+    D) Inheritance
+
+26. What does the `yield` keyword do inside a Java 14+/17 switch expression?
+    A) Pauses the thread
+    B) Returns a value from a switch block expression
+    C) Breaks out of a loop
+    D) Skips the current case
+
+27. What does the `assert` keyword do?
+    A) Always throws an exception if false
+    B) Tests assumptions during development/testing when enabled with `-ea`
+    C) Validates JSON
+    D) Replaces `if` statements in production
+
+28. What is the difference between `this()` and `super()` in constructors?
+    A) `this()` calls another constructor in the same class; `super()` calls the parent class constructor
+    B) Both can be called anywhere in the constructor
+    C) Both can be called together in the same constructor
+    D) `super()` is used for static methods
+
+29. Which access modifier allows access within the same package AND by subclasses in other packages?
+    A) private
+    B) default (package-private)
+    C) protected
+    D) public
+
+30. In Java, what does the `sealed` keyword restrict?
+    A) Serialization
+    B) Which classes/interfaces are permitted to extend or implement the sealed type
+    C) Thread access
+    D) Garbage collection
+
+================================================================
+ANSWER KEY
+================================================================
+1.B  2.B  3.B  4.B  5.B  6.B  7.B  8.B  9.A  10.A
+11.B 12.B 13.B 14.B 15.B 16.B 17.B 18.B 19.B 20.B
+21.B 22.B 23.B 24.C 25.B 26.B 27.B 28.A 29.C 30.B

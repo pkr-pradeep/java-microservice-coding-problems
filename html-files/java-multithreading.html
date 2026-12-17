@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java Multithreading &amp; Concurrency Coding Problems</title>
+  <style>
+    :root { --bg:#f5f7fa; --panel:#fff; --text:#20242a; --muted:#606a73; --border:#d8dee4; --accent:#285a8e; --code:#111827; }
+    * { box-sizing:border-box; } body { margin:0; font-family:Segoe UI,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    header,main,footer { max-width:1100px; margin:auto; padding:1rem 1.25rem; } header { text-align:center; }
+    h1 { font-size:clamp(1.55rem,4vw,2.25rem); margin:.25rem 0; } h2 { margin-top:0; } a { color:var(--accent); }
+    .back { display:inline-block; margin:.5rem 0; font-weight:700; }
+    .problem { background:var(--panel); border:1px solid var(--border); border-radius:8px; margin:1rem 0; padding:1rem 1.25rem; }
+    .problem-number { color:var(--accent); } .statement { border-left:4px solid #8795a1; padding:.25rem .75rem; background:#f8fafc; }
+    .complexity { color:var(--muted); font-size:.92rem; margin:.8rem 0 .3rem; }
+    pre { max-width:100%; overflow-x:auto; background:var(--code); color:#eef2ff; border-radius:6px; padding:1rem; margin:.35rem 0 0; }
+    code { font-family:Consolas,"Courier New",monospace; font-size:.92rem; }
+  </style>
+</head>
+<body>
+  <header><a class="back" href="home.html">Back to Home</a><h1>30 Java Multithreading &amp; Concurrency Coding Problems</h1></header>
+  <main>
+    <article class="problem" id="problem-1">
+      <h2><span class="problem-number">1.</span> Print Even and Odd</h2>
+      <p class="statement">Use two threads to print even and odd numbers alternately from 1 to 100.</p>
+      <p class="complexity">Time: O(n); Space: O(1)</p>
+      <pre><code>// Time: O(n); Space: O(1)
+package com.practice.multithreading;
+
+public class EvenOddPrinter {
+    private int current = 1;
+    private final int limit;
+
+    public EvenOddPrinter(int limit) { this.limit = limit; }
+
+    public void print() {
+        Thread odd = new Thread(() -&gt; printType(true));
+        Thread even = new Thread(() -&gt; printType(false));
+        odd.start();
+        even.start();
+        try { odd.join(); even.join(); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+    }
+
+    private synchronized void printType(boolean odd) {
+        while (true) {
+            while (current &lt;= limit &amp;&amp; ((current &amp; 1) == 1) != odd) {
+                try { wait(); } catch (InterruptedException e) { Thread.currentThread().interrupt(); return; }
+            }
+            if (current &gt; limit) { notifyAll(); return; }
+            System.out.println(Thread.currentThread().getName() + ": " + current++);
+            notifyAll();
+        }
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-2">
+      <h2><span class="problem-number">2.</span> Print 1-2-3 in Sequence</h2>
+      <p class="statement">Use three threads to print 1, 2, 3 sequentially in a loop up to N.</p>
+      <p class="complexity">Time: O(n); Space: O(1)</p>
+      <pre><code>// Time: O(n); Space: O(1)
+package com.practice.multithreading;
+
+public class ThreeThreadPrinter {
+    private int next = 1;
+    private final int limit;
+
+    public ThreeThreadPrinter(int limit) { this.limit = limit; }
+
+    public void print() throws InterruptedException {
+        Thread one = thread(1); Thread two = thread(2); Thread three = thread(3);
+        one.start(); two.start(); three.start();
+        one.join(); two.join(); three.join();
+    }
+
+    private Thread thread(int value) {
+        return new Thread(() -&gt; {
+            while (true) {
+                synchronized (this) {
+                    while (next &lt;= limit &amp;&amp; ((next - 1) % 3 + 1) != value) {
+                        try { wait(); } catch (InterruptedException e) { Thread.currentThread().interrupt(); return; }
+                    }
+                    if (next &gt; limit) { notifyAll(); return; }
+                    System.out.print(value);
+                    if (value == 3) System.out.println();
+                    next++;
+                    notifyAll();
+                }
+            }
+        });
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-3">
+      <h2><span class="problem-number">3.</span> Producer-Consumer (wait/notify)</h2>
+      <p class="statement">Implement a classic bounded buffer using <code>synchronized</code>, <code>wait()</code>, and <code>notifyAll()</code>.</p>
+      <p class="complexity">Time: O(1) per operation; Space: O(capacity)</p>
+      <pre><code>// Time: O(1) per operation; Space: O(capacity)
+package com.practice.multithreading;
+
+import java.util.*;
+
+public class SynchronizedBuffer&lt;T&gt; {
+    private final Queue&lt;T&gt; queue = new ArrayDeque&lt;&gt;();
+    private final int capacity;
+
+    public SynchronizedBuffer(int capacity) { this.capacity = capacity; }
+
+    public synchronized void put(T item) throws InterruptedException {
+        while (queue.size() == capacity) wait();
+        queue.offer(item);
+        notifyAll();
+    }
+
+    public synchronized T take() throws InterruptedException {
+        while (queue.isEmpty()) wait();
+        T item = queue.remove();
+        notifyAll();
+        return item;
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-4">
+      <h2><span class="problem-number">4.</span> Producer-Consumer (BlockingQueue)</h2>
+      <p class="statement">Implement Producer-Consumer using <code>ArrayBlockingQueue</code>.</p>
+      <p class="complexity">Time: O(1) per operation; Space: O(capacity)</p>
+      <pre><code>// Time: O(1) per operation; Space: O(capacity)
+package com.practice.multithreading;
+
+import java.util.concurrent.*;
+
+public class BlockingQueueProducerConsumer {
+    public static void main(String[] args) throws InterruptedException {
+        BlockingQueue&lt;Integer&gt; queue = new ArrayBlockingQueue&lt;&gt;(10);
+        Thread producer = new Thread(() -&gt; {
+            try { for (int i = 1; i &lt;= 100; i++) queue.put(i); }
+            catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+        });
+        Thread consumer = new Thread(() -&gt; {
+            try { for (int i = 1; i &lt;= 100; i++) System.out.println(queue.take()); }
+            catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+        });
+        producer.start(); consumer.start();
+        producer.join(); consumer.join();
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-5">
+      <h2><span class="problem-number">5.</span> FizzBuzz Multithreaded (LC #1195)</h2>
+      <p class="statement">Coordinate 4 threads to print Fizz, Buzz, FizzBuzz, and numbers sequentially.</p>
+      <p class="complexity">Time: O(n); Space: O(1)</p>
+      <pre><code>// Time: O(n); Space: O(1)
+package com.practice.multithreading;
+
+import java.util.concurrent.locks.*;
+import java.util.function.IntConsumer;
+
+public class FizzBuzz {
+    private final int n;
+    private int current = 1;
+    private final ReentrantLock lock = new ReentrantLock();
+    private final Condition changed = lock.newCondition();
+
+    public FizzBuzz(int n) { this.n = n; }
+
+    public void fizz(Runnable printFizz) throws InterruptedException { run(() -&gt; current % 3 == 0 &amp;&amp; current % 5 != 0, printFizz); }
+    public void buzz(Runnable printBuzz) throws InterruptedException { run(() -&gt; current % 5 == 0 &amp;&amp; current % 3 != 0, printBuzz); }
+    public void fizzbuzz(Runnable printFizzBuzz) throws InterruptedException { run(() -&gt; current % 15 == 0, printFizzBuzz); }
+    public void number(IntConsumer printNumber) throws InterruptedException { run(() -&gt; current % 3 != 0 &amp;&amp; current % 5 != 0, () -&gt; printNumber.accept(current)); }
+
+    private void run(java.util.function.BooleanSupplier predicate, Runnable action) throws InterruptedException {
+        lock.lock();
+        try {
+            while (current &lt;= n) {
+                while (current &lt;= n &amp;&amp; !predicate.getAsBoolean()) changed.await();
+                if (current &gt; n) return;
+                action.run(); current++; changed.signalAll();
+            }
+        } finally { lock.unlock(); }
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-6">
+      <h2><span class="problem-number">6.</span> Print Zero Even Odd (LC #1116)</h2>
+      <p class="statement">Coordinate 3 threads to print <code>01020304...</code>.</p>
+      <p class="complexity">Time: O(n); Space: O(1)</p>
+      <pre><code>// Time: O(n); Space: O(1)
+package com.practice.multithreading;
+
+import java.util.function.IntConsumer;
+
+public class ZeroEvenOdd {
+    private final int n;
+    private int state;
+    private int value = 1;
+
+    public ZeroEvenOdd(int n) { this.n = n; }
+
+    public synchronized void zero(IntConsumer print) throws InterruptedException {
+        for (int i = 0; i &lt; n; i++) {
+            while (state != 0) wait();
+            print.accept(0);
+            state = (value &amp; 1) == 1 ? 1 : 2;
+            notifyAll();
+        }
+    }
+
+    public synchronized void even(IntConsumer print) throws InterruptedException {
+        for (int i = 2; i &lt;= n; i += 2) {
+            while (state != 2) wait();
+            print.accept(i);
+            value++;
+            state = 0;
+            notifyAll();
+        }
+    }
+
+    public synchronized void odd(IntConsumer print) throws InterruptedException {
+        for (int i = 1; i &lt;= n; i += 2) {
+            while (state != 1) wait();
+            print.accept(i);
+            value++;
+            state = 0;
+            notifyAll();
+        }
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-7">
+      <h2><span class="problem-number">7.</span> Deadlock Simulation &amp; Fix</h2>
+      <p class="statement">Write a program that intentionally causes a deadlock between two threads, then fix it using lock ordering.</p>
+      <p class="complexity">Time: O(1) deadlock, O(1) fixed; Space: O(1)</p>
+      <pre><code>// Time: O(1) deadlock, O(1) fixed; Space: O(1)
+package com.practice.multithreading;
+
+public class DeadlockDemo {
+    public static void demonstrate() {
+        Object a = new Object();
+        Object b = new Object();
+        Thread t1 = new Thread(() -&gt; { synchronized (a) { sleep(); synchronized (b) {} } });
+        Thread t2 = new Thread(() -&gt; { synchronized (b) { sleep(); synchronized (a) {} } });
+        t1.start(); t2.start();
+    }
+
+    public static void fixed() {
+        Object a = new Object();
+        Object b = new Object();
+        Runnable work = () -&gt; { synchronized (a) { sleep(); synchronized (b) {} } };
+        new Thread(work).start(); new Thread(work).start();
+    }
+
+    private static void sleep() {
+        try { Thread.sleep(50); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-8">
+      <h2><span class="problem-number">8.</span> Thread-Safe Singleton</h2>
+      <p class="statement">Implement a lazy, thread-safe Singleton using Double-Checked Locking with <code>volatile</code>.</p>
+      <p class="complexity">Time: O(1); Space: O(1)</p>
+      <pre><code>// Time: O(1); Space: O(1)
+package com.practice.multithreading;
+
+public class LazySingleton {
+    private static volatile LazySingleton instance;
+    private LazySingleton() {}
+
+    public static LazySingleton getInstance() {
+        LazySingleton result = instance;
+        if (result == null) {
+            synchronized (LazySingleton.class) {
+                result = instance;
+                if (result == null) instance = result = new LazySingleton();
+            }
+        }
+        return result;
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-9">
+      <h2><span class="problem-number">9.</span> Custom Thread Pool</h2>
+      <p class="statement">Implement a basic custom ThreadPool with a task queue and fixed worker threads.</p>
+      <p class="complexity">Time: O(1) submit average; Space: O(queue size + workers)</p>
+      <pre><code>// Time: O(1) submit average; Space: O(queue size + workers)
+package com.practice.multithreading;
+
+import java.util.*;
+
+public class SimpleThreadPool implements AutoCloseable {
+    private final Queue&lt;Runnable&gt; tasks = new ArrayDeque&lt;&gt;();
+    private volatile boolean stopped;
+
+    public SimpleThreadPool(int workers) {
+        for (int i = 0; i &lt; workers; i++) new Thread(this::workerLoop).start();
+    }
+
+    public synchronized void submit(Runnable task) {
+        tasks.offer(task);
+        notifyAll();
+    }
+
+    private void workerLoop() {
+        while (true) {
+            Runnable task;
+            synchronized (this) {
+                while (tasks.isEmpty() &amp;&amp; !stopped) {
+                    try { wait(); } catch (InterruptedException e) { Thread.currentThread().interrupt(); return; }
+                }
+                if (stopped &amp;&amp; tasks.isEmpty()) return;
+                task = tasks.remove();
+            }
+            task.run();
+        }
+    }
+
+    @Override public synchronized void close() { stopped = true; notifyAll(); }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-10">
+      <h2><span class="problem-number">10.</span> Dining Philosophers (LC #1226)</h2>
+      <p class="statement">Implement a deadlock-free solution to the Dining Philosophers problem.</p>
+      <p class="complexity">Time: O(n) state transitions; Space: O(n)</p>
+      <pre><code>// Time: O(n) state transitions; Space: O(n)
+package com.practice.multithreading;
+
+import java.util.concurrent.*;
+import java.util.concurrent.locks.ReentrantLock;
+
+public class DiningPhilosophers {
+    private final ReentrantLock[] forks;
+    private final Semaphore maxConcurrent;
+
+    public DiningPhilosophers(int count) {
+        forks = new ReentrantLock[count];
+        for (int i = 0; i &lt;count; i++) forks[i] = new ReentrantLock();
+        maxConcurrent = new Semaphore(count - 1);
+    }
+
+    public void dine(int philosopher, Runnable eat) throws InterruptedException {
+        int left = philosopher;
+        int right = (philosopher + 1) % forks.length;
+        int first = Math.min(left, right);
+        int second = Math.max(left, right);
+        maxConcurrent.acquire();
+        try {
+            forks[first].lock();
+            forks[second].lock();
+            try { eat.run(); } finally { forks[second].unlock(); forks[first].unlock(); }
+        } finally { maxConcurrent.release(); }
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-11">
+      <h2><span class="problem-number">11.</span> Building H2O (LC #1117)</h2>
+      <p class="statement">Coordinate Hydrogen and Oxygen threads using Semaphores to form H2O molecules.</p>
+      <p class="complexity">Time: O(n); Space: O(1)</p>
+      <pre><code>// Time: O(n); Space: O(1)
+package com.practice.multithreading;
+
+import java.util.concurrent.*;
+
+public class H2O {
+    private final Semaphore hydrogen = new Semaphore(2);
+    private final Semaphore oxygen = new Semaphore(1);
+    private final Semaphore barrier = new Semaphore(0);
+
+    public void hydrogen(Runnable releaseHydrogen) throws InterruptedException {
+        hydrogen.acquire();
+        releaseHydrogen.run();
+        barrier.release();
+        barrier.acquire();
+    }
+
+    public void oxygen(Runnable releaseOxygen) throws InterruptedException {
+        oxygen.acquire();
+        barrier.acquire(2);
+        releaseOxygen.run();
+        barrier.release(2);
+        hydrogen.release(2);
+        oxygen.release();
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-12">
+      <h2><span class="problem-number">12.</span> Rate Limiter (Token Bucket)</h2>
+      <p class="statement">Implement a thread-safe Token Bucket rate limiter.</p>
+      <p class="complexity">Time: O(1) tryAcquire; Space: O(1)</p>
+      <pre><code>// Time: O(1) tryAcquire; Space: O(1)
+package com.practice.multithreading;
+
+public class TokenBucket {
+    private final int capacity;
+    private final double refillPerNanos;
+    private double tokens;
+    private long lastRefill;
+
+    public TokenBucket(int capacity, int permitsPerSecond) {
+        this.capacity = capacity;
+        this.tokens = capacity;
+        this.refillPerNanos = permitsPerSecond / 1_000_000_000.0;
+        this.lastRefill = System.nanoTime();
+    }
+
+    public synchronized boolean tryAcquire() {
+        refill();
+        if (tokens &lt; 1) return false;
+        tokens--;
+        return true;
+    }
+
+    private void refill() {
+        long now = System.nanoTime();
+        tokens = Math.min(capacity, tokens + (now - lastRefill) * refillPerNanos);
+        lastRefill = now;
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-13">
+      <h2><span class="problem-number">13.</span> Custom CountDownLatch</h2>
+      <p class="statement">Implement your own simplified version of <code>CountDownLatch</code> using <code>wait/notify</code>.</p>
+      <p class="complexity">Time: O(1) countDown and O(n) wakeup; Space: O(1)</p>
+      <pre><code>// Time: O(1) countDown and O(n) wakeup; Space: O(1)
+package com.practice.multithreading;
+
+public class SimpleCountDownLatch {
+    private int count;
+
+    public SimpleCountDownLatch(int count) {
+        if (count &lt; 0) throw new IllegalArgumentException();
+        this.count = count;
+    }
+
+    public synchronized void countDown() {
+        if (count &gt; 0 &amp;&amp; --count == 0) notifyAll();
+    }
+
+    public synchronized void await() throws InterruptedException {
+        while (count &gt; 0) wait();
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-14">
+      <h2><span class="problem-number">14.</span> Custom CyclicBarrier</h2>
+      <p class="statement">Implement a simplified <code>CyclicBarrier</code> that trips when N threads arrive.</p>
+      <p class="complexity">Time: O(n) trip generation; Space: O(1)</p>
+      <pre><code>// Time: O(n) trip generation; Space: O(1)
+package com.practice.multithreading;
+
+public class SimpleCyclicBarrier {
+    private final int parties;
+    private int waiting;
+    private int generation;
+
+    public SimpleCyclicBarrier(int parties) {
+        if (parties &lt;= 0) throw new IllegalArgumentException();
+        this.parties = parties;
+        this.waiting = parties;
+    }
+
+    public synchronized void await() throws InterruptedException {
+        int currentGeneration = generation;
+        waiting--;
+        if (waiting == 0) {
+            generation++;
+            waiting = parties;
+            notifyAll();
+        } else {
+            while (currentGeneration == generation) wait();
+        }
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-15">
+      <h2><span class="problem-number">15.</span> Parallel Array Sum</h2>
+      <p class="statement">Sum a large array of integers using <code>ForkJoinPool</code> (<code>RecursiveTask</code>).</p>
+      <p class="complexity">Time: O(n / p) parallel work; Space: O(log n) task stack</p>
+      <pre><code>// Time: O(n / p) parallel work; Space: O(log n) task stack
+package com.practice.multithreading;
+
+import java.util.concurrent.*;
+
+public class ParallelArraySum extends RecursiveTask&lt;Long&gt; {
+    private final int[] values;
+    private final int start;
+    private final int end;
+    private static final int THRESHOLD = 10_000;
+
+    public ParallelArraySum(int[] values, int start, int end) {
+        this.values = values; this.start = start; this.end = end;
+    }
+
+    @Override
+    protected Long compute() {
+        if (end - start &lt;= THRESHOLD) {
+            long sum = 0;
+            for (int i = start; i &lt; end; i++) sum += values[i];
+            return sum;
+        }
+        int middle = start + (end - start) / 2;
+        var left = new ParallelArraySum(values, start, middle);
+        var right = new ParallelArraySum(values, middle, end);
+        left.fork();
+        return right.compute() + left.join();
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-16">
+      <h2><span class="problem-number">16.</span> Reader-Writer Lock</h2>
+      <p class="statement">Implement a cache using <code>ReentrantReadWriteLock</code> allowing concurrent reads and exclusive writes.</p>
+      <p class="complexity">Time: O(1) average cache operation; Space: O(n)</p>
+      <pre><code>// Time: O(1) average cache operation; Space: O(n)
+package com.practice.multithreading;
+
+import java.util.*;
+import java.util.concurrent.locks.*;
+
+public class LockedCache&lt;K, V&gt; {
+    private final Map&lt;K, V&gt; map = new HashMap&lt;&gt;();
+    private final ReentrantReadWriteLock lock = new ReentrantReadWriteLock();
+
+    public V get(K key) {
+        lock.readLock().lock();
+        try { return map.get(key); } finally { lock.readLock().unlock(); }
+    }
+
+    public void put(K key, V value) {
+        lock.writeLock().lock();
+        try { map.put(key, value); } finally { lock.writeLock().unlock(); }
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-17">
+      <h2><span class="problem-number">17.</span> Async Pipeline with CompletableFuture</h2>
+      <p class="statement">Fetch user info, orders, and recommendations asynchronously in parallel and combine results.</p>
+      <p class="complexity">Time: O(max(fetch times)); Space: O(request results)</p>
+      <pre><code>// Time: O(max(fetch times)); Space: O(request results)
+package com.practice.multithreading;
+
+import java.util.concurrent.*;
+
+public class AsyncPipeline {
+    record Result(String user, String orders, String recommendations) {}
+
+    public static CompletableFuture&lt;Result&gt; load(int userId, Executor executor) {
+        CompletableFuture&lt;String&gt; user =
+                CompletableFuture.supplyAsync(() -&gt; "User-" + userId, executor);
+        CompletableFuture&lt;String&gt; orders =
+                CompletableFuture.supplyAsync(() -&gt; "Orders-" + userId, executor);
+        CompletableFuture&lt;String&gt; recommendations =
+                CompletableFuture.supplyAsync(() -&gt; "Recommendations-" + userId, executor);
+        return CompletableFuture.allOf(user, orders, recommendations)
+                .thenApply(v -&gt; new Result(user.join(), orders.join(), recommendations.join()));
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-18">
+      <h2><span class="problem-number">18.</span> Timeout Handling</h2>
+      <p class="statement">Execute a slow task using <code>ExecutorService</code> and <code>Future.get(timeout)</code> and handle <code>TimeoutException</code>.</p>
+      <p class="complexity">Time: bounded by timeout; Space: O(1)</p>
+      <pre><code>// Time: bounded by timeout; Space: O(1)
+package com.practice.multithreading;
+
+import java.util.concurrent.*;
+
+public class TimeoutHandling {
+    public static void run(ExecutorService executor) {
+        Future&lt;String&gt; future = executor.submit(() -&gt; {
+            Thread.sleep(5000);
+            return "done";
+        });
+        try {
+            String result = future.get(1, TimeUnit.SECONDS);
+            System.out.println(result);
+        } catch (TimeoutException e) {
+            future.cancel(true);
+            System.out.println("Timed out");
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        } catch (ExecutionException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-19">
+      <h2><span class="problem-number">19.</span> Thread-Safe Counter Benchmark</h2>
+      <p class="statement">Compare performance and accuracy of <code>synchronized</code>, <code>ReentrantLock</code>, <code>AtomicInteger</code>, and <code>LongAdder</code>.</p>
+      <p class="complexity">Time: O(workers * increments); Space: O(1) counter state</p>
+      <pre><code>// Time: O(workers * increments); Space: O(1) counter state
+package com.practice.multithreading;
+
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.*;
+import java.util.concurrent.locks.ReentrantLock;
+
+public class CounterBenchmark {
+    static class SynchronizedCounter { int value; synchronized void add() { value++; } }
+    static class LockedCounter {
+        int value;
+        ReentrantLock lock = new ReentrantLock();
+        void add() { lock.lock(); try { value++; } finally { lock.unlock(); } }
+    }
+    public static void main(String[] args) {
+        AtomicInteger atomic = new AtomicInteger();
+        LongAdder adder = new LongAdder();
+        ExecutorService pool = Executors.newFixedThreadPool(8);
+        for (int i = 0; i &lt; 1_000_000; i++) {
+            pool.execute(() -&gt; { atomic.incrementAndGet(); adder.increment(); });
+        }
+        pool.shutdown();
+        while (!pool.isTerminated()) {
+            try { Thread.sleep(1); } catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+        }
+        System.out.println("Atomic=" + atomic + ", LongAdder=" + adder.sum());
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-20">
+      <h2><span class="problem-number">20.</span> Ping-Pong Threads</h2>
+      <p class="statement">Two threads alternating printing "Ping" and "Pong" 10 times.</p>
+      <p class="complexity">Time: O(20); Space: O(1)</p>
+      <pre><code>// Time: O(20); Space: O(1)
+package com.practice.multithreading;
+
+public class PingPong {
+    private boolean pingTurn = true;
+    private int remaining = 10;
+
+    public synchronized void ping() throws InterruptedException {
+        while (remaining &gt; 0) {
+            while (!pingTurn) wait();
+            if (remaining == 0) break;
+            System.out.println("Ping");
+            pingTurn = false;
+            notifyAll();
+        }
+    }
+
+    public synchronized void pong() throws InterruptedException {
+        while (remaining &gt; 0) {
+            while (pingTurn) wait();
+            System.out.println("Pong");
+            pingTurn = true;
+            remaining--;
+            notifyAll();
+        }
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-21">
+      <h2><span class="problem-number">21.</span> Parallel File Word Counter</h2>
+      <p class="statement">Read multiple files concurrently using an ExecutorService and aggregate total word counts into a <code>ConcurrentHashMap</code>.</p>
+      <p class="complexity">Time: O(total bytes / parallelism); Space: O(files + unique words)</p>
+      <pre><code>// Time: O(total bytes / parallelism); Space: O(files + unique words)
+package com.practice.multithreading;
+
+import java.nio.file.*;
+import java.util.*;
+import java.util.concurrent.*;
+
+public class ParallelFileWordCounter {
+    public static Map&lt;String, Long&gt; count(List&lt;Path&gt; files) throws Exception {
+        ConcurrentHashMap&lt;String, Long&gt; counts = new ConcurrentHashMap&lt;&gt;();
+        ExecutorService pool = Executors.newFixedThreadPool(
+                Math.min(files.size(), Runtime.getRuntime().availableProcessors()));
+        try {
+            for (Path file : files) pool.submit(() -&gt; {
+                try {
+                    Files.readAllLines(file).forEach(line -&gt;
+                            Arrays.stream(line.toLowerCase().split("\\W+"))
+                                  .filter(word -&gt; !word.isEmpty())
+                                  .forEach(word -&gt; counts.merge(word, 1L, Long::sum)));
+                } catch (Exception e) { throw new CompletionException(e); }
+            });
+            pool.shutdown();
+            if (!pool.awaitTermination(1, TimeUnit.MINUTES)) pool.shutdownNow();
+        } finally { pool.shutdownNow(); }
+        return counts;
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-22">
+      <h2><span class="problem-number">22.</span> Virtual Threads Demo (Java 21)</h2>
+      <p class="statement">Spawn 10,000 virtual threads performing simulated I/O (<code>Thread.sleep</code>) and compare memory/time with platform threads.</p>
+      <p class="complexity">Time: O(n); Space: O(n virtual thread state)</p>
+      <pre><code>// Time: O(n); Space: O(n virtual thread state)
+package com.practice.multithreading;
+
+// Java 21
+import java.time.Duration;
+import java.util.concurrent.*;
+
+public class VirtualThreadDemo {
+    public static void main(String[] args) throws Exception {
+        try (ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor()) {
+            long start = System.nanoTime();
+            for (int i = 0; i &lt; 10_000; i++) {
+                pool.submit(() -&gt; {
+                    try { Thread.sleep(Duration.ofMillis(100)); }
+                    catch (InterruptedException e) { Thread.currentThread().interrupt(); }
+                });
+            }
+            pool.shutdown();
+            pool.awaitTermination(1, TimeUnit.MINUTES);
+            System.out.println("Elapsed ms: " +
+                    (System.nanoTime() - start) / 1_000_000);
+        }
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-23">
+      <h2><span class="problem-number">23.</span> Graceful Shutdown</h2>
+      <p class="statement">Demonstrate proper shutdown of an <code>ExecutorService</code> (<code>shutdown()</code>, <code>awaitTermination()</code>, <code>shutdownNow()</code>).</p>
+      <p class="complexity">Time: bounded by await timeout; Space: O(active tasks)</p>
+      <pre><code>// Time: bounded by await timeout; Space: O(active tasks)
+package com.practice.multithreading;
+
+import java.util.concurrent.*;
+
+public class GracefulShutdown {
+    public static void shutdown(ExecutorService executor) {
+        executor.shutdown();
+        try {
+            if (!executor.awaitTermination(30, TimeUnit.SECONDS)) {
+                executor.shutdownNow();
+                if (!executor.awaitTermination(30, TimeUnit.SECONDS)) {
+                    System.err.println("Tasks did not terminate");
+                }
+            }
+        } catch (InterruptedException e) {
+            executor.shutdownNow();
+            Thread.currentThread().interrupt();
+        }
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-24">
+      <h2><span class="problem-number">24.</span> UncaughtExceptionHandler</h2>
+      <p class="statement">Handle uncaught exceptions across multiple worker threads gracefully.</p>
+      <p class="complexity">Time: O(1) handler notification; Space: O(1)</p>
+      <pre><code>// Time: O(1) handler notification; Space: O(1)
+package com.practice.multithreading;
+
+public class UncaughtExceptionDemo {
+    public static Thread worker(Runnable task) {
+        Thread thread = new Thread(task);
+        thread.setUncaughtExceptionHandler((t, error) -&gt;
+                System.err.println("Thread " + t.getName() + " failed: " + error));
+        return thread;
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-25">
+      <h2><span class="problem-number">25.</span> ThreadLocal User Context</h2>
+      <p class="statement">Simulate a web server storing a per-request Transaction ID using <code>ThreadLocal</code> (and cleaning it up properly).</p>
+      <p class="complexity">Time: O(1) context get and set; Space: O(active threads)</p>
+      <pre><code>// Time: O(1) context get and set; Space: O(active threads)
+package com.practice.multithreading;
+
+public class RequestContext {
+    private static final ThreadLocal&lt;String&gt; TRANSACTION_ID = new ThreadLocal&lt;&gt;();
+
+    public static void runRequest(String id, Runnable work) {
+        TRANSACTION_ID.set(id);
+        try { work.run(); } finally { TRANSACTION_ID.remove(); }
+    }
+
+    public static String currentId() { return TRANSACTION_ID.get(); }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-26">
+      <h2><span class="problem-number">26.</span> Stop Thread Safely</h2>
+      <p class="statement">Demonstrate stopping a running background thread cleanly using a <code>volatile boolean</code> flag and <code>Thread.interrupt()</code>.</p>
+      <p class="complexity">Time: O(1) stop; Space: O(1)</p>
+      <pre><code>// Time: O(1) stop; Space: O(1)
+package com.practice.multithreading;
+
+public class SafeStop {
+    private volatile boolean stopped;
+
+    public Thread start() {
+        Thread thread = new Thread(() -&gt; {
+            while (!stopped) {
+                try { Thread.sleep(100); } catch (InterruptedException e) { break; }
+            }
+        });
+        thread.start();
+        return thread;
+    }
+
+    public void stop(Thread thread) {
+        stopped = true;
+        thread.interrupt();
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-27">
+      <h2><span class="problem-number">27.</span> Barrier-Based Matrix Multiplication</h2>
+      <p class="statement">Multiply two matrices concurrently by assigning rows to different threads.</p>
+      <p class="complexity">Time: O(r * c * k) total; Space: O(r * c)</p>
+      <pre><code>// Time: O(r * c * k) total; Space: O(r * c)
+package com.practice.multithreading;
+
+import java.util.concurrent.*;
+
+public class ParallelMatrixMultiply {
+    public static int[][] multiply(int[][] left, int[][] right) throws InterruptedException {
+        int rows = left.length;
+        int columns = right[0].length;
+        int[][] result = new int[rows][columns];
+        ExecutorService pool = Executors.newFixedThreadPool(
+                Math.min(rows, Runtime.getRuntime().availableProcessors()));
+        try {
+            for (int r = 0; r &lt; rows; r++) {
+                final int row = r;
+                pool.execute(() -&gt; {
+                    for (int c = 0; c &lt; columns; c++) {
+                        int sum = 0;
+                        for (int k = 0; k &lt; right.length; k++) sum += left[row][k] * right[k][c];
+                        result[row][c] = sum;
+                    }
+                });
+            }
+            pool.shutdown();
+            pool.awaitTermination(1, TimeUnit.MINUTES);
+            return result;
+        } finally { pool.shutdownNow(); }
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-28">
+      <h2><span class="problem-number">28.</span> Bounded Blocking Queue with Locks</h2>
+      <p class="statement">Implement a bounded blocking queue using <code>ReentrantLock</code> and two <code>Condition</code> objects (<code>notFull</code>, <code>notEmpty</code>).</p>
+      <p class="complexity">Time: O(1) put and take; Space: O(capacity)</p>
+      <pre><code>// Time: O(1) put and take; Space: O(capacity)
+package com.practice.multithreading;
+
+import java.util.*;
+import java.util.concurrent.locks.*;
+
+public class LockedBlockingQueue&lt;T&gt; {
+    private final Queue&lt;T&gt; queue = new ArrayDeque&lt;&gt;();
+    private final int capacity;
+    private final ReentrantLock lock = new ReentrantLock();
+    private final Condition notFull = lock.newCondition();
+    private final Condition notEmpty = lock.newCondition();
+
+    public LockedBlockingQueue(int capacity) { this.capacity = capacity; }
+
+    public void put(T item) throws InterruptedException {
+        lock.lock();
+        try { while (queue.size() == capacity) notFull.await(); queue.offer(item); notEmpty.signal(); }
+        finally { lock.unlock(); }
+    }
+
+    public T take() throws InterruptedException {
+        lock.lock();
+        try { while (queue.isEmpty()) notEmpty.await(); T item = queue.remove(); notFull.signal(); return item; }
+        finally { lock.unlock(); }
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-29">
+      <h2><span class="problem-number">29.</span> Asynchronous Retry Mechanism</h2>
+      <p class="statement">Write a wrapper using <code>CompletableFuture</code> that retries a failing async operation up to 3 times with backoff.</p>
+      <p class="complexity">Time: up to 3 operation costs plus backoff; Space: O(1)</p>
+      <pre><code>// Time: up to 3 operation costs plus backoff; Space: O(1)
+package com.practice.multithreading;
+
+import java.util.concurrent.*;
+import java.util.function.Supplier;
+
+public class AsyncRetry {
+    public static &lt;T&gt; CompletableFuture&lt;T&gt; retry(Supplier&lt;CompletableFuture&lt;T&gt;&gt; operation,
+                                                ScheduledExecutorService scheduler) {
+        return retry(operation, scheduler, 3, 100);
+    }
+
+    private static &lt;T&gt; CompletableFuture&lt;T&gt; retry(
+            Supplier&lt;CompletableFuture&lt;T&gt;&gt; operation,
+            ScheduledExecutorService scheduler, int attempts, long delayMillis) {
+        if (attempts &lt;= 0) return CompletableFuture.failedFuture(new IllegalStateException("Retries exhausted"));
+        return operation.get().exceptionallyCompose(error -&gt; {
+            if (attempts == 1) return CompletableFuture.failedFuture(error);
+            CompletableFuture&lt;T&gt; delayed = new CompletableFuture&lt;&gt;();
+            scheduler.schedule(() -&gt; retry(operation, scheduler, attempts - 1, delayMillis * 2)
+                    .whenComplete((value, nextError) -&gt; {
+                        if (nextError != null) delayed.completeExceptionally(nextError);
+                        else delayed.complete(value);
+                    }), delayMillis, TimeUnit.MILLISECONDS);
+            return delayed;
+        });
+    }
+}</code></pre>
+    </article>
+    <article class="problem" id="problem-30">
+      <h2><span class="problem-number">30.</span> Livelock Demonstration</h2>
+      <p class="statement">Create a simple livelock scenario between two polite threads yielding to each other, then resolve it.</p>
+      <p class="complexity">Time: O(1) resolution; Space: O(1)</p>
+      <pre><code>// Time: O(1) resolution; Space: O(1)
+package com.practice.multithreading;
+
+import java.util.concurrent.atomic.AtomicBoolean;
+
+public class LivelockDemo {
+    private final AtomicBoolean aMoved = new AtomicBoolean();
+    private final AtomicBoolean bMoved = new AtomicBoolean();
+
+    public void livelock() {
+        while (aMoved.get() &amp;&amp; bMoved.get()) {
+            if (aMoved.compareAndSet(false, true)) Thread.yield();
+            if (bMoved.compareAndSet(false, true)) Thread.yield();
+        }
+    }
+
+    public void resolved() {
+        if (aMoved.compareAndSet(false, true)) {
+            // One thread completes its action before the other proceeds.
+            bMoved.set(true);
+        }
+    }
+}</code></pre>
+    </article>
+  </main>
+  <footer><a class="back" href="home.html">Back to Home</a></footer>
+</body>
+</html>

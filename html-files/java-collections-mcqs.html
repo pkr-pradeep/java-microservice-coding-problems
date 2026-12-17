@@ -1,0 +1,72 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30 MCQs: JAVA COLLECTIONS FRAMEWORK | Java Practice</title>
+  <style>
+    :root { color-scheme: light; --page: #f5f6f8; --surface: #fff; --text: #202a35; --muted: #647181; --accent: #40566f; --border: #dce2e8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { width: min(900px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 52px; }
+    nav { margin-bottom: 24px; } a { color: var(--accent); }
+    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.2; }
+    .intro { margin: 12px 0 28px; color: var(--muted); }
+    .package { margin: -18px 0 26px; color: var(--muted); font: .9rem ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .question, .answer-key { margin: 14px 0; padding: 18px 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+    .question h2 { margin: 0 0 8px; font-size: 1rem; } .question ol { margin: 0; padding-left: 24px; } .question li { padding-left: 3px; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; background: #f0f2f5; padding: .08em .25em; border-radius: 3px; }
+    .answer-key { margin-top: 28px; } .answer-key h2 { margin: 0 0 10px; font-size: 1.15rem; }
+    .answers { margin: 0; font: .94rem/1.9 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+    footer { margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="home.html">Back to Home</a></nav>
+    <h1>30 MCQs: JAVA COLLECTIONS FRAMEWORK</h1>
+    <p class="intro">30 multiple-choice questions. The answer key is reproduced from the source file.</p>
+    <p class="package">Package group: com.practice.collections</p>
+    <section aria-label="Questions">
+      <article class="question"><h2>1. Which interface is the root of the Java Collection hierarchy (excluding Map)?</h2><ol type="A"><li>Collection</li><li>Iterable</li><li>List</li><li>Object</li></ol></article>
+      <article class="question"><h2>2. Does <code>Map</code> extend the <code>Collection</code> interface?</h2><ol type="A"><li>Yes</li><li>No</li><li>Only HashMap does</li><li>Only TreeMap does</li></ol></article>
+      <article class="question"><h2>3. What is the default initial capacity of an <code>ArrayList</code> (when first element is added)?</h2><ol type="A"><li>5</li><li>10</li><li>16</li><li>20</li></ol></article>
+      <article class="question"><h2>4. What is the default initial capacity and load factor of a <code>HashMap</code>?</h2><ol type="A"><li>10 and 0.5</li><li>16 and 0.75</li><li>16 and 1.0</li><li>32 and 0.75</li></ol></article>
+      <article class="question"><h2>5. In Java 8+, when a <code>HashMap</code> bucket exceeds the treeify threshold (8) and capacity &gt;= 64, the linked list is converted to:</h2><ol type="A"><li>ArrayList</li><li>Red-Black Tree</li><li>Min-Heap</li><li>Skip List</li></ol></article>
+      <article class="question"><h2>6. Which <code>Set</code> implementation maintains insertion order?</h2><ol type="A"><li>HashSet</li><li>TreeSet</li><li>LinkedHashSet</li><li>EnumSet</li></ol></article>
+      <article class="question"><h2>7. Which <code>Map</code> implementation keeps keys sorted in natural order (or by Comparator)?</h2><ol type="A"><li>HashMap</li><li>LinkedHashMap</li><li>TreeMap</li><li>WeakHashMap</li></ol></article>
+      <article class="question"><h2>8. What is the time complexity of <code>ArrayList.get(index)</code>?</h2><ol type="A"><li>O(1)</li><li>O(log n)</li><li>O(n)</li><li>O(n log n)</li></ol></article>
+      <article class="question"><h2>9. Which <code>List</code> implementation is NOT thread-safe but fastest for random access?</h2><ol type="A"><li>Vector</li><li>ArrayList</li><li>CopyOnWriteArrayList</li><li>Stack</li></ol></article>
+      <article class="question"><h2>10. Which exception is thrown when structurally modifying an <code>ArrayList</code> inside an enhanced for-loop?</h2><ol type="A"><li>IllegalStateException</li><li>ConcurrentModificationException</li><li>UnsupportedOperationException</li><li>IndexOutOfBoundsException</li></ol></article>
+      <article class="question"><h2>11. Which class is a fail-safe alternative to <code>ArrayList</code> for read-heavy concurrent scenarios?</h2><ol type="A"><li>Vector</li><li>CopyOnWriteArrayList</li><li>LinkedList</li><li>SynchronizedList</li></ol></article>
+      <article class="question"><h2>12. How many <code>null</code> keys can a <code>HashMap</code> store?</h2><ol type="A"><li>0</li><li>1</li><li>Unlimited</li><li>2</li></ol></article>
+      <article class="question"><h2>13. How many <code>null</code> keys can a <code>TreeMap</code> store (with natural ordering)?</h2><ol type="A"><li>0 (throws NullPointerException)</li><li>1</li><li>Unlimited</li><li>2</li></ol></article>
+      <article class="question"><h2>14. How many <code>null</code> keys or values can a <code>ConcurrentHashMap</code> store?</h2><ol type="A"><li>1 null key, unlimited null values</li><li>Neither null keys nor null values are allowed</li><li>Unlimited nulls</li><li>Only null values</li></ol></article>
+      <article class="question"><h2>15. Which data structure does <code>PriorityQueue</code> use internally by default?</h2><ol type="A"><li>Binary Min-Heap</li><li>Binary Max-Heap</li><li>Linked List</li><li>Red-Black Tree</li></ol></article>
+      <article class="question"><h2>16. Which class is recommended over the legacy <code>Stack</code> class for stack operations?</h2><ol type="A"><li>ArrayList</li><li>ArrayDeque</li><li>Vector</li><li>PriorityQueue</li></ol></article>
+      <article class="question"><h2>17. What does <code>List.of("a", "b")</code> (Java 9+) return?</h2><ol type="A"><li>Mutable ArrayList</li><li>Unmodifiable/Immutable List that rejects nulls</li><li>LinkedList</li><li>Fixed-size list allowing <code>set()</code></li></ol></article>
+      <article class="question"><h2>18. Can you add or remove elements from a list returned by <code>Arrays.asList(...)</code>?</h2><ol type="A"><li>Yes</li><li>No (throws UnsupportedOperationException), but <code>set()</code> is allowed</li><li>Neither add, remove, nor set is allowed</li><li>Only add is allowed</li></ol></article>
+      <article class="question"><h2>19. Which <code>Map</code> uses <code>==</code> (reference equality) instead of <code>equals()</code> for comparing keys?</h2><ol type="A"><li>WeakHashMap</li><li>IdentityHashMap</li><li>LinkedHashMap</li><li>EnumMap</li></ol></article>
+      <article class="question"><h2>20. Which <code>Map</code> automatically removes entries when their keys are no longer strongly referenced elsewhere?</h2><ol type="A"><li>SoftHashMap</li><li>WeakHashMap</li><li>IdentityHashMap</li><li>HashMap</li></ol></article>
+      <article class="question"><h2>21. Which <code>Map</code> is the most memory-efficient and fastest when keys are an <code>enum</code>?</h2><ol type="A"><li>HashMap</li><li>EnumMap</li><li>TreeMap</li><li>LinkedHashMap</li></ol></article>
+      <article class="question"><h2>22. If two objects are equal according to <code>equals()</code>, what must be true about their <code>hashCode()</code>?</h2><ol type="A"><li>They must have different hash codes</li><li>They must return the same hash code</li><li>Hash code can be random</li><li>Hash code must be 0</li></ol></article>
+      <article class="question"><h2>23. What is the difference between <code>Queue.poll()</code> and <code>Queue.remove()</code> on an empty queue?</h2><ol type="A"><li>poll() throws exception; remove() returns null</li><li>poll() returns null; remove() throws NoSuchElementException</li><li>Both return null</li><li>Both throw exception</li></ol></article>
+      <article class="question"><h2>24. What is the difference between <code>Queue.peek()</code> and <code>Queue.element()</code> on an empty queue?</h2><ol type="A"><li>peek() returns null; element() throws NoSuchElementException</li><li>element() returns null; peek() throws exception</li><li>Both return null</li><li>Both return 0</li></ol></article>
+      <article class="question"><h2>25. Which <code>LinkedHashMap</code> constructor enables LRU cache behavior (access order)?</h2><ol type="A"><li><code>new LinkedHashMap&lt;&gt;(cap, loadFactor, true)</code></li><li><code>new LinkedHashMap&lt;&gt;(cap, loadFactor, false)</code></li><li><code>new LinkedHashMap&lt;&gt;(true)</code></li><li><code>new LinkedHashMap&lt;&gt;(cap)</code></li></ol></article>
+      <article class="question"><h2>26. Which utility class contains static methods like <code>sort()</code>, <code>reverse()</code>, <code>shuffle()</code>, and <code>synchronizedList()</code>?</h2><ol type="A"><li>Collection</li><li>Collections</li><li>Arrays</li><li>Objects</li></ol></article>
+      <article class="question"><h2>27. What is the average time complexity of <code>HashSet.contains(e)</code>?</h2><ol type="A"><li>O(1)</li><li>O(log n)</li><li>O(n)</li><li>O(n^2)</li></ol></article>
+      <article class="question"><h2>28. Which interface allows traversing a <code>List</code> in both forward and backward directions?</h2><ol type="A"><li>Iterator</li><li>ListIterator</li><li>Enumeration</li><li>Spliterator</li></ol></article>
+      <article class="question"><h2>29. What happens if you mutate a key object's field used in <code>hashCode()</code> after inserting it into a <code>HashMap</code>?</h2><ol type="A"><li>HashMap automatically rehashes it</li><li>The entry may become unreachable via <code>get()</code> (memory leak/lost key)</li><li>Throws ConcurrentModificationException</li><li>Nothing happens</li></ol></article>
+      <article class="question"><h2>30. Which <code>Set</code> is implemented as a bit vector internally for ultra-fast operations on enums?</h2><ol type="A"><li>HashSet</li><li>EnumSet</li><li>TreeSet</li><li>BitSet</li></ol></article>
+    </section>
+    <section class="answer-key" aria-labelledby="answer-key-title">
+      <h2 id="answer-key-title">Answer Key</h2>
+      <p class="answers">1.B 2.B 3.B 4.B 5.B 6.C 7.C 8.A 9.B 10.B<br>
+        11.B 12.B 13.A 14.B 15.A 16.B 17.B 18.B 19.B 20.B<br>
+        21.B 22.B 23.B 24.A 25.A 26.B 27.A 28.B 29.B 30.B</p>
+    </section>
+    <footer><a href="home.html">Back to Home</a></footer>
+  </main>
+</body>
+</html>
+

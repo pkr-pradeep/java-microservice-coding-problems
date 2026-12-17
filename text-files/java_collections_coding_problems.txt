@@ -1,0 +1,34 @@
+================================================================
+30 JAVA COLLECTIONS FRAMEWORK CODING PROBLEMS
+================================================================
+
+1. Custom ArrayList: Implement a simplified dynamic array supporting `add()`, `get()`, `remove()`, and automatic resizing.
+2. LRU Cache: Implement a Least Recently Used (LRU) cache using `LinkedHashMap` by overriding `removeEldestEntry`.
+3. LFU Cache: Implement a Least Frequently Used (LFU) cache using `HashMap` and `LinkedHashSet`.
+4. Custom HashMap Key: Create an `Employee` class to be used as a `HashMap` key, properly overriding `equals()` and `hashCode()`.
+5. Sort Map by Value: Write a method to sort a `HashMap<String, Integer>` by its values in ascending and descending order.
+6. Sort Objects with Comparable & Comparator: Sort a list of `Student` objects by GPA descending, then by Name ascending.
+7. Find Intersection & Union: Given two `List<Integer>`, find their intersection and union using `Set` operations.
+8. Detect Anagrams: Group a list of strings into anagram groups using `Map<String, List<String>>`.
+9. Fail-Fast vs Fail-Safe: Write a program demonstrating `ConcurrentModificationException` on an `ArrayList` and resolve it using `Iterator.remove()` or `CopyOnWriteArrayList`.
+10. Convert Array to List & Vice Versa: Demonstrate pitfalls of `Arrays.asList()` (fixed size) vs `List.of()` (immutable) vs `new ArrayList<>()`.
+11. Reverse a LinkedList In-Place: Reverse a `LinkedList` (or custom singly linked list) iteratively and recursively.
+12. Find Kth Largest Element: Find the Kth largest element in an unsorted array using a `PriorityQueue` (Min-Heap).
+13. Top K Frequent Elements: Return the k most frequent elements from an integer array using a `HashMap` and `PriorityQueue`.
+14. Merge K Sorted Lists: Merge K sorted `List<Integer>` into one sorted list using a `PriorityQueue`.
+15. Remove Duplicates Preserving Order: Remove duplicates from an `ArrayList` while keeping the original insertion order.
+16. Rotate List: Rotate elements in a `List` to the right by `k` positions using `Collections.rotate()`.
+17. Frequency Counter with merge(): Count word occurrences in a text using `Map.merge()` instead of `containsKey()`.
+18. Range Queries with TreeMap: Store timestamps and values in a `TreeMap` and query entries within a given range using `subMap()`, `floorEntry()`, and `ceilingEntry()`.
+19. NavigableSet Operations: Use `TreeSet` to find the nearest lower and higher numbers for a given target.
+20. Bidirectional Map: Implement a simple `BiMap` allowing O(1) lookup by both key and value.
+21. Deep Copy vs Shallow Copy: Demonstrate the difference between cloning a `List` of mutable objects (shallow) vs deep copying each element.
+22. Unmodifiable View vs Immutable Copy: Show how modifying the backing list affects `Collections.unmodifiableList()` compared to `List.copyOf()`.
+23. Custom PriorityQueue Comparator: Create a Task Scheduler queue prioritizing high-urgency tasks, breaking ties by earliest timestamp.
+24. Find First Non-Repeating Element: Given an array, find the first element that appears only once using `LinkedHashMap`.
+25. Check Sublist/Subset: Efficiently check if one list is a subset of another using `HashSet`.
+26. Partition List into Chunks: Write a utility method that splits a `List<T>` into sublists of a fixed size `N`.
+27. Swap Keys and Values in Map: Invert a `Map<K, V>` into a `Map<V, List<K>>` handling duplicate values properly.
+28. Remove Elements Matching Predicate: Safely remove all null or empty strings from a `List` using `removeIf()`.
+29. EnumMap & EnumSet Demo: Model days of the week and schedules using `EnumMap` and `EnumSet` for memory/performance efficiency.
+30. Flatten Nested Maps: Given a `Map<String, Object>` containing nested maps, flatten it into a single map with dot-separated keys (e.g., `"user.address.city"`).

@@ -1,0 +1,190 @@
+================================================================
+30 MCQs: JAVA COLLECTIONS FRAMEWORK
+================================================================
+
+1. Which interface is the root of the Java Collection hierarchy (excluding Map)?
+   A) Collection
+   B) Iterable
+   C) List
+   D) Object
+
+2. Does `Map` extend the `Collection` interface?
+   A) Yes
+   B) No
+   C) Only HashMap does
+   D) Only TreeMap does
+
+3. What is the default initial capacity of an `ArrayList` (when first element is added)?
+   A) 5
+   B) 10
+   C) 16
+   D) 20
+
+4. What is the default initial capacity and load factor of a `HashMap`?
+   A) 10 and 0.5
+   B) 16 and 0.75
+   C) 16 and 1.0
+   D) 32 and 0.75
+
+5. In Java 8+, when a `HashMap` bucket exceeds the treeify threshold (8) and capacity >= 64, the linked list is converted to:
+   A) ArrayList
+   B) Red-Black Tree
+   C) Min-Heap
+   D) Skip List
+
+6. Which `Set` implementation maintains insertion order?
+   A) HashSet
+   B) TreeSet
+   C) LinkedHashSet
+   D) EnumSet
+
+7. Which `Map` implementation keeps keys sorted in natural order (or by Comparator)?
+   A) HashMap
+   B) LinkedHashMap
+   C) TreeMap
+   D) WeakHashMap
+
+8. What is the time complexity of `ArrayList.get(index)`?
+   A) O(1)
+   B) O(log n)
+   C) O(n)
+   D) O(n log n)
+
+9. Which `List` implementation is NOT thread-safe but fastest for random access?
+   A) Vector
+   B) ArrayList
+   C) CopyOnWriteArrayList
+   D) Stack
+
+10. Which exception is thrown when structurally modifying an `ArrayList` inside an enhanced for-loop?
+    A) IllegalStateException
+    B) ConcurrentModificationException
+    C) UnsupportedOperationException
+    D) IndexOutOfBoundsException
+
+11. Which class is a fail-safe alternative to `ArrayList` for read-heavy concurrent scenarios?
+    A) Vector
+    B) CopyOnWriteArrayList
+    C) LinkedList
+    D) SynchronizedList
+
+12. How many `null` keys can a `HashMap` store?
+    A) 0
+    B) 1
+    C) Unlimited
+    D) 2
+
+13. How many `null` keys can a `TreeMap` store (with natural ordering)?
+    A) 0 (throws NullPointerException)
+    B) 1
+    C) Unlimited
+    D) 2
+
+14. How many `null` keys or values can a `ConcurrentHashMap` store?
+    A) 1 null key, unlimited null values
+    B) Neither null keys nor null values are allowed
+    C) Unlimited nulls
+    D) Only null values
+
+15. Which data structure does `PriorityQueue` use internally by default?
+    A) Binary Min-Heap
+    B) Binary Max-Heap
+    C) Linked List
+    D) Red-Black Tree
+
+16. Which class is recommended over the legacy `Stack` class for stack operations?
+    A) ArrayList
+    B) ArrayDeque
+    C) Vector
+    D) PriorityQueue
+
+17. What does `List.of("a", "b")` (Java 9+) return?
+    A) Mutable ArrayList
+    B) Unmodifiable/Immutable List that rejects nulls
+    C) LinkedList
+    D) Fixed-size list allowing `set()`
+
+18. Can you add or remove elements from a list returned by `Arrays.asList(...)`?
+    A) Yes
+    B) No (throws UnsupportedOperationException), but `set()` is allowed
+    C) Neither add, remove, nor set is allowed
+    D) Only add is allowed
+
+19. Which `Map` uses `==` (reference equality) instead of `equals()` for comparing keys?
+    A) WeakHashMap
+    B) IdentityHashMap
+    C) LinkedHashMap
+    D) EnumMap
+
+20. Which `Map` automatically removes entries when their keys are no longer strongly referenced elsewhere?
+    A) SoftHashMap
+    B) WeakHashMap
+    C) IdentityHashMap
+    D) HashMap
+
+21. Which `Map` is the most memory-efficient and fastest when keys are an `enum`?
+    A) HashMap
+    B) EnumMap
+    C) TreeMap
+    D) LinkedHashMap
+
+22. If two objects are equal according to `equals()`, what must be true about their `hashCode()`?
+    A) They must have different hash codes
+    B) They must return the same hash code
+    C) Hash code can be random
+    D) Hash code must be 0
+
+23. What is the difference between `Queue.poll()` and `Queue.remove()` on an empty queue?
+    A) poll() throws exception; remove() returns null
+    B) poll() returns null; remove() throws NoSuchElementException
+    C) Both return null
+    D) Both throw exception
+
+24. What is the difference between `Queue.peek()` and `Queue.element()` on an empty queue?
+    A) peek() returns null; element() throws NoSuchElementException
+    B) element() returns null; peek() throws exception
+    C) Both return null
+    D) Both return 0
+
+25. Which `LinkedHashMap` constructor enables LRU cache behavior (access order)?
+    A) `new LinkedHashMap<>(cap, loadFactor, true)`
+    B) `new LinkedHashMap<>(cap, loadFactor, false)`
+    C) `new LinkedHashMap<>(true)`
+    D) `new LinkedHashMap<>(cap)`
+
+26. Which utility class contains static methods like `sort()`, `reverse()`, `shuffle()`, and `synchronizedList()`?
+    A) Collection
+    B) Collections
+    C) Arrays
+    D) Objects
+
+27. What is the average time complexity of `HashSet.contains(e)`?
+    A) O(1)
+    B) O(log n)
+    C) O(n)
+    D) O(n^2)
+
+28. Which interface allows traversing a `List` in both forward and backward directions?
+    A) Iterator
+    B) ListIterator
+    C) Enumeration
+    D) Spliterator
+
+29. What happens if you mutate a key object's field used in `hashCode()` after inserting it into a `HashMap`?
+    A) HashMap automatically rehashes it
+    B) The entry may become unreachable via `get()` (memory leak/lost key)
+    C) Throws ConcurrentModificationException
+    D) Nothing happens
+
+30. Which `Set` is implemented as a bit vector internally for ultra-fast operations on enums?
+    A) HashSet
+    B) EnumSet
+    C) TreeSet
+    D) BitSet
+
+================================================================
+ANSWER KEY
+================================================================
+1.B  2.B  3.B  4.B  5.B  6.C  7.C  8.A  9.B  10.B
+11.B 12.B 13.A 14.B 15.A 16.B 17.B 18.B 19.B 20.B
+21.B 22.B 23.B 24.A 25.A 26.B 27.A 28.B 29.B 30.B

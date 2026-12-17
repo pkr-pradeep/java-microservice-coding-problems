@@ -1,0 +1,190 @@
+================================================================
+30 MCQs: JAVA HEAP AND STACK MEMORY
+================================================================
+
+1. Where are local primitive variables stored in Java?
+   A) Heap memory
+   B) Stack memory
+   C) Method Area (Metaspace)
+   D) Constant Pool
+
+2. Where are objects created using the `new` keyword stored?
+   A) Stack memory
+   B) Heap memory
+   C) CPU Registers
+   D) Native Method Stack
+
+3. What happens when the Stack memory becomes full?
+   A) OutOfMemoryError
+   B) StackOverflowError
+   C) MemoryLeakException
+   D) HeapSpaceException
+
+4. What happens when the Heap memory becomes full and GC cannot free space?
+   A) StackOverflowError
+   B) NullPointerException
+   C) OutOfMemoryError: Java heap space
+   D) BufferOverflowException
+
+5. Which memory area is shared among all threads in a JVM?
+   A) Stack memory
+   B) Program Counter (PC) Register
+   C) Heap memory
+   D) Local Variable Table
+
+6. Each thread in Java has its own:
+   A) Heap
+   B) Stack
+   C) Metaspace
+   D) String Pool
+
+7. Which of the following follows the LIFO (Last-In-First-Out) order?
+   A) Heap
+   B) Stack
+   C) Garbage Collector
+   D) String Constant Pool
+
+8. When a method is called, what is pushed onto the Stack?
+   A) Object instance
+   B) Stack Frame
+   C) Class bytecode
+   D) GC Root
+
+9. What is stored in a Stack Frame for an object reference variable?
+   A) The entire object data
+   B) A copy of the object's fields
+   C) The memory address (reference) pointing to the object on the Heap
+   D) The object's class definition
+
+10. Which JVM flag is used to set the maximum Heap size?
+    A) -Xss
+    B) -Xms
+    C) -Xmx
+    D) -XX:MaxStack
+
+11. Which JVM flag is used to set the initial Heap size?
+    A) -Xms
+    B) -Xmx
+    C) -Xss
+    D) -Xmn
+
+12. Which JVM flag sets the thread Stack size?
+    A) -Xms
+    B) -Xmx
+    C) -Xss
+    D) -XX:StackSize
+
+13. Where is the String Constant Pool located in Java 8 and later?
+    A) PermGen
+    B) Stack
+    C) Heap
+    D) Native Memory
+
+14. When does a Stack Frame get destroyed?
+    A) During Garbage Collection
+    B) When the JVM shuts down
+    C) Immediately when the method finishes execution
+    D) When the Heap is full
+
+15. Which of these is managed automatically by the Garbage Collector?
+    A) Stack memory
+    B) Heap memory
+    C) PC Register
+    D) Thread local stack frames
+
+16. In Java, where are instance variables (non-static fields) of an object stored?
+    A) Stack
+    B) Heap (inside the object)
+    C) Metaspace
+    D) Code Cache
+
+17. In Java 8+, where is class metadata (static definitions, method bytecode) stored?
+    A) PermGen
+    B) Stack
+    C) Metaspace (Native Memory)
+    D) Young Generation
+
+18. Which part of the Heap holds newly created objects?
+    A) Old Generation (Tenured)
+    B) Eden Space (Young Generation)
+    C) Survivor Space S2
+    D) Metaspace
+
+19. Objects that survive multiple Minor GC cycles are promoted to:
+    A) Stack
+    B) Eden Space
+    C) Old Generation (Tenured)
+    D) String Pool
+
+20. What is the typical cause of a `StackOverflowError`?
+    A) Creating too many large arrays
+    B) Infinite or excessively deep recursion
+    C) Holding references in a static List
+    D) Memory leaks in a HashMap
+
+21. Which memory access is generally faster?
+    A) Heap allocation
+    B) Stack allocation
+    C) Disk allocation
+    D) Metaspace allocation
+
+22. If `Person p = new Person();` is executed inside `main()`, where is `p` stored and where is `new Person()` stored?
+    A) Both on Stack
+    B) Both on Heap
+    C) `p` on Stack, `new Person()` on Heap
+    D) `p` on Heap, `new Person()` on Stack
+
+23. What is Escape Analysis in the JVM?
+    A) Checking if a thread throws an uncaught exception
+    B) Optimization allowing the JVM to allocate non-escaping objects on the Stack instead of the Heap
+    C) Preventing SQL injection
+    D) Measuring GC pause times
+
+24. Are objects on the Heap thread-safe by default?
+    A) Yes
+    B) No, because Heap is shared across threads
+    C) Only if they are smaller than 1KB
+    D) Only in Java 17+
+
+25. Are local variables on the Stack thread-safe by default?
+    A) Yes, because each thread has its own private Stack
+    B) No, they are shared
+    C) Only if declared `volatile`
+    D) Only if declared `synchronized`
+
+26. Which generation in the Heap is cleaned during a Minor GC?
+    A) Old Generation
+    B) Young Generation (Eden + Survivor)
+    C) Metaspace
+    D) Entire Heap
+
+27. What is a "memory leak" in Java Heap?
+    A) Forgetting to call `free()`
+    B) Objects that are no longer needed by the app but are still referenced, preventing GC
+    C) Running out of Stack frames
+    D) Using too many primitive variables
+
+28. Which data structure represents the method call hierarchy in a thread?
+    A) Call Queue
+    B) Call Stack
+    C) Heap Tree
+    D) Hash Table
+
+29. Which of these references is a GC Root?
+    A) Unreferenced local variable
+    B) Active thread's local variables on the Stack and static fields
+    C) An object with no incoming references
+    D) Deleted array elements
+
+30. In a recursive method with no base case, what happens first?
+    A) Garbage Collector runs indefinitely
+    B) StackOverflowError
+    C) OutOfMemoryError
+    D) JVM converts recursion to a loop
+
+================================================================
+ANSWER KEY
+================================================================
+1.B  2.B  3.B  4.C  5.C  6.B  7.B  8.B  9.C  10.C
+11.A 12.C 13.C 14.C 15.B 16.B 17.C 18.B 19.C 20.B
+21.B 22.C 23.B 24.B 25.A 26.B 27.B 28.B 29.B 30.B

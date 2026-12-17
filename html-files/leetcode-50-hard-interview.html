@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>50 LeetCode Java Coding Problems with Hard Interview Favorites</title>
+<style>
+:root { color-scheme:light; --page:#f4f6f8; --surface:#ffffff; --text:#202832; --muted:#64717f; --accent:#435b72; --border:#dbe2e8; --code:#f3f5f7; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--text); font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { width:min(980px,calc(100% - 32px)); margin:0 auto; padding:36px 0 52px; }
+a { color:var(--accent); } nav,footer { margin:0 0 24px; } footer { margin-top:32px; margin-bottom:0; }
+h1 { margin:0; font-size:clamp(1.8rem,5vw,2.5rem); line-height:1.2; }
+.source-title { color:var(--muted); margin:10px 0 24px; }
+.problem { margin:14px 0; padding:18px 20px; border:1px solid var(--border); border-radius:10px; background:var(--surface); }
+.problem h2 { margin:0 0 8px; font-size:1.08rem; }
+.problem p { margin:0 0 12px; }
+pre { margin:0; padding:16px; border:1px solid var(--border); border-radius:8px; background:var(--code); overflow-x:auto; }
+code { font:0.88rem/1.55 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="home.html">Back to Home</a></nav>
+<h1>50 LeetCode Java Coding Problems</h1>
+<p class="source-title">Hard Interview Favorites</p>
+<section aria-label="Problems">
+<article class="problem">
+<h2>1. Two Sum (LC #1) [Easy]</h2>
+<p>Find indices of two numbers in an array that add up to a target value.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(n), Space: O(n)
+public class Solution1 {
+    public int[] twoSum(int[] nums, int target) {
+        Map&lt;Integer, Integer&gt; seen = new HashMap&lt;&gt;();
+        for (int i = 0; i &lt; nums.length; i++) {
+            int need = target - nums[i];
+            if (seen.containsKey(need)) return new int[]{seen.get(need), i};
+            seen.put(nums[i], i);
+        }
+        return new int[]{};
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>2. Product of Array Except Self (LC #238) [Medium]</h2>
+<p>Return an array where output[i] equals the product of all elements except nums[i], without using division.</p>
+<pre><code>package com.practice.datastructures;
+
+// Time: O(n), Space: O(1) excluding output
+public class Solution238 {
+    public int[] productExceptSelf(int[] nums) {
+        int[] result = new int[nums.length];
+        result[0] = 1;
+        for (int i = 1; i &lt; nums.length; i++) result[i] = result[i - 1] * nums[i - 1];
+        int right = 1;
+        for (int i = nums.length - 1; i &gt;= 0; i--) {
+            result[i] *= right;
+            right *= nums[i];
+        }
+        return result;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>3. Maximum Subarray (LC #53) [Medium]</h2>
+<p>Find the contiguous subarray with the largest sum (Kadane&#x27;s Algorithm).</p>
+<pre><code>package com.practice.datastructures;
+
+// Time: O(n), Space: O(1)
+public class Solution53 {
+    public int maxSubArray(int[] nums) {
+        int current = nums[0], best = nums[0];
+        for (int i = 1; i &lt; nums.length; i++) {
+            current = Math.max(nums[i], current + nums[i]);
+            best = Math.max(best, current);
+        }
+        return best;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>4. Merge Intervals (LC #56) [Medium]</h2>
+<p>Given an array of intervals, merge all overlapping intervals.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(n log n), Space: O(n)
+public class Solution56 {
+    public int[][] merge(int[][] intervals) {
+        Arrays.sort(intervals, (a, b) -&gt; Integer.compare(a[0], b[0]));
+        List&lt;int[]&gt; result = new ArrayList&lt;&gt;();
+        for (int[] interval : intervals) {
+            if (result.isEmpty() || result.get(result.size() - 1)[1] &lt; interval[0]) result.add(interval);
+            else result.get(result.size() - 1)[1] = Math.max(result.get(result.size() - 1)[1], interval[1]);
+        }
+        return result.toArray(new int[0][]);
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>5. First Missing Positive (LC #41) [Hard]</h2>
+<p>Find the smallest missing positive integer in O(n) time and O(1) extra space.</p>
+<pre><code>package com.practice.datastructures;
+
+// Time: O(n), Space: O(1)
+public class Solution41 {
+    public int firstMissingPositive(int[] nums) {
+        int n = nums.length;
+        for (int i = 0; i &lt; n; i++) {
+            while (nums[i] &gt; 0 &amp;&amp; nums[i] &lt;= n &amp;&amp; nums[nums[i] - 1] != nums[i]) {
+                int value = nums[i];
+                nums[i] = nums[value - 1];
+                nums[value - 1] = value;
+            }
+        }
+        for (int i = 0; i &lt; n; i++) if (nums[i] != i + 1) return i + 1;
+        return n + 1;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>6. Longest Consecutive Sequence (LC #128) [Medium]</h2>
+<p>Find the length of the longest consecutive elements sequence in O(n) time.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(n), Space: O(n)
+public class Solution128 {
+    public int longestConsecutive(int[] nums) {
+        Set&lt;Integer&gt; values = new HashSet&lt;&gt;();
+        for (int value : nums) values.add(value);
+        int best = 0;
+        for (int value : values) {
+            if (!values.contains(value - 1)) {
+                int length = 1;
+                while (values.contains(value + length)) length++;
+                best = Math.max(best, length);
+            }
+        }
+        return best;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>7. 3Sum (LC #15) [Medium]</h2>
+<p>Find all unique triplets in the array that sum to zero.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(n^2), Space: O(1) excluding output
+public class Solution15 {
+    public List&lt;List&lt;Integer&gt;&gt; threeSum(int[] nums) {
+        Arrays.sort(nums);
+        List&lt;List&lt;Integer&gt;&gt; answer = new ArrayList&lt;&gt;();
+        for (int i = 0; i &lt; nums.length - 2; i++) {
+            if (i &gt; 0 &amp;&amp; nums[i] == nums[i - 1]) continue;
+            int left = i + 1, right = nums.length - 1;
+            while (left &lt; right) {
+                int sum = nums[i] + nums[left] + nums[right];
+                if (sum == 0) {
+                    answer.add(Arrays.asList(nums[i], nums[left], nums[right]));
+                    while (left &lt; right &amp;&amp; nums[left] == nums[left + 1]) left++;
+                    while (left &lt; right &amp;&amp; nums[right] == nums[right - 1]) right--;
+                    left++; right--;
+                } else if (sum &lt; 0) left++; else right--;
+            }
+        }
+        return answer;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>8. Container With Most Water (LC #11) [Medium]</h2>
+<p>Find two lines that together with the x-axis form a container holding the most water.</p>
+<pre><code>package com.practice.datastructures;
+
+// Time: O(n), Space: O(1)
+public class Solution11 {
+    public int maxArea(int[] height) {
+        int left = 0, right = height.length - 1, best = 0;
+        while (left &lt; right) {
+            best = Math.max(best, Math.min(height[left], height[right]) * (right - left));
+            if (height[left] &lt; height[right]) left++; else right--;
+        }
+        return best;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>9. Trapping Rain Water (LC #42) [Hard]</h2>
+<p>Compute how much water can be trapped after raining given an elevation map.</p>
+<pre><code>package com.practice.datastructures;
+
+// Time: O(n), Space: O(1)
+public class Solution42 {
+    public int trap(int[] height) {
+        int left = 0, right = height.length - 1, leftMax = 0, rightMax = 0, water = 0;
+        while (left &lt; right) {
+            if (height[left] &lt; height[right]) {
+                leftMax = Math.max(leftMax, height[left]);
+                water += leftMax - height[left++];
+            } else {
+                rightMax = Math.max(rightMax, height[right]);
+                water += rightMax - height[right--];
+            }
+        }
+        return water;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>10. Longest Substring Without Repeating Characters (LC #3) [Medium]</h2>
+<p>Find the length of the longest substring without duplicate characters.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(n), Space: O(n)
+public class Solution3 {
+    public int lengthOfLongestSubstring(String s) {
+        Set&lt;Character&gt; seen = new HashSet&lt;&gt;();
+        int left = 0, best = 0;
+        for (int right = 0; right &lt; s.length(); right++) {
+            while (!seen.add(s.charAt(right))) seen.remove(s.charAt(left++));
+            best = Math.max(best, right - left + 1);
+        }
+        return best;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>11. Minimum Window Substring (LC #76) [Hard]</h2>
+<p>Find the minimum window substring in s that contains all characters of t.</p>
+<pre><code>package com.practice.datastructures;
+
+// Time: O(m + n), Space: O(n)
+public class Solution76 {
+    public String minWindow(String s, String t) {
+        int[] need = new int[128];
+        for (char c : t.toCharArray()) need[c]++;
+        int missing = t.length(), left = 0, start = 0, best = Integer.MAX_VALUE;
+        for (int right = 0; right &lt; s.length(); right++) {
+            char c = s.charAt(right);
+            if (need[c] &gt; 0) missing--;
+            need[c]--;
+            while (missing == 0) {
+                if (right - left + 1 &lt; best) { start = left; best = right - left + 1; }
+                char old = s.charAt(left++);
+                need[old]++;
+                if (need[old] &gt; 0) missing++;
+            }
+        }
+        return best == Integer.MAX_VALUE ? &quot;&quot; : s.substring(start, start + best);
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>12. Sliding Window Maximum (LC #239) [Hard]</h2>
+<p>Return the maximum element in each sliding window of size k using a monotonic deque.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(n), Space: O(k)
+public class Solution239 {
+    public int[] maxSlidingWindow(int[] nums, int k) {
+        if (nums.length == 0) return new int[0];
+        int[] answer = new int[nums.length - k + 1];
+        Deque&lt;Integer&gt; deque = new ArrayDeque&lt;&gt;();
+        for (int i = 0; i &lt; nums.length; i++) {
+            while (!deque.isEmpty() &amp;&amp; deque.peek() &lt;= i - k) deque.removeFirst();
+            while (!deque.isEmpty() &amp;&amp; nums[deque.peekLast()] &lt;= nums[i]) deque.removeLast();
+            deque.offer(i);
+            if (i &gt;= k - 1) answer[i - k + 1] = nums[deque.peek()];
+        }
+        return answer;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>13. Group Anagrams (LC #49) [Medium]</h2>
+<p>Group an array of strings into lists of anagrams.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(n * k), Space: O(n * k)
+public class Solution49 {
+    public List&lt;List&lt;String&gt;&gt; groupAnagrams(String[] strs) {
+        Map&lt;String, List&lt;String&gt;&gt; groups = new HashMap&lt;&gt;();
+        for (String word : strs) {
+            char[] chars = word.toCharArray();
+            Arrays.sort(chars);
+            groups.computeIfAbsent(new String(chars), key -&gt; new ArrayList&lt;&gt;()).add(word);
+        }
+        return new ArrayList&lt;&gt;(groups.values());
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>14. Longest Palindromic Substring (LC #5) [Medium]</h2>
+<p>Find the longest palindromic substring in a given string.</p>
+<pre><code>package com.practice.datastructures;
+
+// Time: O(n^2), Space: O(1)
+public class Solution5 {
+    public String longestPalindrome(String s) {
+        int start = 0, length = 0;
+        for (int center = 0; center &lt; s.length(); center++) {
+            int[] odd = expand(s, center, center);
+            int[] even = expand(s, center, center + 1);
+            int[] chosen = odd[1] &gt;= even[1] ? odd : even;
+            if (chosen[1] &gt; length) { start = chosen[0]; length = chosen[1]; }
+        }
+        return s.substring(start, start + length);
+    }
+    private int[] expand(String s, int left, int right) {
+        while (left &gt;= 0 &amp;&amp; right &lt; s.length() &amp;&amp; s.charAt(left) == s.charAt(right)) { left--; right++; }
+        return new int[]{left + 1, right - left - 1};
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>15. Longest Valid Parentheses (LC #32) [Hard]</h2>
+<p>Find the length of the longest valid (well-formed) parentheses substring.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(n), Space: O(n)
+public class Solution32 {
+    public int longestValidParentheses(String s) {
+        Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+        stack.push(-1);
+        int best = 0;
+        for (int i = 0; i &lt; s.length(); i++) {
+            if (s.charAt(i) == &#x27;(&#x27;) stack.push(i);
+            else {
+                stack.pop();
+                if (stack.isEmpty()) stack.push(i);
+                else best = Math.max(best, i - stack.peek());
+            }
+        }
+        return best;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>16. Word Search II (LC #212) [Hard]</h2>
+<p>Find all words from a dictionary in a 2D board using a Trie and DFS backtracking.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(total board letters), Space: O(total trie nodes)
+public class Solution212 {
+    private static class Node { Node[] next = new Node[26]; String word; }
+    public List&lt;String&gt; findWords(char[][] board, String[] words) {
+        Node root = new Node();
+        for (String word : words) {
+            Node node = root;
+            for (char c : word.toCharArray()) {
+                if (node.next[c - &#x27;a&#x27;] == null) node.next[c - &#x27;a&#x27;] = new Node();
+                node = node.next[c - &#x27;a&#x27;];
+            }
+            node.word = word;
+        }
+        List&lt;String&gt; answer = new ArrayList&lt;&gt;();
+        for (int r = 0; r &lt; board.length; r++) for (int c = 0; c &lt; board[0].length; c++) dfs(board, r, c, root, answer);
+        return answer;
+    }
+    private void dfs(char[][] board, int r, int c, Node node, List&lt;String&gt; answer) {
+        char ch = board[r][c];
+        if (ch == &#x27;#&#x27; || node.next[ch - &#x27;a&#x27;] == null) return;
+        node = node.next[ch - &#x27;a&#x27;];
+        if (node.word != null) { answer.add(node.word); node.word = null; }
+        board[r][c] = &#x27;#&#x27;;
+        int[][] dirs = {{1,0},{-1,0},{0,1},{0,-1}};
+        for (int[] d : dirs) {
+            int nr = r + d[0], nc = c + d[1];
+            if (nr &gt;= 0 &amp;&amp; nc &gt;= 0 &amp;&amp; nr &lt; board.length &amp;&amp; nc &lt; board[0].length) dfs(board, nr, nc, node, answer);
+        }
+        board[r][c] = ch;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>17. Reverse Linked List (LC #206) [Easy]</h2>
+<p>Reverse a singly linked list iteratively and recursively.</p>
+<pre><code>package com.practice.datastructures;
+
+// Time: O(n), Space: O(1) iterative
+public class Solution206 {
+    public static class ListNode { int val; ListNode next; ListNode(int val) { this.val = val; } }
+    public ListNode reverseList(ListNode head) {
+        ListNode previous = null;
+        while (head != null) {
+            ListNode next = head.next;
+            head.next = previous;
+            previous = head;
+            head = next;
+        }
+        return previous;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>18. Linked List Cycle II (LC #142) [Medium]</h2>
+<p>Return the node where the cycle begins using Floyd&#x27;s slow/fast pointers.</p>
+<pre><code>package com.practice.datastructures;
+
+// Time: O(n), Space: O(1)
+public class Solution142 {
+    public static class ListNode { int val; ListNode next; ListNode(int val) { this.val = val; } }
+    public ListNode detectCycle(ListNode head) {
+        ListNode slow = head, fast = head;
+        while (fast != null &amp;&amp; fast.next != null) {
+            slow = slow.next; fast = fast.next.next;
+            if (slow == fast) {
+                slow = head;
+                while (slow != fast) { slow = slow.next; fast = fast.next; }
+                return slow;
+            }
+        }
+        return null;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>19. LRU Cache (LC #146) [Medium]</h2>
+<p>Design a Least Recently Used cache supporting O(1) get and put.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(1) average get and put, Space: O(capacity)
+public class Solution146 {
+    private final int capacity;
+    private final LinkedHashMap&lt;Integer, Integer&gt; map = new LinkedHashMap&lt;&gt;(16, 0.75f, true);
+    public Solution146(int capacity) { this.capacity = capacity; }
+    public int get(int key) { return map.getOrDefault(key, -1); }
+    public void put(int key, int value) {
+        map.put(key, value);
+        if (map.size() &gt; capacity) map.remove(map.keySet().iterator().next());
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>20. Reverse Nodes in k-Group (LC #25) [Hard]</h2>
+<p>Reverse the nodes of a linked list k at a time and return the modified list.</p>
+<pre><code>package com.practice.datastructures;
+
+// Time: O(n), Space: O(1)
+public class Solution25 {
+    public static class ListNode { int val; ListNode next; ListNode(int val) { this.val = val; } }
+    public ListNode reverseKGroup(ListNode head, int k) {
+        ListNode dummy = new ListNode(0); dummy.next = head;
+        ListNode before = dummy;
+        while (true) {
+            ListNode end = before;
+            for (int i = 0; i &lt; k &amp;&amp; end != null; i++) end = end.next;
+            if (end == null) break;
+            ListNode nextGroup = end.next, previous = nextGroup, current = before.next;
+            while (current != nextGroup) {
+                ListNode next = current.next;
+                current.next = previous;
+                previous = current;
+                current = next;
+            }
+            ListNode oldHead = before.next;
+            before.next = previous;
+            before = oldHead;
+        }
+        return dummy.next;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>21. Merge k Sorted Lists (LC #23) [Hard]</h2>
+<p>Merge k sorted linked lists into one sorted list using a PriorityQueue.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(n log k), Space: O(k)
+public class Solution23 {
+    public static class ListNode { int val; ListNode next; ListNode(int val) { this.val = val; } }
+    public ListNode mergeKLists(ListNode[] lists) {
+        PriorityQueue&lt;ListNode&gt; heap = new PriorityQueue&lt;&gt;((a, b) -&gt; Integer.compare(a.val, b.val));
+        for (ListNode list : lists) if (list != null) heap.offer(list);
+        ListNode dummy = new ListNode(0), tail = dummy;
+        while (!heap.isEmpty()) {
+            ListNode node = heap.poll();
+            tail.next = node; tail = tail.next;
+            if (node.next != null) heap.offer(node.next);
+        }
+        return dummy.next;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>22. Valid Parentheses (LC #20) [Easy]</h2>
+<p>Determine if an input string of brackets is valid.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(n), Space: O(n)
+public class Solution20 {
+    public boolean isValid(String s) {
+        Deque&lt;Character&gt; stack = new ArrayDeque&lt;&gt;();
+        for (char c : s.toCharArray()) {
+            if (c == &#x27;(&#x27;) stack.push(&#x27;)&#x27;);
+            else if (c == &#x27;[&#x27;) stack.push(&#x27;]&#x27;);
+            else if (c == &#x27;{&#x27;) stack.push(&#x27;}&#x27;);
+            else if (stack.isEmpty() || stack.pop() != c) return false;
+        }
+        return stack.isEmpty();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>23. Min Stack (LC #155) [Medium]</h2>
+<p>Design a stack supporting push, pop, top, and getMin in O(1) time.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(1) per operation, Space: O(n)
+public class Solution155 {
+    private final Deque&lt;Integer&gt; values = new ArrayDeque&lt;&gt;();
+    private final Deque&lt;Integer&gt; minimums = new ArrayDeque&lt;&gt;();
+    public void push(int value) {
+        values.push(value);
+        if (minimums.isEmpty() || value &lt;= minimums.peek()) minimums.push(value);
+    }
+    public void pop() {
+        int value = values.pop();
+        if (value == minimums.peek()) minimums.pop();
+    }
+    public int top() { return values.peek(); }
+    public int getMin() { return minimums.peek(); }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>24. Daily Temperatures (LC #739) [Medium]</h2>
+<p>For each day, find how many days until a warmer temperature (Monotonic Stack).</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(n), Space: O(n)
+public class Solution739 {
+    public int[] dailyTemperatures(int[] temperatures) {
+        int[] answer = new int[temperatures.length];
+        Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+        for (int i = 0; i &lt; temperatures.length; i++) {
+            while (!stack.isEmpty() &amp;&amp; temperatures[i] &gt; temperatures[stack.peek()]) {
+                int day = stack.pop();
+                answer[day] = i - day;
+            }
+            stack.push(i);
+        }
+        return answer;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>25. Largest Rectangle in Histogram (LC #84) [Hard]</h2>
+<p>Find the area of the largest rectangle in a histogram using a monotonic stack.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(n), Space: O(n)
+public class Solution84 {
+    public int largestRectangleArea(int[] heights) {
+        Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+        int best = 0;
+        for (int i = 0; i &lt;= heights.length; i++) {
+            int height = i == heights.length ? 0 : heights[i];
+            while (!stack.isEmpty() &amp;&amp; height &lt; heights[stack.peek()]) {
+                int h = heights[stack.pop()];
+                int left = stack.isEmpty() ? -1 : stack.peek();
+                best = Math.max(best, h * (i - left - 1));
+            }
+            stack.push(i);
+        }
+        return best;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>26. Basic Calculator (LC #224) [Hard]</h2>
+<p>Implement a basic calculator to evaluate a string expression with +, -, and parentheses.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(n), Space: O(n)
+public class Solution224 {
+    public int calculate(String s) {
+        Deque&lt;Integer&gt; stack = new ArrayDeque&lt;&gt;();
+        int sign = 1, total = 0;
+        for (int i = 0; i &lt; s.length(); i++) {
+            char c = s.charAt(i);
+            if (Character.isDigit(c)) {
+                int number = 0;
+                while (i &lt; s.length() &amp;&amp; Character.isDigit(s.charAt(i))) number = number * 10 + s.charAt(i++) - &#x27;0&#x27;;
+                i--; total += sign * number;
+            } else if (c == &#x27;+&#x27;) sign = 1;
+            else if (c == &#x27;-&#x27;) sign = -1;
+            else if (c == &#x27;(&#x27;) { stack.push(total); stack.push(sign); total = 0; sign = 1; }
+            else if (c == &#x27;)&#x27;) { total = stack.pop() * total + stack.pop(); }
+        }
+        return total;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>27. Find Median from Data Stream (LC #295) [Hard]</h2>
+<p>Design a data structure supporting addNum and findMedian using two heaps.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(log n) add, O(1) findMedian, Space: O(n)
+public class Solution295 {
+    private final PriorityQueue&lt;Integer&gt; low = new PriorityQueue&lt;&gt;((a, b) -&gt; b - a);
+    private final PriorityQueue&lt;Integer&gt; high = new PriorityQueue&lt;&gt;();
+    public void addNum(int number) {
+        low.offer(number);
+        high.offer(low.poll());
+        if (low.size() &lt; high.size()) low.offer(high.poll());
+    }
+    public double findMedian() {
+        return low.size() &gt; high.size() ? low.peek() : (low.peek() + (double) high.peek()) / 2.0;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>28. Search in Rotated Sorted Array (LC #33) [Medium]</h2>
+<p>Find the index of a target in a rotated sorted array with distinct values.</p>
+<pre><code>package com.practice.datastructures;
+
+// Time: O(log n), Space: O(1)
+public class Solution33 {
+    public int search(int[] nums, int target) {
+        int left = 0, right = nums.length - 1;
+        while (left &lt;= right) {
+            int mid = left + (right - left) / 2;
+            if (nums[mid] == target) return mid;
+            if (nums[left] &lt;= nums[mid]) {
+                if (nums[left] &lt;= target &amp;&amp; target &lt; nums[mid]) right = mid - 1; else left = mid + 1;
+            } else {
+                if (nums[mid] &lt; target &amp;&amp; target &lt;= nums[right]) left = mid + 1; else right = mid - 1;
+            }
+        }
+        return -1;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>29. Find Minimum in Rotated Sorted Array (LC #153) [Medium]</h2>
+<p>Find the minimum element in a rotated sorted array in O(log n) time.</p>
+<pre><code>package com.practice.datastructures;
+
+// Time: O(log n), Space: O(1)
+public class Solution153 {
+    public int findMin(int[] nums) {
+        int left = 0, right = nums.length - 1;
+        while (left &lt; right) {
+            int mid = left + (right - left) / 2;
+            if (nums[mid] &gt; nums[right]) left = mid + 1; else right = mid;
+        }
+        return nums[left];
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>30. Koko Eating Bananas (LC #875) [Medium]</h2>
+<p>Find the minimum eating speed k so all bananas are eaten within h hours.</p>
+<pre><code>package com.practice.datastructures;
+
+// Time: O(n log m), Space: O(1)
+public class Solution875 {
+    public int minEatingSpeed(int[] piles, int h) {
+        int left = 1, right = 1;
+        for (int pile : piles) right = Math.max(right, pile);
+        while (left &lt; right) {
+            int speed = left + (right - left) / 2;
+            long hours = 0;
+            for (int pile : piles) hours += (pile + speed - 1L) / speed;
+            if (hours &lt;= h) right = speed; else left = speed + 1;
+        }
+        return left;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>31. Median of Two Sorted Arrays (LC #4) [Hard]</h2>
+<p>Find the median of two sorted arrays in O(log(min(m, n))) time.</p>
+<pre><code>package com.practice.datastructures;
+
+// Time: O(log(min(m, n))), Space: O(1)
+public class Solution4 {
+    public double findMedianSortedArrays(int[] a, int[] b) {
+        if (a.length &gt; b.length) return findMedianSortedArrays(b, a);
+        int m = a.length, n = b.length, left = 0, right = m;
+        while (left &lt;= right) {
+            int i = left + (right - left) / 2;
+            int j = (m + n + 1) / 2 - i;
+            int leftA = i == 0 ? Integer.MIN_VALUE : a[i - 1];
+            int rightA = i == m ? Integer.MAX_VALUE : a[i];
+            int leftB = j == 0 ? Integer.MIN_VALUE : b[j - 1];
+            int rightB = j == n ? Integer.MAX_VALUE : b[j];
+            if (leftA &lt;= rightB &amp;&amp; leftB &lt;= rightA) {
+                if ((m + n) % 2 == 1) return Math.max(leftA, leftB);
+                return (Math.max(leftA, leftB) + Math.min(rightA, rightB)) / 2.0;
+            }
+            if (leftA &gt; rightB) right = i - 1; else left = i + 1;
+        }
+        throw new IllegalArgumentException(&quot;Arrays are not sorted&quot;);
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>32. Binary Tree Level Order Traversal (LC #102) [Medium]</h2>
+<p>Return the level order traversal of a binary tree&#x27;s nodes using a Queue.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(n), Space: O(n)
+public class Solution102 {
+    public static class TreeNode { int val; TreeNode left; TreeNode right; TreeNode(int val) { this.val = val; } }
+    public List&lt;List&lt;Integer&gt;&gt; levelOrder(TreeNode root) {
+        List&lt;List&lt;Integer&gt;&gt; levels = new ArrayList&lt;&gt;();
+        if (root == null) return levels;
+        Queue&lt;TreeNode&gt; queue = new ArrayDeque&lt;&gt;(); queue.offer(root);
+        while (!queue.isEmpty()) {
+            int size = queue.size(); List&lt;Integer&gt; level = new ArrayList&lt;&gt;();
+            for (int i = 0; i &lt; size; i++) {
+                TreeNode node = queue.poll(); level.add(node.val);
+                if (node.left != null) queue.offer(node.left);
+                if (node.right != null) queue.offer(node.right);
+            }
+            levels.add(level);
+        }
+        return levels;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>33. Validate Binary Search Tree (LC #98) [Medium]</h2>
+<p>Determine if a binary tree is a valid BST using min/max bounds.</p>
+<pre><code>package com.practice.datastructures;
+
+// Time: O(n), Space: O(h)
+public class Solution98 {
+    public static class TreeNode { int val; TreeNode left; TreeNode right; TreeNode(int val) { this.val = val; } }
+    public boolean isValidBST(TreeNode root) { return valid(root, null, null); }
+    private boolean valid(TreeNode node, Integer low, Integer high) {
+        if (node == null) return true;
+        if (low != null &amp;&amp; node.val &lt;= low || high != null &amp;&amp; node.val &gt;= high) return false;
+        return valid(node.left, low, node.val) &amp;&amp; valid(node.right, node.val, high);
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>34. Lowest Common Ancestor of a Binary Tree (LC #236) [Medium]</h2>
+<p>Find the lowest common ancestor of two given nodes in a binary tree.</p>
+<pre><code>package com.practice.datastructures;
+
+// Time: O(n), Space: O(h)
+public class Solution236 {
+    public static class TreeNode { int val; TreeNode left; TreeNode right; TreeNode(int val) { this.val = val; } }
+    public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
+        if (root == null || root == p || root == q) return root;
+        TreeNode left = lowestCommonAncestor(root.left, p, q);
+        TreeNode right = lowestCommonAncestor(root.right, p, q);
+        if (left != null &amp;&amp; right != null) return root;
+        return left != null ? left : right;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>35. Binary Tree Maximum Path Sum (LC #124) [Hard]</h2>
+<p>Find the maximum path sum between any two nodes in a binary tree.</p>
+<pre><code>package com.practice.datastructures;
+
+// Time: O(n), Space: O(h)
+public class Solution124 {
+    public static class TreeNode { int val; TreeNode left; TreeNode right; TreeNode(int val) { this.val = val; } }
+    private int best = Integer.MIN_VALUE;
+    public int maxPathSum(TreeNode root) { gain(root); return best; }
+    private int gain(TreeNode node) {
+        if (node == null) return 0;
+        int left = Math.max(0, gain(node.left));
+        int right = Math.max(0, gain(node.right));
+        best = Math.max(best, node.val + left + right);
+        return node.val + Math.max(left, right);
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>36. Serialize and Deserialize Binary Tree (LC #297) [Hard]</h2>
+<p>Design an algorithm to serialize a binary tree to a string and deserialize it back.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(n), Space: O(n)
+public class Solution297 {
+    public static class TreeNode { int val; TreeNode left; TreeNode right; TreeNode(int val) { this.val = val; } }
+    public String serialize(TreeNode root) {
+        if (root == null) return &quot;#&quot;;
+        StringBuilder out = new StringBuilder();
+        Queue&lt;TreeNode&gt; queue = new ArrayDeque&lt;&gt;(); queue.offer(root);
+        while (!queue.isEmpty()) {
+            TreeNode node = queue.poll();
+            if (node == null) out.append(&quot;#,&quot;);
+            else { out.append(node.val).append(&#x27;,&#x27;); queue.offer(node.left); queue.offer(node.right); }
+        }
+        return out.toString();
+    }
+    public TreeNode deserialize(String data) {
+        String[] values = data.split(&quot;,&quot;);
+        if (values[0].equals(&quot;#&quot;)) return null;
+        TreeNode root = new TreeNode(Integer.parseInt(values[0]));
+        Queue&lt;TreeNode&gt; queue = new ArrayDeque&lt;&gt;(); queue.offer(root);
+        int i = 1;
+        while (!queue.isEmpty() &amp;&amp; i &lt; values.length) {
+            TreeNode parent = queue.poll();
+            if (!values[i].equals(&quot;#&quot;)) { parent.left = new TreeNode(Integer.parseInt(values[i])); queue.offer(parent.left); }
+            i++;
+            if (i &lt; values.length &amp;&amp; !values[i].equals(&quot;#&quot;)) { parent.right = new TreeNode(Integer.parseInt(values[i])); queue.offer(parent.right); }
+            i++;
+        }
+        return root;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>37. Number of Islands (LC #200) [Medium]</h2>
+<p>Count the number of islands in a 2D grid using DFS or BFS.</p>
+<pre><code>package com.practice.datastructures;
+
+// Time: O(rows * cols), Space: O(rows * cols)
+public class Solution200 {
+    public int numIslands(char[][] grid) {
+        int count = 0;
+        for (int r = 0; r &lt; grid.length; r++) for (int c = 0; c &lt; grid[0].length; c++) {
+            if (grid[r][c] == &#x27;1&#x27;) { count++; sink(grid, r, c); }
+        }
+        return count;
+    }
+    private void sink(char[][] grid, int r, int c) {
+        if (r &lt; 0 || c &lt; 0 || r &gt;= grid.length || c &gt;= grid[0].length || grid[r][c] != &#x27;1&#x27;) return;
+        grid[r][c] = &#x27;0&#x27;;
+        sink(grid, r + 1, c); sink(grid, r - 1, c); sink(grid, r, c + 1); sink(grid, r, c - 1);
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>38. Course Schedule (LC #207) [Medium]</h2>
+<p>Determine if you can finish all courses given prerequisites (Topological Sort).</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(V + E), Space: O(V + E)
+public class Solution207 {
+    public boolean canFinish(int numCourses, int[][] prerequisites) {
+        List&lt;List&lt;Integer&gt;&gt; graph = new ArrayList&lt;&gt;();
+        int[] indegree = new int[numCourses];
+        for (int i = 0; i &lt; numCourses; i++) graph.add(new ArrayList&lt;&gt;());
+        for (int[] edge : prerequisites) { graph.get(edge[1]).add(edge[0]); indegree[edge[0]]++; }
+        Queue&lt;Integer&gt; queue = new ArrayDeque&lt;&gt;();
+        for (int i = 0; i &lt; numCourses; i++) if (indegree[i] == 0) queue.offer(i);
+        int visited = 0;
+        while (!queue.isEmpty()) {
+            int course = queue.poll(); visited++;
+            for (int next : graph.get(course)) if (--indegree[next] == 0) queue.offer(next);
+        }
+        return visited == numCourses;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>39. Rotting Oranges (LC #994) [Medium]</h2>
+<p>Find the minimum minutes until no fresh orange remains using multi-source BFS.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(rows * cols), Space: O(rows * cols)
+public class Solution994 {
+    public int orangesRotting(int[][] grid) {
+        Queue&lt;int[]&gt; queue = new ArrayDeque&lt;&gt;();
+        int fresh = 0;
+        for (int r = 0; r &lt; grid.length; r++) for (int c = 0; c &lt; grid[0].length; c++) {
+            if (grid[r][c] == 2) queue.offer(new int[]{r, c});
+            if (grid[r][c] == 1) fresh++;
+        }
+        int minutes = 0;
+        int[][] dirs = {{1,0},{-1,0},{0,1},{0,-1}};
+        while (!queue.isEmpty() &amp;&amp; fresh &gt; 0) {
+            minutes++;
+            for (int i = queue.size(); i &gt; 0; i--) {
+                int[] cell = queue.poll();
+                for (int[] d : dirs) {
+                    int nr = cell[0] + d[0], nc = cell[1] + d[1];
+                    if (nr &gt;= 0 &amp;&amp; nc &gt;= 0 &amp;&amp; nr &lt; grid.length &amp;&amp; nc &lt; grid[0].length &amp;&amp; grid[nr][nc] == 1) {
+                        grid[nr][nc] = 2; fresh--; queue.offer(new int[]{nr, nc});
+                    }
+                }
+            }
+        }
+        return fresh == 0 ? minutes : -1;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>40. Word Ladder (LC #127) [Hard]</h2>
+<p>Find the shortest transformation sequence length from beginWord to endWord using BFS.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(L * W), Space: O(W)
+public class Solution127 {
+    public int ladderLength(String beginWord, String endWord, List&lt;String&gt; wordList) {
+        Set&lt;String&gt; words = new HashSet&lt;&gt;(wordList);
+        if (!words.contains(endWord)) return 0;
+        Queue&lt;String&gt; queue = new ArrayDeque&lt;&gt;(); queue.offer(beginWord);
+        int length = 1;
+        while (!queue.isEmpty()) {
+            for (int i = queue.size(); i &gt; 0; i--) {
+                String word = queue.poll();
+                if (word.equals(endWord)) return length;
+                char[] chars = word.toCharArray();
+                for (int p = 0; p &lt; chars.length; p++) {
+                    char original = chars[p];
+                    for (char c = &#x27;a&#x27;; c &lt;= &#x27;z&#x27;; c++) {
+                        chars[p] = c; String next = new String(chars);
+                        if (words.remove(next)) queue.offer(next);
+                    }
+                    chars[p] = original;
+                }
+            }
+            length++;
+        }
+        return 0;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>41. Alien Dictionary (LC #269) [Hard]</h2>
+<p>Derive the character order of an alien language from a sorted dictionary using Topological Sort.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(V + E), Space: O(V + E)
+public class Solution269 {
+    public String alienOrder(String[] words) {
+        Map&lt;Character, Set&lt;Character&gt;&gt; graph = new HashMap&lt;&gt;();
+        Map&lt;Character, Integer&gt; degree = new HashMap&lt;&gt;();
+        for (String word : words) for (char c : word.toCharArray()) degree.putIfAbsent(c, 0);
+        for (int i = 0; i &lt; words.length - 1; i++) {
+            String a = words[i], b = words[i + 1];
+            if (a.length() &gt; b.length() &amp;&amp; a.startsWith(b)) return &quot;&quot;;
+            for (int p = 0; p &lt; Math.min(a.length(), b.length()); p++) {
+                if (a.charAt(p) != b.charAt(p)) {
+                    char first = a.charAt(p), second = b.charAt(p);
+                    graph.computeIfAbsent(first, key -&gt; new HashSet&lt;&gt;()).add(second);
+                    break;
+                }
+            }
+        }
+        for (Set&lt;Character&gt; edges : graph.values()) for (char c : edges) degree.put(c, degree.get(c) + 1);
+        Queue&lt;Character&gt; queue = new ArrayDeque&lt;&gt;();
+        for (char c : degree.keySet()) if (degree.get(c) == 0) queue.offer(c);
+        StringBuilder answer = new StringBuilder();
+        while (!queue.isEmpty()) {
+            char c = queue.poll(); answer.append(c);
+            for (char next : graph.getOrDefault(c, Collections.emptySet())) {
+                degree.put(next, degree.get(next) - 1);
+                if (degree.get(next) == 0) queue.offer(next);
+            }
+        }
+        return answer.length() == degree.size() ? answer.toString() : &quot;&quot;;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>42. Reconstruct Itinerary (LC #332) [Hard]</h2>
+<p>Reconstruct the itinerary in lexical order using Hierholzer&#x27;s algorithm (Eulerian path).</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(E log E), Space: O(V + E)
+public class Solution332 {
+    public List&lt;String&gt; findItinerary(List&lt;List&lt;String&gt;&gt; tickets) {
+        Map&lt;String, List&lt;String&gt;&gt; graph = new HashMap&lt;&gt;();
+        for (List&lt;String&gt; ticket : tickets) graph.computeIfAbsent(ticket.get(0), key -&gt; new ArrayList&lt;&gt;()).add(ticket.get(1));
+        for (List&lt;String&gt; destinations : graph.values()) Collections.sort(destinations, Collections.reverseOrder());
+        List&lt;String&gt; route = new ArrayList&lt;&gt;();
+        visit(&quot;JFK&quot;, graph, route);
+        Collections.reverse(route);
+        return route;
+    }
+    private void visit(String airport, Map&lt;String, List&lt;String&gt;&gt; graph, List&lt;String&gt; route) {
+        List&lt;String&gt; destinations = graph.get(airport);
+        while (destinations != null &amp;&amp; !destinations.isEmpty()) visit(destinations.remove(destinations.size() - 1), graph, route);
+        route.add(airport);
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>43. Coin Change (LC #322) [Medium]</h2>
+<p>Return the fewest number of coins needed to make up a given amount.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(amount * coins), Space: O(amount)
+public class Solution322 {
+    public int coinChange(int[] coins, int amount) {
+        int[] dp = new int[amount + 1];
+        Arrays.fill(dp, amount + 1); dp[0] = 0;
+        for (int value = 1; value &lt;= amount; value++) for (int coin : coins) if (coin &lt;= value) dp[value] = Math.min(dp[value], dp[value - coin] + 1);
+        return dp[amount] &gt; amount ? -1 : dp[amount];
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>44. House Robber (LC #198) [Medium]</h2>
+<p>Maximize the amount of money robbed without robbing two adjacent houses.</p>
+<pre><code>package com.practice.datastructures;
+
+// Time: O(n), Space: O(1)
+public class Solution198 {
+    public int rob(int[] nums) {
+        int previousTwo = 0, previousOne = 0;
+        for (int money : nums) {
+            int current = Math.max(previousOne, previousTwo + money);
+            previousTwo = previousOne;
+            previousOne = current;
+        }
+        return previousOne;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>45. Longest Increasing Subsequence (LC #300) [Medium]</h2>
+<p>Return the length of the longest strictly increasing subsequence.</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(n log n), Space: O(n)
+public class Solution300 {
+    public int lengthOfLIS(int[] nums) {
+        int[] tails = new int[nums.length];
+        int size = 0;
+        for (int number : nums) {
+            int position = Arrays.binarySearch(tails, 0, size, number);
+            if (position &lt; 0) position = -position - 1;
+            tails[position] = number;
+            if (position == size) size++;
+        }
+        return size;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>46. Edit Distance (LC #72) [Medium]</h2>
+<p>Find the minimum number of operations (insert, delete, replace) to convert word1 to word2.</p>
+<pre><code>package com.practice.datastructures;
+
+// Time: O(mn), Space: O(mn)
+public class Solution72 {
+    public int minDistance(String word1, String word2) {
+        int[][] dp = new int[word1.length() + 1][word2.length() + 1];
+        for (int i = 0; i &lt;= word1.length(); i++) dp[i][0] = i;
+        for (int j = 0; j &lt;= word2.length(); j++) dp[0][j] = j;
+        for (int i = 1; i &lt;= word1.length(); i++) for (int j = 1; j &lt;= word2.length(); j++) {
+            if (word1.charAt(i - 1) == word2.charAt(j - 1)) dp[i][j] = dp[i - 1][j - 1];
+            else dp[i][j] = 1 + Math.min(dp[i - 1][j - 1], Math.min(dp[i - 1][j], dp[i][j - 1]));
+        }
+        return dp[word1.length()][word2.length()];
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>47. Regular Expression Matching (LC #10) [Hard]</h2>
+<p>Implement regular expression matching with support for &#x27;.&#x27; and &#x27;*&#x27; using DP.</p>
+<pre><code>package com.practice.datastructures;
+
+// Time: O(mn), Space: O(mn)
+public class Solution10 {
+    public boolean isMatch(String s, String p) {
+        boolean[][] dp = new boolean[s.length() + 1][p.length() + 1];
+        dp[0][0] = true;
+        for (int j = 1; j &lt;= p.length(); j++) if (p.charAt(j - 1) == &#x27;*&#x27;) dp[0][j] = dp[0][j - 2];
+        for (int i = 1; i &lt;= s.length(); i++) for (int j = 1; j &lt;= p.length(); j++) {
+            char token = p.charAt(j - 1);
+            if (token == &#x27;*&#x27;) dp[i][j] = dp[i][j - 2] || (p.charAt(j - 2) == &#x27;.&#x27; || p.charAt(j - 2) == s.charAt(i - 1)) &amp;&amp; dp[i - 1][j];
+            else dp[i][j] = (token == &#x27;.&#x27; || token == s.charAt(i - 1)) &amp;&amp; dp[i - 1][j - 1];
+        }
+        return dp[s.length()][p.length()];
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>48. Burst Balloons (LC #312) [Hard]</h2>
+<p>Find the maximum coins collected by bursting balloons wisely (Interval DP).</p>
+<pre><code>package com.practice.datastructures;
+
+// Time: O(n^3), Space: O(n^2)
+public class Solution312 {
+    public int maxCoins(int[] nums) {
+        int n = nums.length;
+        int[] values = new int[n + 2]; values[0] = values[n + 1] = 1;
+        for (int i = 1; i &lt;= n; i++) values[i] = nums[i - 1];
+        int[][] dp = new int[n + 2][n + 2];
+        for (int length = 1; length &lt;= n; length++) for (int left = 1; left + length - 1 &lt;= n; left++) {
+            int right = left + length - 1;
+            for (int k = left; k &lt;= right; k++) dp[left][right] = Math.max(dp[left][right],
+                dp[left][k - 1] + values[left - 1] * values[k] * values[right + 1] + dp[k + 1][right]);
+        }
+        return dp[1][n];
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>49. N-Queens (LC #51) [Hard]</h2>
+<p>Place n queens on an n x n chessboard so no two queens attack each other (Backtracking).</p>
+<pre><code>package com.practice.datastructures;
+
+import java.util.*;
+
+// Time: O(n!), Space: O(n)
+public class Solution51 {
+    public List&lt;List&lt;String&gt;&gt; solveNQueens(int n) {
+        List&lt;List&lt;String&gt;&gt; answer = new ArrayList&lt;&gt;();
+        char[][] board = new char[n][n];
+        for (char[] row : board) Arrays.fill(row, &#x27;.&#x27;);
+        backtrack(0, board, answer, new boolean[n], new boolean[2 * n], new boolean[2 * n]);
+        return answer;
+    }
+    private void backtrack(int row, char[][] board, List&lt;List&lt;String&gt;&gt; answer,
+                           boolean[] columns, boolean[] diagonals, boolean[] anti) {
+        int n = board.length;
+        if (row == n) {
+            List&lt;String&gt; solution = new ArrayList&lt;&gt;();
+            for (char[] line : board) solution.add(new String(line));
+            answer.add(solution);
+            return;
+        }
+        for (int col = 0; col &lt; n; col++) {
+            int diagonal = row - col + n - 1, antiIndex = row + col;
+            if (columns[col] || diagonals[diagonal] || anti[antiIndex]) continue;
+            board[row][col] = &#x27;Q&#x27;;
+            columns[col] = diagonals[diagonal] = anti[antiIndex] = true;
+            backtrack(row + 1, board, answer, columns, diagonals, anti);
+            board[row][col] = &#x27;.&#x27;;
+            columns[col] = diagonals[diagonal] = anti[antiIndex] = false;
+        }
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>50. Sudoku Solver (LC #37) [Hard]</h2>
+<p>Solve a partially filled 9x9 Sudoku puzzle in-place using backtracking.</p>
+<pre><code>package com.practice.datastructures;
+
+// Time: O(9^81), Space: O(81)
+public class Solution37 {
+    public void solveSudoku(char[][] board) { solve(board); }
+    private boolean solve(char[][] board) {
+        for (int r = 0; r &lt; 9; r++) for (int c = 0; c &lt; 9; c++) if (board[r][c] == &#x27;.&#x27;) {
+            for (char value = &#x27;1&#x27;; value &lt;= &#x27;9&#x27;; value++) if (isValid(board, r, c, value)) {
+                board[r][c] = value;
+                if (solve(board)) return true;
+                board[r][c] = &#x27;.&#x27;;
+            }
+            return false;
+        }
+        return true;
+    }
+    private boolean isValid(char[][] board, int r, int c, char value) {
+        for (int i = 0; i &lt; 9; i++) if (board[r][i] == value || board[i][c] == value) return false;
+        int boxRow = r / 3 * 3, boxCol = c / 3 * 3;
+        for (int rr = boxRow; rr &lt; boxRow + 3; rr++) for (int cc = boxCol; cc &lt; boxCol + 3; cc++) if (board[rr][cc] == value) return false;
+        return true;
+    }
+}</code></pre>
+</article>
+</section>
+<footer><a href="home.html">Back to Home</a></footer>
+</main>
+</body>
+</html>

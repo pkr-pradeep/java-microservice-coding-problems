@@ -1,0 +1,190 @@
+================================================================
+30 MCQs: JAVA EXCEPTION HANDLING
+================================================================
+
+1. What is the root class of all exceptions and errors in Java?
+   A) Exception
+   B) Error
+   C) Throwable
+   D) Object
+
+2. Which of the following are Checked Exceptions?
+   A) Subclasses of `RuntimeException`
+   B) Subclasses of `Exception` excluding `RuntimeException`
+   C) Subclasses of `Error`
+   D) Only `IOException`
+
+3. Which of the following is an Unchecked Exception?
+   A) IOException
+   B) SQLException
+   C) NullPointerException
+   D) ClassNotFoundException
+
+4. Should a typical Java application attempt to catch `Error` subclasses like `OutOfMemoryError` or `StackOverflowError`?
+   A) Yes, always
+   B) No, they represent serious JVM-level problems
+   C) Only in constructors
+   D) Only with multi-catch
+
+5. What is the difference between `throw` and `throws`?
+   A) `throw` explicitly throws an exception instance; `throws` declares exceptions in a method signature
+   B) `throws` explicitly throws an exception; `throw` declares it
+   C) They are interchangeable
+   D) `throw` is only for checked exceptions
+
+6. Which block ALWAYS executes whether an exception is thrown or caught (unless JVM exits)?
+   A) try
+   B) catch
+   C) finally
+   D) else
+
+7. Under what scenario will a `finally` block NOT execute?
+   A) When a `return` statement is inside `try`
+   B) When `System.exit(0)` is called or JVM crashes
+   C) When an exception is thrown inside `catch`
+   D) When no exception occurs
+
+8. What interface must a class implement to be used in a `try-with-resources` statement?
+   A) Closeable only
+   B) AutoCloseable (which Closeable extends)
+   C) Serializable
+   D) Disposable
+
+9. In what order are resources closed in a `try-with-resources` block?
+   A) In the order they were declared
+   B) In reverse order of their declaration
+   C) Alphabetical order
+   D) Random order
+
+10. What happens if both the `try` block and the `close()` method throw an exception in `try-with-resources`?
+    A) The `try` exception is kept, and the `close()` exception is added as a suppressed exception
+    B) The `close()` exception overwrites the `try` exception
+    C) Both are ignored
+    D) JVM terminates immediately
+
+11. What is the rule for ordering multiple `catch` blocks?
+    A) General (parent) exceptions must come before specific (child) exceptions
+    B) Specific (child) exceptions must come before general (parent) exceptions
+    C) Order does not matter
+    D) Alphabetical order
+
+12. In a multi-catch block `catch (IOException | SQLException e)`, what is true about `e`?
+    A) `e` is implicitly `final` and cannot be reassigned
+    B) The types can have a parent-child relationship
+    C) `e` can be reassigned
+    D) Only unchecked exceptions are allowed
+
+13. If both `try` and `finally` contain a `return` statement, which value is returned?
+    A) The value from `try`
+    B) The value from `finally` (overrides `try`'s return)
+    C) Compile-time error
+    D) Runtime exception
+
+14. When overriding a method in a subclass, which rule applies to checked exceptions in `throws`?
+    A) Subclass can throw broader checked exceptions
+    B) Subclass can throw the same, narrower (subtype), or NO checked exceptions
+    C) Subclass must throw the exact same checked exceptions
+    D) No restrictions apply
+
+15. Which exception is thrown when dividing an integer by zero?
+    A) NumberFormatException
+    B) ArithmeticException
+    C) DivisionByZeroException
+    D) IllegalArgumentException
+
+16. What happens when dividing a floating-point `double` by `0.0` in Java?
+    A) Throws ArithmeticException
+    B) Returns `Infinity`, `-Infinity`, or `NaN`
+    C) Returns `0.0`
+    D) Compile-time error
+
+17. Which exception is thrown by `Integer.parseInt("abc")`?
+    A) ArithmeticException
+    B) NumberFormatException
+    C) IllegalStateException
+    D) ClassCastException
+
+18. Which exception is thrown when casting an object to an incompatible class type?
+    A) TypeMismatchException
+    B) ClassCastException
+    C) IllegalArgumentException
+    D) NoClassDefFoundError
+
+19. What is the difference between `ClassNotFoundException` and `NoClassDefFoundError`?
+    A) First is an exception (e.g., `Class.forName()` fails at runtime); second is an Error (class present at compile time, missing at runtime)
+    B) They are identical
+    C) First is an Error; second is a checked Exception
+    D) Both are checked exceptions
+
+20. What is Exception Chaining?
+    A) Catching multiple exceptions in one line
+    B) Throwing a new exception while passing the original exception as the `cause`
+    C) Re-throwing the same exception endlessly
+    D) Logging exceptions to a database
+
+21. Which method retrieves the underlying cause of a chained exception?
+    A) getParent()
+    B) getCause()
+    C) getRoot()
+    D) getOriginal()
+
+22. Can a `try` block exist without a `catch` block?
+    A) No
+    B) Yes, if it has a `finally` block or is a `try-with-resources` block
+    C) Only in Java 17+
+    D) Only in `main()`
+
+23. What is `Throwable.getSuppressed()` used for?
+    A) Getting ignored compiler warnings
+    B) Retrieving exceptions suppressed during `try-with-resources` closing
+    C) Getting the stack trace string
+    D) Clearing memory
+
+24. What is the best practice when creating a custom checked exception?
+    A) Extend `Throwable`
+    B) Extend `Exception`
+    C) Extend `RuntimeException`
+    D) Extend `Error`
+
+25. What is the best practice when creating a custom unchecked exception?
+    A) Extend `Exception`
+    B) Extend `RuntimeException`
+    C) Extend `Error`
+    D) Extend `Object`
+
+26. Which exception is thrown when accessing index `5` of an array of length `5`?
+    A) NullPointerException
+    B) ArrayIndexOutOfBoundsException
+    C) StringIndexOutOfBoundsException
+    D) IndexError
+
+27. Which exception is thrown when calling a method on an uninitialized object reference (`null`)?
+    A) EmptyReferenceException
+    B) NullPointerException
+    C) VoidPointerException
+    D) IllegalStateException
+
+28. What feature was added in Java 14+ to make `NullPointerException` easier to debug?
+    A) Helpful NullPointerExceptions (pinpointing the exact null variable in chained calls)
+    B) Automatic null skipping
+    C) Converting NPE to Optional
+    D) Removing NPE completely
+
+29. Which exception is thrown when calling `Iterator.next()` with no more elements?
+    A) IndexOutOfBoundsException
+    B) NoSuchElementException
+    C) EndOfStreamException
+    D) EmptyIteratorException
+
+30. Is swallowing an exception (empty `catch (Exception e) {}` block) recommended?
+    A) Yes, it keeps logs clean
+    B) No, it hides bugs and makes debugging extremely difficult
+    C) Only for checked exceptions
+    D) Only in multithreading
+
+================================================================
+ANSWER KEY
+================================================================
+1.C  2.B  3.C  4.B  5.A  6.C  7.B  8.B  9.B  10.A
+11.B 12.A 13.B 14.B 15.B 16.B 17.B 18.B 19.A 20.B
+21.B 22.B 23.B 24.B 25.B 26.B 27.B 28.A 29.B 30.B

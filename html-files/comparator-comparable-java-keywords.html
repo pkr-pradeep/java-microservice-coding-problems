@@ -1,0 +1,72 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30 MCQs: COMPARATOR, COMPARABLE &amp; JAVA KEYWORDS | Java Practice</title>
+  <style>
+    :root { color-scheme: light; --page: #f5f6f8; --surface: #fff; --text: #202a35; --muted: #647181; --accent: #40566f; --border: #dce2e8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { width: min(900px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 52px; }
+    nav { margin-bottom: 24px; } a { color: var(--accent); }
+    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.2; }
+    .intro { margin: 12px 0 28px; color: var(--muted); }
+    .package { margin: -18px 0 26px; color: var(--muted); font: .9rem ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .question, .answer-key { margin: 14px 0; padding: 18px 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+    .question h2 { margin: 0 0 8px; font-size: 1rem; } .question ol { margin: 0; padding-left: 24px; } .question li { padding-left: 3px; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; background: #f0f2f5; padding: .08em .25em; border-radius: 3px; }
+    .answer-key { margin-top: 28px; } .answer-key h2 { margin: 0 0 10px; font-size: 1.15rem; }
+    .answers { margin: 0; font: .94rem/1.9 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+    footer { margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="home.html">Back to Home</a></nav>
+    <h1>30 MCQs: COMPARATOR, COMPARABLE &amp; JAVA KEYWORDS</h1>
+    <p class="intro">30 multiple-choice questions. The answer key is reproduced from the source file.</p>
+    <p class="package">Package group: com.practice.comparable</p>
+    <section aria-label="Questions">
+      <article class="question"><h2>1. Which package is <code>Comparable</code> located in?</h2><ol type="A"><li>java.util</li><li>java.lang</li><li>java.io</li><li>java.compare</li></ol></article>
+      <article class="question"><h2>2. Which package is <code>Comparator</code> located in?</h2><ol type="A"><li>java.lang</li><li>java.util</li><li>java.sort</li><li>java.math</li></ol></article>
+      <article class="question"><h2>3. Which method must a class implement for <code>Comparable&lt;T&gt;</code>?</h2><ol type="A"><li>compare(T o1, T o2)</li><li>compareTo(T o)</li><li>equals(T o)</li><li>sort(T o)</li></ol></article>
+      <article class="question"><h2>4. Which abstract method defines <code>Comparator&lt;T&gt;</code>?</h2><ol type="A"><li>compareTo(T o)</li><li>compare(T o1, T o2)</li><li>isGreater(T o1, T o2)</li><li>order(T o1, T o2)</li></ol></article>
+      <article class="question"><h2>5. Which interface defines the "natural ordering" of a class by modifying the class itself?</h2><ol type="A"><li>Comparator</li><li>Comparable</li><li>Sortable</li><li>Orderable</li></ol></article>
+      <article class="question"><h2>6. When you want multiple different sorting strategies (e.g., by age, by salary, by name) without modifying the class, use:</h2><ol type="A"><li>Comparable</li><li>Comparator</li><li>Iterable</li><li>Cloneable</li></ol></article>
+      <article class="question"><h2>7. What does <code>compareTo()</code> return if <code>this</code> is LESS than the argument object?</h2><ol type="A"><li>Positive integer</li><li>Negative integer</li><li>Zero</li><li>false</li></ol></article>
+      <article class="question"><h2>8. How do you chain a secondary sort in <code>Comparator</code> (Java 8+)?</h2><ol type="A"><li>.and()</li><li>.thenComparing()</li><li>.nextSort()</li><li>.chain()</li></ol></article>
+      <article class="question"><h2>9. How do you safely sort objects that may contain <code>null</code> values using <code>Comparator</code>?</h2><ol type="A"><li>Comparator.nullsFirst() / Comparator.nullsLast()</li><li>Comparator.ignoreNulls()</li><li>Comparator.safeNull()</li><li>Not possible</li></ol></article>
+      <article class="question"><h2>10. Is <code>Comparator&lt;T&gt;</code> a <code>@FunctionalInterface</code>?</h2><ol type="A"><li>Yes</li><li>No</li><li>Only in Java 17</li><li>Only for Strings</li></ol></article>
+      <article class="question"><h2>11. What does the <code>final</code> keyword do when applied to a **class**?</h2><ol type="A"><li>Class cannot be instantiated</li><li>Class cannot be subclassed/extended</li><li>All fields become mutable</li><li>Class is loaded last</li></ol></article>
+      <article class="question"><h2>12. What does the <code>final</code> keyword do when applied to a **method**?</h2><ol type="A"><li>Method cannot be overloaded</li><li>Method cannot be overridden by subclasses</li><li>Method runs only once</li><li>Method is implicitly static</li></ol></article>
+      <article class="question"><h2>13. What does the <code>final</code> keyword do when applied to a **reference variable**?</h2><ol type="A"><li>The object's internal state becomes immutable</li><li>The reference variable cannot be reassigned to point to a different object</li><li>The variable is deleted after use</li><li>The variable is shared globally</li></ol></article>
+      <article class="question"><h2>14. What is the purpose of the <code>transient</code> keyword?</h2><ol type="A"><li>Makes a variable thread-safe</li><li>Excludes a field from default Java serialization</li><li>Deletes a field during GC</li><li>Makes a field visible only in the same package</li></ol></article>
+      <article class="question"><h2>15. What is the purpose of the <code>volatile</code> keyword?</h2><ol type="A"><li>Excludes a variable from serialization</li><li>Forces reads/writes directly to main memory for cross-thread visibility</li><li>Locks the object monitor</li><li>Makes a variable constant</li></ol></article>
+      <article class="question"><h2>16. Can a <code>static</code> method be overridden in a subclass?</h2><ol type="A"><li>Yes</li><li>No, it is "method hiding" (resolved at compile time based on reference type)</li><li>Only if marked <code>final</code></li><li>Only in abstract classes</li></ol></article>
+      <article class="question"><h2>17. What does the <code>super</code> keyword refer to?</h2><ol type="A"><li>The current object instance</li><li>The immediate parent class instance/members</li><li>The Object class only</li><li>A static context</li></ol></article>
+      <article class="question"><h2>18. What does the <code>instanceof</code> keyword do?</h2><ol type="A"><li>Creates a new instance</li><li>Tests if an object is an instance of a specific class, subclass, or interface</li><li>Returns the class name as String</li><li>Compares two objects for equality</li></ol></article>
+      <article class="question"><h2>19. What does the <code>abstract</code> keyword mean on a class?</h2><ol type="A"><li>Class cannot have constructors</li><li>Class cannot be instantiated directly and may contain abstract methods</li><li>Class cannot have concrete methods</li><li>Class is final</li></ol></article>
+      <article class="question"><h2>20. What does the <code>native</code> keyword indicate on a method?</h2><ol type="A"><li>Method is implemented in Java bytecode</li><li>Method is implemented in platform-dependent code (e.g., C/C++) via JNI</li><li>Method is built into <code>java.lang</code></li><li>Method runs on Virtual Threads</li></ol></article>
+      <article class="question"><h2>21. What is the purpose of the <code>strictfp</code> keyword (note: obsolete in Java 17)?</h2><ol type="A"><li>Strict file permissions</li><li>Ensures consistent IEEE 754 floating-point calculations across platforms</li><li>Strict null checking</li><li>Enforces final fields</li></ol></article>
+      <article class="question"><h2>22. What does the <code>default</code> keyword allow inside an **interface** (Java 8+)?</h2><ol type="A"><li>Default access modifier</li><li>Defining a method with a concrete body that implementing classes inherit</li><li>Setting default field values</li><li>Catching exceptions</li></ol></article>
+      <article class="question"><h2>23. What does the <code>var</code> keyword (Java 10+) do?</h2><ol type="A"><li>Dynamic typing like JavaScript</li><li>Compile-time local variable type inference (still statically typed)</li><li>Declares global variables</li><li>Creates mutable constants</li></ol></article>
+      <article class="question"><h2>24. Where can <code>var</code> NOT be used?</h2><ol type="A"><li>Local variables with initializers</li><li>Enhanced for-loop variables</li><li>Class fields, method parameters, and return types</li><li>Try-with-resources variables</li></ol></article>
+      <article class="question"><h2>25. What does the <code>synchronized</code> keyword prevent?</h2><ol type="A"><li>Serialization</li><li>Race conditions by enforcing mutual exclusion on a monitor lock</li><li>Garbage collection</li><li>Inheritance</li></ol></article>
+      <article class="question"><h2>26. What does the <code>yield</code> keyword do inside a Java 14+/17 switch expression?</h2><ol type="A"><li>Pauses the thread</li><li>Returns a value from a switch block expression</li><li>Breaks out of a loop</li><li>Skips the current case</li></ol></article>
+      <article class="question"><h2>27. What does the <code>assert</code> keyword do?</h2><ol type="A"><li>Always throws an exception if false</li><li>Tests assumptions during development/testing when enabled with <code>-ea</code></li><li>Validates JSON</li><li>Replaces <code>if</code> statements in production</li></ol></article>
+      <article class="question"><h2>28. What is the difference between <code>this()</code> and <code>super()</code> in constructors?</h2><ol type="A"><li><code>this()</code> calls another constructor in the same class; <code>super()</code> calls the parent class constructor</li><li>Both can be called anywhere in the constructor</li><li>Both can be called together in the same constructor</li><li><code>super()</code> is used for static methods</li></ol></article>
+      <article class="question"><h2>29. Which access modifier allows access within the same package AND by subclasses in other packages?</h2><ol type="A"><li>private</li><li>default (package-private)</li><li>protected</li><li>public</li></ol></article>
+      <article class="question"><h2>30. In Java, what does the <code>sealed</code> keyword restrict?</h2><ol type="A"><li>Serialization</li><li>Which classes/interfaces are permitted to extend or implement the sealed type</li><li>Thread access</li><li>Garbage collection</li></ol></article>
+    </section>
+    <section class="answer-key" aria-labelledby="answer-key-title">
+      <h2 id="answer-key-title">Answer Key</h2>
+      <p class="answers">1.B 2.B 3.B 4.B 5.B 6.B 7.B 8.B 9.A 10.A<br>
+        11.B 12.B 13.B 14.B 15.B 16.B 17.B 18.B 19.B 20.B<br>
+        21.B 22.B 23.B 24.C 25.B 26.B 27.B 28.A 29.C 30.B</p>
+    </section>
+    <footer><a href="home.html">Back to Home</a></footer>
+  </main>
+</body>
+</html>
+

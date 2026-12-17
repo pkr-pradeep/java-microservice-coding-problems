@@ -1,0 +1,72 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>30 MCQs: JAVA STREAMS API | Java Practice</title>
+  <style>
+    :root { color-scheme: light; --page: #f5f6f8; --surface: #fff; --text: #202a35; --muted: #647181; --accent: #40566f; --border: #dce2e8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { width: min(900px, calc(100% - 32px)); margin: 0 auto; padding: 36px 0 52px; }
+    nav { margin-bottom: 24px; } a { color: var(--accent); }
+    h1 { margin: 0; font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.2; }
+    .intro { margin: 12px 0 28px; color: var(--muted); }
+    .package { margin: -18px 0 26px; color: var(--muted); font: .9rem ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .question, .answer-key { margin: 14px 0; padding: 18px 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+    .question h2 { margin: 0 0 8px; font-size: 1rem; } .question ol { margin: 0; padding-left: 24px; } .question li { padding-left: 3px; }
+    code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; background: #f0f2f5; padding: .08em .25em; border-radius: 3px; }
+    .answer-key { margin-top: 28px; } .answer-key h2 { margin: 0 0 10px; font-size: 1.15rem; }
+    .answers { margin: 0; font: .94rem/1.9 ui-monospace, SFMono-Regular, Consolas, monospace; overflow-wrap: anywhere; }
+    footer { margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav><a href="home.html">Back to Home</a></nav>
+    <h1>30 MCQs: JAVA STREAMS API</h1>
+    <p class="intro">30 multiple-choice questions. The answer key is reproduced from the source file.</p>
+    <p class="package">Package group: com.practice.streams</p>
+    <section aria-label="Questions">
+      <article class="question"><h2>1. Which package contains the Java Stream API?</h2><ol type="A"><li>java.util.concurrent</li><li>java.util.stream</li><li>java.lang.stream</li><li>java.io.stream</li></ol></article>
+      <article class="question"><h2>2. Are Java Streams reusable after a terminal operation is invoked?</h2><ol type="A"><li>Yes, infinitely</li><li>No, calling another operation throws <code>IllegalStateException</code></li><li>Only parallel streams</li><li>Only if <code>reset()</code> is called</li></ol></article>
+      <article class="question"><h2>3. Which of the following is an INTERMEDIATE operation?</h2><ol type="A"><li>forEach()</li><li>collect()</li><li>filter()</li><li>count()</li></ol></article>
+      <article class="question"><h2>4. Which of the following is a TERMINAL operation?</h2><ol type="A"><li>map()</li><li>flatMap()</li><li>distinct()</li><li>reduce()</li></ol></article>
+      <article class="question"><h2>5. Intermediate operations in Java Streams are:</h2><ol type="A"><li>Eager</li><li>Lazy (executed only when a terminal operation is called)</li><li>Always parallel</li><li>Blocking</li></ol></article>
+      <article class="question"><h2>6. What is the difference between <code>map()</code> and <code>flatMap()</code>?</h2><ol type="A"><li>map() is terminal; flatMap() is intermediate</li><li>map() transforms 1-to-1; flatMap() transforms 1-to-many and flattens the resulting streams</li><li>flatMap() only works on integers</li><li>There is no difference</li></ol></article>
+      <article class="question"><h2>7. Which method limits a stream to the first N elements?</h2><ol type="A"><li>skip(N)</li><li>limit(N)</li><li>first(N)</li><li>take(N)</li></ol></article>
+      <article class="question"><h2>8. Which method skips the first N elements of a stream?</h2><ol type="A"><li>ignore(N)</li><li>drop(N)</li><li>skip(N)</li><li>offset(N)</li></ol></article>
+      <article class="question"><h2>9. Which short-circuiting terminal operation returns <code>true</code> if NO elements match the predicate?</h2><ol type="A"><li>allMatch()</li><li>anyMatch()</li><li>noneMatch()</li><li>noMatch()</li></ol></article>
+      <article class="question"><h2>10. What does <code>Stream.of("a", "b", "c").collect(Collectors.joining("-"))</code> return?</h2><ol type="A"><li>"a-b-c-"</li><li>"-a-b-c"</li><li>"a-b-c"</li><li>["a", "b", "c"]</li></ol></article>
+      <article class="question"><h2>11. Which Collector splits elements into two groups based on a boolean predicate?</h2><ol type="A"><li>Collectors.groupingBy()</li><li>Collectors.partitioningBy()</li><li>Collectors.splittingBy()</li><li>Collectors.filtering()</li></ol></article>
+      <article class="question"><h2>12. What does <code>findFirst()</code> return on an empty stream?</h2><ol type="A"><li>null</li><li>NoSuchElementException</li><li>Optional.empty()</li><li>false</li></ol></article>
+      <article class="question"><h2>13. Which operation is used primarily for debugging elements as they flow through a stream pipeline?</h2><ol type="A"><li>debug()</li><li>peek()</li><li>inspect()</li><li>trace()</li></ol></article>
+      <article class="question"><h2>14. Which primitive stream interface avoids boxing overhead for <code>int</code> values?</h2><ol type="A"><li>IntegerStream</li><li>IntStream</li><li>NumberStream</li><li>PrimitiveStream</li></ol></article>
+      <article class="question"><h2>15. In Java 16+, which concise terminal method can replace <code>.collect(Collectors.toList())</code>?</h2><ol type="A"><li>.asList()</li><li>.toList() (returns an unmodifiable List)</li><li>.getList()</li><li>.collectList()</li></ol></article>
+      <article class="question"><h2>16. What does <code>Collectors.groupingBy(Function)</code> return?</h2><ol type="A"><li>List&lt;T&gt;</li><li>Map&lt;K, List&lt;T&gt;&gt;</li><li>Set&lt;K&gt;</li><li>Map&lt;K, T&gt;</li></ol></article>
+      <article class="question"><h2>17. How do you remove duplicate elements in a stream?</h2><ol type="A"><li>unique()</li><li>distinct()</li><li>dedup()</li><li>noDuplicates()</li></ol></article>
+      <article class="question"><h2>18. Which method creates an infinite stream by repeatedly applying a unary operator to a seed?</h2><ol type="A"><li>Stream.generate()</li><li>Stream.iterate()</li><li>Stream.repeat()</li><li>Stream.loop()</li></ol></article>
+      <article class="question"><h2>19. Which method creates a parallel stream from a Collection?</h2><ol type="A"><li>collection.stream().async()</li><li>collection.parallelStream()</li><li>Stream.multi(collection)</li><li>collection.toParallel()</li></ol></article>
+      <article class="question"><h2>20. What thread pool do Java parallel streams use by default?</h2><ol type="A"><li>CachedThreadPool</li><li>ForkJoinPool.commonPool()</li><li>VirtualThreadPool</li><li>FixedThreadPool(4)</li></ol></article>
+      <article class="question"><h2>21. What happens if <code>Collectors.toMap()</code> encounters a duplicate key without a merge function?</h2><ol type="A"><li>Overwrites the old value</li><li>Keeps the old value</li><li>Throws <code>IllegalStateException</code></li><li>Ignores the duplicate</li></ol></article>
+      <article class="question"><h2>22. Which Java 9 method takes elements from an ordered stream while a predicate is true, then stops?</h2><ol type="A"><li>filter()</li><li>takeWhile()</li><li>dropWhile()</li><li>limitWhile()</li></ol></article>
+      <article class="question"><h2>23. What does <code>Stream.concat(s1, s2)</code> do?</h2><ol type="A"><li>Merges two streams into a single lazily concatenated stream</li><li>Interleaves elements from both streams</li><li>Returns a Map of both streams</li><li>Sorts both streams together</li></ol></article>
+      <article class="question"><h2>24. What does <code>IntStream.range(1, 5)</code> generate?</h2><ol type="A"><li>1, 2, 3, 4, 5</li><li>1, 2, 3, 4</li><li>0, 1, 2, 3, 4</li><li>2, 3, 4, 5</li></ol></article>
+      <article class="question"><h2>25. What does <code>IntStream.rangeClosed(1, 5)</code> generate?</h2><ol type="A"><li>1, 2, 3, 4, 5</li><li>1, 2, 3, 4</li><li>0, 1, 2, 3, 4, 5</li><li>1, 5</li></ol></article>
+      <article class="question"><h2>26. Which operation is stateful among the following?</h2><ol type="A"><li>filter()</li><li>map()</li><li>sorted()</li><li>peek()</li></ol></article>
+      <article class="question"><h2>27. Does a Java Stream modify the underlying source Collection?</h2><ol type="A"><li>Yes</li><li>No, streams are non-mutating to the source</li><li>Only when using <code>sorted()</code></li><li>Only when using <code>parallelStream()</code></li></ol></article>
+      <article class="question"><h2>28. What does <code>Collectors.summarizingInt()</code> return?</h2><ol type="A"><li>int</li><li>OptionalInt</li><li>IntSummaryStatistics (count, sum, min, average, max)</li><li>Map&lt;String, Integer&gt;</li></ol></article>
+      <article class="question"><h2>29. Which method converts a <code>Stream&lt;Integer&gt;</code> to an <code>IntStream</code>?</h2><ol type="A"><li>mapToInt(Integer::intValue)</li><li>toIntStream()</li><li>unbox()</li><li>flattenInt()</li></ol></article>
+      <article class="question"><h2>30. Which terminal operation guarantees the exact encounter order even in a parallel stream?</h2><ol type="A"><li>forEach()</li><li>forEachOrdered()</li><li>findAny()</li><li>collectUnordered()</li></ol></article>
+    </section>
+    <section class="answer-key" aria-labelledby="answer-key-title">
+      <h2 id="answer-key-title">Answer Key</h2>
+      <p class="answers">1.B 2.B 3.C 4.D 5.B 6.B 7.B 8.C 9.C 10.C<br>
+        11.B 12.C 13.B 14.B 15.B 16.B 17.B 18.B 19.B 20.B<br>
+        21.C 22.B 23.A 24.B 25.A 26.C 27.B 28.C 29.A 30.B</p>
+    </section>
+    <footer><a href="home.html">Back to Home</a></footer>
+  </main>
+</body>
+</html>
+

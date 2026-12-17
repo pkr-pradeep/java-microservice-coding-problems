@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Streams Coding Problems</title>
+<style>
+:root { color-scheme:light; --page:#f5f6f8; --surface:#fff; --text:#202a35; --muted:#647181; --accent:#40566f; --border:#dce2e8; --code:#f2f4f7; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--text); font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { width:min(980px,calc(100% - 32px)); margin:0 auto; padding:36px 0 52px; }
+nav,footer { margin:0 0 24px; } footer { margin-top:32px; margin-bottom:0; }
+a { color:var(--accent); }
+h1 { margin:0; font-size:clamp(1.8rem,5vw,2.5rem); line-height:1.2; }
+.source-title { color:var(--muted); margin:10px 0 24px; }
+.problem { margin:14px 0; padding:18px 20px; border:1px solid var(--border); border-radius:10px; background:var(--surface); }
+.problem h2 { margin:0 0 8px; font-size:1.08rem; }
+.problem p { margin:0 0 12px; }
+pre { margin:0; padding:16px; border:1px solid var(--border); border-radius:8px; background:var(--code); overflow-x:auto; }
+code { font:0.88rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; }
+.note { color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="home.html">Back to Home</a></nav>
+<h1>Java Streams Coding Problems</h1>
+<p class="source-title">30 JAVA STREAMS CODING PROBLEMS</p>
+<section aria-label="Problems">
+<article class="problem">
+<h2>1. Filter Even Numbers</h2>
+<p>Filter Even Numbers: Given a list of integers, return a list containing only the even numbers.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+
+public class Solution01 {
+    // Time O(n), space O(n).
+    public List&lt;Integer&gt; even(List&lt;Integer&gt; nums) {
+        return nums.stream().filter(n -&gt; n % 2 == 0).toList();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>2. Convert Strings to Uppercase</h2>
+<p>Convert Strings to Uppercase: Given a list of strings, convert all strings to uppercase using streams.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+
+public class Solution02 {
+    // Time O(n), space O(n).
+    public List&lt;String&gt; uppercase(List&lt;String&gt; values) {
+        return values.stream().map(String::toUpperCase).toList();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>3. Find First Element</h2>
+<p>Find First Element: Find the first element in a list of strings that starts with the letter &quot;A&quot;.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+
+public class Solution03 {
+    // Time O(n), space O(1).
+    public Optional&lt;String&gt; firstStartingA(List&lt;String&gt; values) {
+        return values.stream().filter(s -&gt; s.startsWith(&quot;A&quot;)).findFirst();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>4. Sum of Elements</h2>
+<p>Sum of Elements: Calculate the sum of all integers in a list using reduce() and sum().</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+
+public class Solution04 {
+    // Time O(n), space O(1).
+    public int sum(List&lt;Integer&gt; nums) {
+        return nums.stream().reduce(0, Integer::sum);
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>5. Find Maximum and Minimum</h2>
+<p>Find Maximum and Minimum: Find the max and min values in a list of integers without using Collections.max/min.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+
+public class Solution05 {
+    // Time O(n), space O(1).
+    public int[] minMax(List&lt;Integer&gt; nums) {
+        IntSummaryStatistics s = nums.stream().mapToInt(Integer::intValue).summaryStatistics();
+        return new int[]{s.getMin(), s.getMax()};
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>6. Remove Duplicates</h2>
+<p>Remove Duplicates: Given a list of integers with duplicates, return a list of distinct integers.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+
+public class Solution06 {
+    // Time O(n), space O(n).
+    public List&lt;Integer&gt; distinct(List&lt;Integer&gt; nums) {
+        return nums.stream().distinct().toList();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>7. Sort Strings</h2>
+<p>Sort Strings: Sort a list of strings in ascending and descending alphabetical order.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+
+public class Solution07 {
+    // Time O(n log n), space O(n).
+    public List&lt;String&gt; sort(List&lt;String&gt; values, boolean descending) {
+        Comparator&lt;String&gt; order = descending ? Comparator.reverseOrder() : Comparator.naturalOrder();
+        return values.stream().sorted(order).toList();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>8. Count Elements Matching Condition</h2>
+<p>Count Elements Matching Condition: Count how many strings in a list have a length greater than 5.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+
+public class Solution08 {
+    // Time O(n), space O(1).
+    public long countLong(List&lt;String&gt; values) {
+        return values.stream().filter(s -&gt; s.length() &gt; 5).count();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>9. Flatten a List of Lists</h2>
+<p>Flatten a List of Lists: Convert a List&lt;List&lt;Integer&gt;&gt; into a single List&lt;Integer&gt; using flatMap().</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+
+public class Solution09 {
+    // Time O(n), space O(n).
+    public List&lt;Integer&gt; flatten(List&lt;List&lt;Integer&gt;&gt; lists) {
+        return lists.stream().flatMap(List::stream).toList();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>10. Group Strings by Length</h2>
+<p>Group Strings by Length: Given a list of strings, group them by their length into a Map&lt;Integer, List&lt;String&gt;&gt;.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+import java.util.stream.*;
+
+public class Solution10 {
+    // Time O(n), space O(n).
+    public Map&lt;Integer, List&lt;String&gt;&gt; groupByLength(List&lt;String&gt; values) {
+        return values.stream().collect(Collectors.groupingBy(String::length));
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>11. Partition Numbers</h2>
+<p>Partition Numbers: Partition a list of integers into even and odd numbers using partitioningBy().</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+import java.util.stream.*;
+
+public class Solution11 {
+    // Time O(n), space O(n).
+    public Map&lt;Boolean, List&lt;Integer&gt;&gt; partition(List&lt;Integer&gt; nums) {
+        return nums.stream().collect(Collectors.partitioningBy(n -&gt; n % 2 == 0));
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>12. Join Strings</h2>
+<p>Join Strings: Concatenate a list of strings into a single comma-separated string.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+import java.util.stream.*;
+
+public class Solution12 {
+    // Time O(n), space O(n).
+    public String join(List&lt;String&gt; values) {
+        return values.stream().collect(Collectors.joining(&quot;, &quot;));
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>13. Find Second Highest Number</h2>
+<p>Find Second Highest Number: Find the second largest distinct integer in a list.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+
+public class Solution13 {
+    // Time O(n log n), space O(n).
+    public Optional&lt;Integer&gt; secondHighest(List&lt;Integer&gt; nums) {
+        return nums.stream().distinct().sorted(Comparator.reverseOrder()).skip(1).findFirst();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>14. Word Frequency Count</h2>
+<p>Word Frequency Count: Given a list of words, count the frequency of each word into a Map&lt;String, Long&gt;.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+import java.util.stream.*;
+
+public class Solution14 {
+    // Time O(n), space O(n).
+    public Map&lt;String, Long&gt; frequencies(List&lt;String&gt; words) {
+        return words.stream().collect(Collectors.groupingBy(w -&gt; w, Collectors.counting()));
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>15. Character Frequency in String</h2>
+<p>Character Frequency in String: Count the frequency of each character in a given string using streams.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+import java.util.stream.*;
+
+public class Solution15 {
+    // Time O(n), space O(k).
+    public Map&lt;Character, Long&gt; frequencies(String text) {
+        return text.chars().mapToObj(c -&gt; (char) c).collect(Collectors.groupingBy(
+            c -&gt; c, LinkedHashMap::new, Collectors.counting()));
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>16. Find Duplicate Elements</h2>
+<p>Find Duplicate Elements: Return a Set of elements that appear more than once in a given list.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+import java.util.stream.*;
+
+public class Solution16 {
+    // Time O(n), space O(n).
+    public &lt;T&gt; Set&lt;T&gt; duplicates(List&lt;T&gt; values) {
+        Set&lt;T&gt; seen = new HashSet&lt;&gt;();
+        return values.stream().filter(v -&gt; !seen.add(v))
+            .collect(Collectors.toSet());
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>17. First Non-Repeated Character</h2>
+<p>First Non-Repeated Character: Find the first non-repeated character in a string using LinkedHashMap and streams.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+import java.util.stream.*;
+
+public class Solution17 {
+    // Time O(n), space O(k).
+    public Optional&lt;Character&gt; firstNonRepeated(String text) {
+        Map&lt;Character, Long&gt; counts = text.chars().mapToObj(c -&gt; (char) c).collect(
+            Collectors.groupingBy(c -&gt; c, LinkedHashMap::new, Collectors.counting()));
+        return counts.entrySet().stream().filter(e -&gt; e.getValue() == 1)
+            .map(Map.Entry::getKey).findFirst();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>18. First Repeated Character</h2>
+<p>First Repeated Character: Find the first repeated character in a string using streams.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+
+public class Solution18 {
+    // Time O(n), space O(k).
+    public Optional&lt;Character&gt; firstRepeated(String text) {
+        Set&lt;Character&gt; seen = new HashSet&lt;&gt;();
+        return text.chars().mapToObj(c -&gt; (char) c).filter(c -&gt; !seen.add(c)).findFirst();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>19. Convert List to Map</h2>
+<p>Convert List to Map: Given a list of Employee objects (id, name), convert it to a Map&lt;Integer, String&gt;. (Handle duplicate keys).</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+import java.util.stream.*;
+
+public class Solution19 {
+    record Employee(int id, String name) {}
+    // Time O(n), space O(n).
+    public Map&lt;Integer, String&gt; toMap(List&lt;Employee&gt; employees) {
+        return employees.stream().collect(Collectors.toMap(
+            Employee::id, Employee::name, (first, later) -&gt; later));
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>20. Average of Numbers</h2>
+<p>Average of Numbers: Calculate the average of a list of integers using IntStream.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+
+public class Solution20 {
+    // Time O(n), space O(1).
+    public OptionalDouble average(List&lt;Integer&gt; nums) {
+        return nums.stream().mapToInt(Integer::intValue).average();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>21. Check Any/All/None Match</h2>
+<p>Check Any/All/None Match: Check if any number in a list is negative, all are positive, or none are zero.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+
+public class Solution21 {
+    // Time O(n), space O(1).
+    public boolean[] matches(List&lt;Integer&gt; nums) {
+        return new boolean[]{
+            nums.stream().anyMatch(n -&gt; n &lt; 0),
+            nums.stream().allMatch(n -&gt; n &gt; 0),
+            nums.stream().noneMatch(n -&gt; n == 0)
+        };
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>22. Generate Fibonacci Series</h2>
+<p>Generate Fibonacci Series: Generate the first 10 Fibonacci numbers using Stream.iterate().</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+import java.util.stream.*;
+
+public class Solution22 {
+    // Time O(n), space O(n).
+    public List&lt;Integer&gt; fibonacci() {
+        return Stream.iterate(new int[]{0, 1},
+            p -&gt; new int[]{p[1], p[0] + p[1]}).limit(10).map(p -&gt; p[0]).toList();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>23. Sort Map by Values</h2>
+<p>Sort Map by Values: Given a Map&lt;String, Integer&gt;, sort it by values in descending order and collect into a LinkedHashMap.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+import java.util.stream.*;
+
+public class Solution23 {
+    // Time O(n log n), space O(n).
+    public Map&lt;String, Integer&gt; sortByValue(Map&lt;String, Integer&gt; map) {
+        return map.entrySet().stream()
+            .sorted(Map.Entry.&lt;String, Integer&gt;comparingByValue().reversed())
+            .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue,
+                (a, b) -&gt; b, LinkedHashMap::new));
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>24. Find Longest String</h2>
+<p>Find Longest String: Find the longest string in a list of strings using reduce() or max().</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+
+public class Solution24 {
+    // Time O(n), space O(1).
+    public Optional&lt;String&gt; longest(List&lt;String&gt; values) {
+        return values.stream().max(Comparator.comparingInt(String::length));
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>25. Top N Elements</h2>
+<p>Top N Elements: Given a list of Employee objects with salaries, find the top 3 highest-paid employees.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+
+public class Solution25 {
+    record Employee(String name, double salary) {}
+    // Time O(n log n), space O(n).
+    public List&lt;Employee&gt; topThree(List&lt;Employee&gt; employees) {
+        return employees.stream().sorted(
+            Comparator.comparingDouble(Employee::salary).reversed()).limit(3).toList();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>26. Average Salary by Department</h2>
+<p>Average Salary by Department: Group employees by department and calculate the average salary for each department.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+import java.util.stream.*;
+
+public class Solution26 {
+    record Employee(String department, double salary) {}
+    // Time O(n), space O(n).
+    public Map&lt;String, Double&gt; averageByDepartment(List&lt;Employee&gt; employees) {
+        return employees.stream().collect(Collectors.groupingBy(Employee::department,
+            Collectors.averagingDouble(Employee::salary)));
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>27. Filter and Map</h2>
+<p>Filter and Map: Given a list of integers, square each odd number and return a list of the results.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+
+public class Solution27 {
+    // Time O(n), space O(n).
+    public List&lt;Integer&gt; squareOdds(List&lt;Integer&gt; nums) {
+        return nums.stream().filter(n -&gt; n % 2 != 0).map(n -&gt; n * n).toList();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>28. Merge Two Lists and Remove Duplicates</h2>
+<p>Merge Two Lists and Remove Duplicates: Combine two lists of integers, sort them, and remove duplicates.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+import java.util.stream.*;
+
+public class Solution28 {
+    // Time O(n log n), space O(n).
+    public List&lt;Integer&gt; mergeUnique(List&lt;Integer&gt; a, List&lt;Integer&gt; b) {
+        return Stream.concat(a.stream(), b.stream()).distinct().sorted().toList();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>29. Find Missing Number</h2>
+<p>Find Missing Number: Given a list of integers from 1 to N with one missing, find the missing number using streams.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+import java.util.stream.*;
+
+public class Solution29 {
+    // Time O(n), space O(n).
+    public int missing(List&lt;Integer&gt; nums, int n) {
+        Set&lt;Integer&gt; values = new HashSet&lt;&gt;(nums);
+        return IntStream.rangeClosed(1, n).filter(i -&gt; !values.contains(i)).findFirst().orElse(-1);
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>30. Summary Statistics</h2>
+<p>Summary Statistics: Use IntSummaryStatistics to get count, sum, min, max, and average of a list of integers in one pass.</p>
+<pre><code>package com.practice.streams;
+
+import java.util.*;
+
+public class Solution30 {
+    // Time O(n), space O(1).
+    public IntSummaryStatistics statistics(List&lt;Integer&gt; nums) {
+        return nums.stream().mapToInt(Integer::intValue).summaryStatistics();
+    }
+}</code></pre>
+</article>
+</section>
+<footer><a href="home.html">Back to Home</a></footer>
+</main>
+</body>
+</html>

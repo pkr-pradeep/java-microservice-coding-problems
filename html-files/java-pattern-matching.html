@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Java Pattern Matching and Regular Expressions</title>
+<style>
+:root { color-scheme:light; --page:#f5f6f8; --surface:#fff; --text:#202a35; --muted:#647181; --accent:#40566f; --border:#dce2e8; --code:#f2f4f7; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--page); color:var(--text); font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif; }
+main { width:min(980px,calc(100% - 32px)); margin:0 auto; padding:36px 0 52px; }
+nav,footer { margin:0 0 24px; } footer { margin-top:32px; margin-bottom:0; }
+a { color:var(--accent); }
+h1 { margin:0; font-size:clamp(1.8rem,5vw,2.5rem); line-height:1.2; }
+.source-title { color:var(--muted); margin:10px 0 24px; }
+.problem { margin:14px 0; padding:18px 20px; border:1px solid var(--border); border-radius:10px; background:var(--surface); }
+.problem h2 { margin:0 0 8px; font-size:1.08rem; }
+.problem p { margin:0 0 12px; }
+pre { margin:0; padding:16px; border:1px solid var(--border); border-radius:8px; background:var(--code); overflow-x:auto; }
+code { font:0.88rem/1.55 ui-monospace,SFMono-Regular,Consolas,monospace; }
+.note { color:var(--muted); font-size:.9rem; }
+</style>
+</head>
+<body>
+<main>
+<nav><a href="home.html">Back to Home</a></nav>
+<h1>Java Pattern Matching and Regular Expressions</h1>
+<p class="source-title">30 JAVA PATTERN MATCHING &amp; REGEX CODING PROBLEMS</p>
+<p class="note">Modern pattern matching solutions require Java 21 or a newer JDK. The unnamed pattern in problem 12 requires Java 22 or newer.</p>
+<section aria-label="Problems">
+<article class="problem">
+<h2>1. Basic Type Pattern with instanceof</h2>
+<p>Basic Type Pattern with instanceof: Write a method that takes an Object and uses pattern matching with instanceof to return its length if it&#x27;s a String, or -1 otherwise.</p>
+<pre><code>package com.practice.patternmatching;
+
+public class Solution01 {
+    // Java 16+: Time O(1), space O(1).
+    public int length(Object value) {
+        if (value instanceof String s) return s.length();
+        return -1;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>2. Switch Expression with Types</h2>
+<p>Switch Expression with Types: Write a method using a switch expression with pattern matching to format Integer, Double, String, and Boolean types differently.</p>
+<pre><code>package com.practice.patternmatching;
+
+public class Solution02 {
+    // Java 21+: Time O(1), space O(1).
+    public String format(Object value) {
+        return switch (value) {
+            case Integer i -&gt; &quot;Int:&quot; + i;
+            case Double d -&gt; &quot;Double:&quot; + d;
+            case String s -&gt; &quot;String:&quot; + s;
+            case Boolean b -&gt; &quot;Boolean:&quot; + b;
+            default -&gt; &quot;Unknown&quot;;
+        };
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>3. Guarded Patterns (when clause)</h2>
+<p>Guarded Patterns (when clause): In a switch statement, match a String and categorize it as &quot;Empty&quot;, &quot;Short&quot; (length &lt; 5), or &quot;Long&quot; (length &gt;= 5) using `when`.</p>
+<pre><code>package com.practice.patternmatching;
+
+public class Solution03 {
+    // Java 21+: Time O(1), space O(1).
+    public String categorize(Object value) {
+        return switch (value) {
+            case String s when s.isEmpty() -&gt; &quot;Empty&quot;;
+            case String s when s.length() &lt; 5 -&gt; &quot;Short&quot;;
+            case String s -&gt; &quot;Long&quot;;
+            default -&gt; &quot;Unknown&quot;;
+        };
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>4. Null Handling in Switch</h2>
+<p>Null Handling in Switch: Write a switch expression that safely handles `null` directly inside a `case null -&gt;` branch without throwing a NullPointerException.</p>
+<pre><code>package com.practice.patternmatching;
+
+public class Solution04 {
+    // Java 21+: Time O(1), space O(1).
+    public String describe(Object value) {
+        return switch (value) {
+            case null -&gt; &quot;Null&quot;;
+            case String s -&gt; s;
+            default -&gt; value.toString();
+        };
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>5. Record Pattern Deconstruction</h2>
+<p>Record Pattern Deconstruction: Define a `record Point(int x, int y)` and use a record pattern in an `if (obj instanceof Point(int x, int y))` block to print coordinates.</p>
+<pre><code>package com.practice.patternmatching;
+
+public class Solution05 {
+    record Point(int x, int y) {}
+    // Java 21+: Time O(1), space O(1).
+    public void print(Object value) {
+        if (value instanceof Point(int x, int y))
+            System.out.println(&quot;(&quot; + x + &quot;, &quot; + y + &quot;)&quot;);
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>6. Nested Record Patterns</h2>
+<p>Nested Record Patterns: Define `record Line(Point start, Point end)` and deconstruct both points directly in a single `switch` case.</p>
+<pre><code>package com.practice.patternmatching;
+
+public class Solution06 {
+    record Point(int x, int y) {}
+    record Line(Point start, Point end) {}
+    // Java 21+: Time O(1), space O(1).
+    public String deconstruct(Object value) {
+        return switch (value) {
+            case Line(Point(int sx, int sy), Point(int ex, int ey)) -&gt;
+                &quot;(&quot; + sx + &quot;,&quot; + sy + &quot;) to (&quot; + ex + &quot;,&quot; + ey + &quot;)&quot;;
+            default -&gt; &quot;Unknown&quot;;
+        };
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>7. Sealed Interface Exhaustiveness</h2>
+<p>Sealed Interface Exhaustiveness: Create a `sealed interface Shape permits Circle, Rectangle, Triangle` and write an exhaustive switch expression to compute area without a `default` branch.</p>
+<pre><code>package com.practice.patternmatching;
+
+public class Solution07 {
+    sealed interface Shape permits Circle, Rectangle, Triangle {}
+    record Circle(double radius) implements Shape {}
+    record Rectangle(double width, double height) implements Shape {}
+    record Triangle(double base, double height) implements Shape {}
+    // Java 21+: Time O(1), space O(1).
+    public double area(Shape shape) {
+        return switch (shape) {
+            case Circle c -&gt; Math.PI * c.radius() * c.radius();
+            case Rectangle r -&gt; r.width() * r.height();
+            case Triangle t -&gt; t.base() * t.height() / 2;
+        };
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>8. Pattern Matching with Collections</h2>
+<p>Pattern Matching with Collections: Write a method taking an Object that checks if it&#x27;s a non-empty `List&lt;?&gt;` using guarded pattern matching and prints its first element.</p>
+<pre><code>package com.practice.patternmatching;
+
+import java.util.List;
+
+public class Solution08 {
+    // Java 21+: Time O(1), space O(1).
+    public void printFirst(Object value) {
+        switch (value) {
+            case List&lt;?&gt; list when !list.isEmpty() -&gt; System.out.println(list.get(0));
+            default -&gt; System.out.println(&quot;Empty or not a list&quot;);
+        }
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>9. JSON-like Value Evaluator</h2>
+<p>JSON-like Value Evaluator: Create sealed records for `JsonString`, `JsonNumber`, `JsonBoolean`, `JsonNull` and write a recursive pattern-matching evaluator.</p>
+<pre><code>package com.practice.patternmatching;
+
+public class Solution09 {
+    sealed interface JsonValue permits JsonString, JsonNumber, JsonBoolean, JsonNull {}
+    record JsonString(String value) implements JsonValue {}
+    record JsonNumber(double value) implements JsonValue {}
+    record JsonBoolean(boolean value) implements JsonValue {}
+    record JsonNull() implements JsonValue {}
+    // Java 21+: Time O(1), space O(1).
+    public Object evaluate(JsonValue value) {
+        return switch (value) {
+            case JsonString s -&gt; s.value();
+            case JsonNumber n -&gt; n.value();
+            case JsonBoolean b -&gt; b.value();
+            case JsonNull n -&gt; null;
+        };
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>10. Arithmetic Expression AST</h2>
+<p>Arithmetic Expression AST: Define sealed records `Add(Expr a, Expr b)`, `Sub`, `Mul`, `Num(int v)` and evaluate the expression tree using switch record patterns.</p>
+<pre><code>package com.practice.patternmatching;
+
+public class Solution10 {
+    sealed interface Expr permits Add, Sub, Mul, Num {}
+    record Add(Expr a, Expr b) implements Expr {}
+    record Sub(Expr a, Expr b) implements Expr {}
+    record Mul(Expr a, Expr b) implements Expr {}
+    record Num(int v) implements Expr {}
+    // Java 21+: Time O(nodes), space O(height).
+    public int evaluate(Expr expr) {
+        return switch (expr) {
+            case Add a -&gt; evaluate(a.a()) + evaluate(a.b());
+            case Sub s -&gt; evaluate(s.a()) - evaluate(s.b());
+            case Mul m -&gt; evaluate(m.a()) * evaluate(m.b());
+            case Num n -&gt; n.v();
+        };
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>11. Generic Record Pattern</h2>
+<p>Generic Record Pattern: Define `record Box&lt;T&gt;(T item)` and write a switch that matches `Box&lt;String&gt;` vs `Box&lt;Integer&gt;` safely using type patterns inside the record pattern.</p>
+<pre><code>package com.practice.patternmatching;
+
+public class Solution11 {
+    record Box&lt;T&gt;(T item) {}
+    // Java 21+: Time O(1), space O(1).
+    public String describe(Object value) {
+        return switch (value) {
+            case Box(String s) -&gt; &quot;String box: &quot; + s;
+            case Box(Integer i) -&gt; &quot;Integer box: &quot; + i;
+            case Box&lt;?&gt; b -&gt; &quot;Other box: &quot; + b.item();
+            default -&gt; &quot;Not a box&quot;;
+        };
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>12. Unnamed Variables/Patterns (_)</h2>
+<p>Unnamed Variables/Patterns (_): Use `_` in a record pattern `case Point(int x, _)` when only the x-coordinate is needed (Java 21/22 feature).</p>
+<pre><code>package com.practice.patternmatching;
+
+public class Solution12 {
+    record Point(int x, int y) {}
+    // Java 22+: Time O(1), space O(1).
+    public int xValue(Object value) {
+        return switch (value) {
+            case Point(int x, _) -&gt; x;
+            default -&gt; -1;
+        };
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>13. Combining Multiple Types in Guards</h2>
+<p>Combining Multiple Types in Guards: Write a switch matching `Object` that detects negative numbers across `Integer`, `Long`, and `Double` using guards.</p>
+<pre><code>package com.practice.patternmatching;
+
+public class Solution13 {
+    // Java 21+: Time O(1), space O(1).
+    public boolean isNegative(Object value) {
+        return switch (value) {
+            case Integer i -&gt; i &lt; 0;
+            case Long l -&gt; l &lt; 0;
+            case Double d -&gt; d &lt; 0;
+            default -&gt; false;
+        };
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>14. Pattern Matching in Exception Handling Helpers</h2>
+<p>Pattern Matching in Exception Handling Helpers: Write a utility that categorizes different Exception subclasses (IOException, SQLException, IllegalArgumentException) using switch pattern matching.</p>
+<pre><code>package com.practice.patternmatching;
+
+import java.io.IOException;
+import java.sql.SQLException;
+
+public class Solution14 {
+    // Java 21+: Time O(1), space O(1).
+    public String categorize(Exception exception) {
+        return switch (exception) {
+            case IOException e -&gt; &quot;I/O&quot;;
+            case SQLException e -&gt; &quot;SQL&quot;;
+            case IllegalArgumentException e -&gt; &quot;Illegal argument&quot;;
+            default -&gt; &quot;Other&quot;;
+        };
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>15. State Machine Transition</h2>
+<p>State Machine Transition: Model a TrafficLight state transition using sealed records and switch pattern matching.</p>
+<pre><code>package com.practice.patternmatching;
+
+public class Solution15 {
+    sealed interface Light permits Red, Yellow, Green {}
+    record Red() implements Light {}
+    record Yellow() implements Light {}
+    record Green() implements Light {}
+    // Java 21+: Time O(1), space O(1).
+    public Light next(Light light) {
+        return switch (light) {
+            case Red r -&gt; new Green();
+            case Green g -&gt; new Yellow();
+            case Yellow y -&gt; new Red();
+        };
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>16. Email Validation</h2>
+<p>Email Validation: Write a regex pattern to validate standard email addresses.</p>
+<pre><code>package com.practice.patternmatching;
+
+import java.util.regex.Pattern;
+
+public class Solution16 {
+    // Time O(n), space O(1).
+    private static final Pattern EMAIL = Pattern.compile(
+        &quot;^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$&quot;);
+    public boolean isValidEmail(String value) {
+        return value != null &amp;&amp; EMAIL.matcher(value).matches();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>17. Strong Password Validator</h2>
+<p>Strong Password Validator: Validate a password (min 8 chars, 1 uppercase, 1 lowercase, 1 digit, 1 special char).</p>
+<pre><code>package com.practice.patternmatching;
+
+import java.util.regex.Pattern;
+
+public class Solution17 {
+    // Time O(n), space O(1).
+    private static final Pattern STRONG = Pattern.compile(
+        &quot;^(?=.*[A-Z])(?=.*[a-z])(?=.*\\d)(?=.*[^A-Za-z0-9]).{8,}$&quot;);
+    public boolean isStrongPassword(String value) {
+        return value != null &amp;&amp; STRONG.matcher(value).matches();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>18. Extract All Digits</h2>
+<p>Extract All Digits: Given a mixed alphanumeric string, extract all numeric substrings using Pattern and Matcher.</p>
+<pre><code>package com.practice.patternmatching;
+
+import java.util.*;
+import java.util.regex.*;
+
+public class Solution18 {
+    // Time O(n), space O(k).
+    public List&lt;String&gt; extractDigits(String text) {
+        List&lt;String&gt; result = new ArrayList&lt;&gt;();
+        Matcher m = Pattern.compile(&quot;\\d+&quot;).matcher(text);
+        while (m.find()) result.add(m.group());
+        return result;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>19. IPv4 Address Validator</h2>
+<p>IPv4 Address Validator: Write a regex to accurately validate an IPv4 address (0.0.0.0 to 255.255.255.255).</p>
+<pre><code>package com.practice.patternmatching;
+
+import java.util.regex.Pattern;
+
+public class Solution19 {
+    // Time O(n), space O(1).
+    private static final Pattern IPV4 = Pattern.compile(
+        &quot;^((25[0-5]|2[0-4]\\d|1\\d{2}|[1-9]?\\d)\\.){3}&quot; +
+        &quot;(25[0-5]|2[0-4]\\d|1\\d{2}|[1-9]?\\d)$&quot;);
+    public boolean isValidIpv4(String value) {
+        return value != null &amp;&amp; IPV4.matcher(value).matches();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>20. Phone Number Formatter</h2>
+<p>Phone Number Formatter: Match various phone number formats and standardize them to `(XXX) XXX-XXXX`.</p>
+<pre><code>package com.practice.patternmatching;
+
+import java.util.regex.*;
+
+public class Solution20 {
+    // Time O(n), space O(n).
+    public String formatPhone(String value) {
+        Matcher m = Pattern.compile(&quot;\\d&quot;).matcher(value);
+        StringBuilder digits = new StringBuilder();
+        while (m.find()) digits.append(m.group());
+        String d = digits.toString();
+        if (d.length() == 11 &amp;&amp; d.startsWith(&quot;1&quot;)) d = d.substring(1);
+        return d.length() == 10
+            ? &quot;(&quot; + d.substring(0, 3) + &quot;) &quot; + d.substring(3, 6) + &quot;-&quot; + d.substring(6)
+            : &quot;Invalid&quot;;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>21. Find Duplicate Words</h2>
+<p>Find Duplicate Words: Use regex backreferences to find consecutive duplicate words in a sentence (e.g., &quot;the the quick brown fox&quot;).</p>
+<pre><code>package com.practice.patternmatching;
+
+import java.util.regex.*;
+
+public class Solution21 {
+    // Time O(n), space O(k).
+    public String firstDuplicateWord(String text) {
+        Matcher m = Pattern.compile(&quot;\\b([A-Za-z]+)\\s+\\1\\b&quot;,
+            Pattern.CASE_INSENSITIVE).matcher(text);
+        return m.find() ? m.group(1) : null;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>22. HTML Tag Stripper</h2>
+<p>HTML Tag Stripper: Remove all HTML tags from a string, leaving only the inner text.</p>
+<pre><code>package com.practice.patternmatching;
+
+public class Solution22 {
+    // Time O(n), space O(n).
+    public String stripHtml(String text) {
+        return text.replaceAll(&quot;&lt;[^&gt;]*&gt;&quot;, &quot;&quot;);
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>23. URL Extractor</h2>
+<p>URL Extractor: Extract all HTTP/HTTPS URLs from a block of text.</p>
+<pre><code>package com.practice.patternmatching;
+
+import java.util.*;
+import java.util.regex.*;
+
+public class Solution23 {
+    // Time O(n), space O(k).
+    public List&lt;String&gt; extractUrls(String text) {
+        List&lt;String&gt; urls = new ArrayList&lt;&gt;();
+        Matcher m = Pattern.compile(&quot;https?://\\S+&quot;).matcher(text);
+        while (m.find()) urls.add(m.group().replaceAll(&quot;[.,;!?)]$&quot;, &quot;&quot;));
+        return urls;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>24. CamelCase to snake_case</h2>
+<p>CamelCase to snake_case: Use regex replacement to convert a CamelCase string into snake_case.</p>
+<pre><code>package com.practice.patternmatching;
+
+public class Solution24 {
+    // Time O(n), space O(n).
+    public String toSnakeCase(String value) {
+        return value.replaceAll(&quot;([a-z0-9])([A-Z])&quot;, &quot;$1_$2&quot;).toLowerCase();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>25. Validate Date Format</h2>
+<p>Validate Date Format: Validate dates in the format `YYYY-MM-DD` (accounting for valid months 01-12 and days 01-31).</p>
+<pre><code>package com.practice.patternmatching;
+
+import java.util.regex.Pattern;
+
+public class Solution25 {
+    // Time O(n), space O(1).
+    private static final Pattern DATE = Pattern.compile(
+        &quot;^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$&quot;);
+    public boolean isValidDateFormat(String value) {
+        return value != null &amp;&amp; DATE.matcher(value).matches();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>26. Extract Hashtags</h2>
+<p>Extract Hashtags: Extract all `#hashtags` from a social media post string.</p>
+<pre><code>package com.practice.patternmatching;
+
+import java.util.*;
+import java.util.regex.*;
+
+public class Solution26 {
+    // Time O(n), space O(k).
+    public List&lt;String&gt; extractHashtags(String text) {
+        List&lt;String&gt; tags = new ArrayList&lt;&gt;();
+        Matcher m = Pattern.compile(&quot;#\\w+&quot;).matcher(text);
+        while (m.find()) tags.add(m.group());
+        return tags;
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>27. Check Valid Identifier</h2>
+<p>Check Valid Identifier: Validate if a given string is a valid Java variable identifier.</p>
+<pre><code>package com.practice.patternmatching;
+
+import javax.lang.model.SourceVersion;
+
+public class Solution27 {
+    // Time O(n), space O(1).
+    public boolean isValidJavaIdentifier(String value) {
+        return value != null &amp;&amp; SourceVersion.isIdentifier(value)
+            &amp;&amp; !SourceVersion.isKeyword(value);
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>28. Mask Credit Card Number</h2>
+<p>Mask Credit Card Number: Replace all but the last 4 digits of a 16-digit credit card number with asterisks using regex.</p>
+<pre><code>package com.practice.patternmatching;
+
+public class Solution28 {
+    // Time O(n), space O(n).
+    public String maskCard(String card) {
+        return card.replaceAll(&quot;\\d(?=\\d{4})&quot;, &quot;*&quot;);
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>29. Balanced Simple Tags</h2>
+<p>Balanced Simple Tags: Match simple matching opening and closing tags like `&lt;b&gt;text&lt;/b&gt;` using backreferences.</p>
+<pre><code>package com.practice.patternmatching;
+
+import java.util.regex.*;
+
+public class Solution29 {
+    // Time O(n), space O(n).
+    public boolean hasBalancedSimpleTag(String text) {
+        return Pattern.compile(&quot;&lt;(\\w+)&gt;(.*?)&lt;/\\1&gt;&quot;).matcher(text).find();
+    }
+}</code></pre>
+</article>
+<article class="problem">
+<h2>30. Split by Multiple Delimiters</h2>
+<p>Split by Multiple Delimiters: Split a string by commas, semicolons, or whitespace, ignoring delimiters inside quotes.</p>
+<pre><code>package com.practice.patternmatching;
+
+import java.util.*;
+import java.util.regex.*;
+
+public class Solution30 {
+    // Time O(n), space O(n).
+    public List&lt;String&gt; splitOutsideQuotes(String text) {
+        List&lt;String&gt; fields = new ArrayList&lt;&gt;();
+        Matcher m = Pattern.compile(&quot;&quot;([^&quot;]*)&quot;|[^,;\\s]+&quot;).matcher(text);
+        while (m.find()) fields.add(m.group().replace(&quot;&quot;&quot;, &quot;&quot;));
+        return fields;
+    }
+}</code></pre>
+</article>
+</section>
+<footer><a href="home.html">Back to Home</a></footer>
+</main>
+</body>
+</html>

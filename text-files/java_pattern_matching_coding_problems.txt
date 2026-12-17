@@ -1,0 +1,38 @@
+================================================================
+30 JAVA PATTERN MATCHING & REGEX CODING PROBLEMS
+(Includes Modern Java Pattern Matching for instanceof/switch/records & Regex)
+================================================================
+
+--- PART 1: MODERN JAVA PATTERN MATCHING (Java 16 - 21+) ---
+1. Basic Type Pattern with instanceof: Write a method that takes an Object and uses pattern matching with instanceof to return its length if it's a String, or -1 otherwise.
+2. Switch Expression with Types: Write a method using a switch expression with pattern matching to format Integer, Double, String, and Boolean types differently.
+3. Guarded Patterns (when clause): In a switch statement, match a String and categorize it as "Empty", "Short" (length < 5), or "Long" (length >= 5) using `when`.
+4. Null Handling in Switch: Write a switch expression that safely handles `null` directly inside a `case null ->` branch without throwing a NullPointerException.
+5. Record Pattern Deconstruction: Define a `record Point(int x, int y)` and use a record pattern in an `if (obj instanceof Point(int x, int y))` block to print coordinates.
+6. Nested Record Patterns: Define `record Line(Point start, Point end)` and deconstruct both points directly in a single `switch` case.
+7. Sealed Interface Exhaustiveness: Create a `sealed interface Shape permits Circle, Rectangle, Triangle` and write an exhaustive switch expression to compute area without a `default` branch.
+8. Pattern Matching with Collections: Write a method taking an Object that checks if it's a non-empty `List<?>` using guarded pattern matching and prints its first element.
+9. JSON-like Value Evaluator: Create sealed records for `JsonString`, `JsonNumber`, `JsonBoolean`, `JsonNull` and write a recursive pattern-matching evaluator.
+10. Arithmetic Expression AST: Define sealed records `Add(Expr a, Expr b)`, `Sub`, `Mul`, `Num(int v)` and evaluate the expression tree using switch record patterns.
+11. Generic Record Pattern: Define `record Box<T>(T item)` and write a switch that matches `Box<String>` vs `Box<Integer>` safely using type patterns inside the record pattern.
+12. Unnamed Variables/Patterns (_): Use `_` in a record pattern `case Point(int x, _)` when only the x-coordinate is needed (Java 21/22 feature).
+13. Combining Multiple Types in Guards: Write a switch matching `Object` that detects negative numbers across `Integer`, `Long`, and `Double` using guards.
+14. Pattern Matching in Exception Handling Helpers: Write a utility that categorizes different Exception subclasses (IOException, SQLException, IllegalArgumentException) using switch pattern matching.
+15. State Machine Transition: Model a TrafficLight state transition using sealed records and switch pattern matching.
+
+--- PART 2: REGEX PATTERN MATCHING ---
+16. Email Validation: Write a regex pattern to validate standard email addresses.
+17. Strong Password Validator: Validate a password (min 8 chars, 1 uppercase, 1 lowercase, 1 digit, 1 special char).
+18. Extract All Digits: Given a mixed alphanumeric string, extract all numeric substrings using Pattern and Matcher.
+19. IPv4 Address Validator: Write a regex to accurately validate an IPv4 address (0.0.0.0 to 255.255.255.255).
+20. Phone Number Formatter: Match various phone number formats and standardize them to `(XXX) XXX-XXXX`.
+21. Find Duplicate Words: Use regex backreferences to find consecutive duplicate words in a sentence (e.g., "the the quick brown fox").
+22. HTML Tag Stripper: Remove all HTML tags from a string, leaving only the inner text.
+23. URL Extractor: Extract all HTTP/HTTPS URLs from a block of text.
+24. CamelCase to snake_case: Use regex replacement to convert a CamelCase string into snake_case.
+25. Validate Date Format: Validate dates in the format `YYYY-MM-DD` (accounting for valid months 01-12 and days 01-31).
+26. Extract Hashtags: Extract all `#hashtags` from a social media post string.
+27. Check Valid Identifier: Validate if a given string is a valid Java variable identifier.
+28. Mask Credit Card Number: Replace all but the last 4 digits of a 16-digit credit card number with asterisks using regex.
+29. Balanced Simple Tags: Match simple matching opening and closing tags like `<b>text</b>` using backreferences.
+30. Split by Multiple Delimiters: Split a string by commas, semicolons, or whitespace, ignoring delimiters inside quotes.
