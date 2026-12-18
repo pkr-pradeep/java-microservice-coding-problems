@@ -155,8 +155,36 @@ public Product findProduct(String id) {
     return catalogClient.get(id);
 }</code></pre><p><small>Example annotation is from Resilience4j Spring integration.</small></p></div></div>
       </article>
+      <article class="pattern" id="retry">
+        <h2>9. Retry</h2><p>Repeat a failed operation when the failure may be temporary. Use a small attempt limit and backoff; only retry operations that are safe to repeat or protected by an idempotency key.</p>
+        <div class="examples"><div><h3>Java</h3><pre><code>Object fetchWithRetry() throws InterruptedException {
+    int attempts = 0;
+while (true) {
+    try {
+        return remoteClient.fetch();
+    } catch (TransientException ex) {
+        if (++attempts == 3) throw ex;
+        Thread.sleep(100L * attempts); // simple backoff
+    }
+}</code></pre><p>In production, preserve interruption and use a retry library with jitter and explicit retryable exceptions.</p></div><div><h3>Microservice use</h3><p>Retry a timed-out read or a broker publish when the error is transient. Avoid retrying validation errors, and avoid unbounded retries that can overload a struggling dependency.</p><pre><code>@Retry(name = "inventory", fallbackMethod = "fallback")
+public Stock getStock(String sku) {
+    return inventoryClient.getStock(sku);
+}</code></pre><p><small>Example annotation is from Resilience4j Spring integration.</small></p></div></div>
+      </article>
+      <article class="pattern" id="bulkhead">
+        <h2>10. Bulkhead</h2><p>Put a limit on the resources one workload can consume so it cannot exhaust capacity needed by other work.</p>
+        <div class="examples"><div><h3>Java</h3><pre><code>ExecutorService reportsPool =
+    Executors.newFixedThreadPool(4);
+
+Future&lt;Report&gt; result = reportsPool.submit(
+    () -&gt; reportClient.createReport(request));</code></pre><p>A separate, bounded executor isolates slow report calls from unrelated request work. Configure queue limits and shutdown behavior too.</p></div><div><h3>Microservice use</h3><p>Give a slow downstream integration its own concurrency limit. Requests beyond the limit should fail fast or use a defined fallback, rather than occupying every service thread.</p><pre><code>@Bulkhead(name = "reports", type = Bulkhead.Type.THREADPOOL,
+         fallbackMethod = "reportUnavailable")
+public Report createReport(Request request) {
+    return reportClient.create(request);
+}</code></pre><p><small>Example annotation is from Resilience4j Spring integration. A semaphore bulkhead limits concurrent calls without creating a separate pool.</small></p></div></div>
+      </article>
       <article class="pattern" id="saga">
-        <h2>9. Saga</h2><p>Coordinate a business transaction across services using local commits and compensating actions instead of one distributed database transaction.</p>
+        <h2>11. Saga</h2><p>Coordinate a business transaction across services using local commits and compensating actions instead of one distributed database transaction.</p>
         <div class="examples"><div><h3>Java</h3><pre><code>try {
     inventory.reserve(orderId);
     payment.charge(orderId);
@@ -169,7 +197,7 @@ public Product findProduct(String id) {
   -&gt; CONFIRMED</code></pre></div></div>
       </article>
       <article class="pattern" id="repository">
-        <h2>10. Repository</h2><p>Keep persistence operations behind a domain-facing interface so business logic is not tied to database access details.</p>
+        <h2>12. Repository</h2><p>Keep persistence operations behind a domain-facing interface so business logic is not tied to database access details.</p>
         <div class="examples"><div><h3>Java</h3><pre><code>interface OrderRepository {
     Optional&lt;Order&gt; findById(String id);
     void save(Order order);
