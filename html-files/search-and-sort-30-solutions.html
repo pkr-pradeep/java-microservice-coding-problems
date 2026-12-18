@@ -12,7 +12,11 @@
     .note,.problem { background:var(--panel); border:1px solid var(--border); border-radius:8px; margin:1rem 0; padding:1rem 1.25rem; }
     .toc { columns:2; } .toc li { margin:.25rem 0; } .problem h2 { color:var(--accent); font-size:1.2rem; }
     pre { max-width:100%; overflow-x:auto; background:var(--code); color:#eef2ff; border-radius:6px; padding:1rem; margin:.5rem 0; }
-    code { font-family:Consolas,"Courier New",monospace; font-size:.9rem; } footer { color:var(--muted); }
+    code { font-family:Consolas,"Courier New",monospace; font-size:.9rem; }
+    .learning-notes { margin: 14px 0 18px; padding: 14px 16px; border-left: 3px solid var(--accent); border-radius: 6px; background: #f7f8fa; }
+    .learning-notes h3 { margin: 0 0 5px; font-size: .98rem; }
+    .learning-notes p { margin: 5px 0; }
+    .sample-io { margin: 8px 0 0; padding: 12px; border: 1px solid var(--border); border-radius: 7px; background: #f1f3f6; color: var(--text); overflow-x: auto; font: .9rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; } footer { color:var(--muted); }
   </style>
 </head>
 <body>
@@ -25,7 +29,8 @@
       <li><a href="#p1">Find Peak Element</a></li><li><a href="#p2">Local Minimum</a></li><li><a href="#p3">Successor in Rotated Array</a></li><li><a href="#p4">Bitonic Peak with Duplicates</a></li><li><a href="#p5">K-th of Two Sorted Arrays</a></li><li><a href="#p6">Ship Packages</a></li><li><a href="#p7">Split Array Largest Sum</a></li><li><a href="#p8">Search Mountain Array</a></li><li><a href="#p9">Matrix Median</a></li><li><a href="#p10">K-th Missing Positive</a></li><li><a href="#p11">First and Last Position</a></li><li><a href="#p12">Single Element</a></li><li><a href="#p13">Rotated Minimum with Duplicates</a></li><li><a href="#p14">Search Strictly Sorted Matrix</a></li><li><a href="#p15">Search Row/Column Sorted Matrix</a></li><li><a href="#p16">Magnetic Force</a></li><li><a href="#p17">Koko Bananas</a></li><li><a href="#p18">Integer Square Root</a></li><li><a href="#p19">K Closest Elements</a></li><li><a href="#p20">Unknown-Size Array Search</a></li><li><a href="#p21">Sort by Frequency</a></li><li><a href="#p22">K-Sorted Array</a></li><li><a href="#p23">Count Inversions</a></li><li><a href="#p24">Largest Concatenated Number</a></li><li><a href="#p25">Minimum Platforms</a></li><li><a href="#p26">Sort Colors</a></li><li><a href="#p27">Wiggle Sort II</a></li><li><a href="#p28">Top K Frequent Words</a></li><li><a href="#p29">H-Index</a></li><li><a href="#p30">Merge Intervals</a></li>
     </ol></nav>
 
-    <article class="problem" id="p1"><h2>1. Find Peak Element</h2><p>Follow the rising slope; the boundary sentinel guarantees a peak.</p><p class="complexity">Time O(log n), space O(1)</p><pre><code>int findPeakElement(int[] a) {
+    <article class="problem" id="p1"><h2>1. Find Peak Element</h2><p>Follow the rising slope; the boundary sentinel guarantees a peak.</p><p class="complexity">Time O(log n), space O(1)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Find an index whose value is greater than the values beside it; either end may count as having a negative-infinity neighbor.</p><h3>Key term, in simple words</h3><p>A peak element is larger than the value immediately before and after it. The problem treats values beyond either end as negative infinity, so an endpoint can also be a peak.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[1,2,1,3,5,6,4]
+Output: peak index 5 (value 6)</code></pre></section><pre><code>int findPeakElement(int[] a) {
     int lo = 0, hi = a.length - 1;
     while (lo &lt; hi) {
         int mid = lo + (hi - lo) / 2;
@@ -34,7 +39,8 @@
     }
     return lo;
 }</code></pre></article>
-    <article class="problem" id="p2"><h2>2. Local Minimum</h2><p>With adjacent values unequal and virtual +infinity endpoints, a descending step points toward a local minimum.</p><p class="complexity">Time O(log n), space O(1)</p><pre><code>int localMinimum(int[] a) {
+    <article class="problem" id="p2"><h2>2. Local Minimum</h2><p>With adjacent values unequal and virtual +infinity endpoints, a descending step points toward a local minimum.</p><p class="complexity">Time O(log n), space O(1)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Find an index whose value is smaller than both neighbors, treating positions beyond the array as positive infinity.</p><h3>Key term, in simple words</h3><p>A local minimum is smaller than both neighboring values. Here the virtual values outside the array are positive infinity, and adjacent array values are guaranteed different.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[9,4,7,2,8]
+Output: local minimum index 1 (value 4)</code></pre></section><pre><code>int localMinimum(int[] a) {
     if (a.length == 0) return -1;
     int lo = 0, hi = a.length - 1;
     while (lo &lt; hi) {
@@ -44,7 +50,8 @@
     }
     return lo;
 }</code></pre></article>
-    <article class="problem" id="p3"><h2>3. First Element Greater Than Target in Rotated Sorted Array</h2><p>Find the rotation pivot, then lower-bound the target's successor in both sorted runs.</p><p class="complexity">Time O(log n), space O(1)</p><pre><code>int firstGreaterRotated(int[] a, int target) {
+    <article class="problem" id="p3"><h2>3. First Element Greater Than Target in Rotated Sorted Array</h2><p>Find the rotation pivot, then lower-bound the target's successor in both sorted runs.</p><p class="complexity">Time O(log n), space O(1)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>In a rotated sorted array, return the index of the smallest value that is still greater than the target.</p><h3>Key term, in simple words</h3><p>A rotated sorted array is a sorted array cut at a pivot and joined in the opposite order. An upper bound finds the first value strictly greater than a target.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[4,5,6,7,0,1,2], target=5
+Output: index 2 (value 6)</code></pre></section><pre><code>int firstGreaterRotated(int[] a, int target) {
     int n = a.length;
     if (n == 0) return -1;
     int lo = 0, hi = n - 1;
@@ -72,7 +79,8 @@ int upperBound(int[] a, int lo, int hi, int x) {
     }
     return start;
 }</code></pre></article>
-    <article class="problem" id="p4"><h2>4. Peak Index in a Bitonic Array with Duplicates</h2><p>Binary search on a rising/falling slope; equal neighbors shrink the uncertain plateau range. Duplicates can force linear worst-case work.</p><p class="complexity">Average O(log n), worst O(n), space O(1)</p><pre><code>int bitonicPeak(int[] a) {
+    <article class="problem" id="p4"><h2>4. Peak Index in a Bitonic Array with Duplicates</h2><p>Binary search on a rising/falling slope; equal neighbors shrink the uncertain plateau range. Duplicates can force linear worst-case work.</p><p class="complexity">Average O(log n), worst O(n), space O(1)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Find any occurrence of the maximum value in an array that rises then falls and may contain equal-value plateaus.</p><h3>Key term, in simple words</h3><p>A bitonic array rises to a maximum and then falls. A plateau is a run of equal adjacent values; it can make peak search require linear time in the worst case.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[1,3,3,5,5,2,1]
+Output: a peak index 3 or 4 (value 5)</code></pre></section><pre><code>int bitonicPeak(int[] a) {
     int lo = 0, hi = a.length - 1;
     while (lo &lt; hi) {
         int mid = lo + (hi - lo) / 2;
@@ -86,7 +94,8 @@ int upperBound(int[] a, int lo, int hi, int x) {
     }
     return lo;
 }</code></pre></article>
-    <article class="problem" id="p5"><h2>5. K-th Smallest Element in Two Sorted Arrays</h2><p>Partition the shorter array so exactly k elements lie on the left. The largest left value is the answer.</p><p class="complexity">Time O(log(min(m,n))), space O(1)</p><pre><code>int kthSmallest(int[] a, int[] b, int k) {
+    <article class="problem" id="p5"><h2>5. K-th Smallest Element in Two Sorted Arrays</h2><p>Partition the shorter array so exactly k elements lie on the left. The largest left value is the answer.</p><p class="complexity">Time O(log(min(m,n))), space O(1)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Find the value at position k in the combined sorted order of two arrays without merging them.</p><h3>Key term, in simple words</h3><p>The k-th smallest value is the value at 1-based position k after combining both arrays in sorted order. A partition divides the arrays into left and right sides without merging them.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums1=[1,3,8], nums2=[2,6,10,12], k=5
+Output: 8</code></pre></section><pre><code>int kthSmallest(int[] a, int[] b, int k) {
     if (a.length &gt; b.length) return kthSmallest(b, a, k);
     int m = a.length, n = b.length;
     if (k &lt; 1 || k &gt; m + n) throw new IllegalArgumentException();
@@ -102,7 +111,8 @@ int upperBound(int[] a, int lo, int hi, int x) {
     }
     throw new IllegalArgumentException("Arrays must be sorted");
 }</code></pre></article>
-    <article class="problem" id="p6"><h2>6. Minimum Capacity to Ship Within D Days</h2><p>Binary search capacity; greedily count how many days that capacity needs.</p><p class="complexity">Time O(n log(sum(weights))), space O(1)</p><pre><code>int shipWithinDays(int[] w, int days) {
+    <article class="problem" id="p6"><h2>6. Minimum Capacity to Ship Within D Days</h2><p>Binary search capacity; greedily count how many days that capacity needs.</p><p class="complexity">Time O(n log(sum(weights))), space O(1)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Find the smallest ship capacity that can deliver the packages in order within the allowed number of days.</p><h3>Key term, in simple words</h3><p>Capacity is the maximum total weight the ship can carry in one day. Feasibility means all packages can be shipped in the allowed number of days.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: weights=[1,2,3,4,5,6,7,8,9,10], days=5
+Output: capacity 15</code></pre></section><pre><code>int shipWithinDays(int[] w, int days) {
     int lo = 0, hi = 0;
     for (int x : w) { lo = Math.max(lo, x); hi += x; }
     while (lo &lt; hi) {
@@ -115,7 +125,8 @@ int upperBound(int[] a, int lo, int hi, int x) {
     }
     return lo;
 }</code></pre></article>
-    <article class="problem" id="p7"><h2>7. Split Array Largest Sum</h2><p>For non-negative numbers, feasibility is monotonic in the maximum allowed piece sum.</p><p class="complexity">Time O(n log(sum(nums))), space O(1)</p><pre><code>long splitArrayLargestSum(int[] a, int k) {
+    <article class="problem" id="p7"><h2>7. Split Array Largest Sum</h2><p>For non-negative numbers, feasibility is monotonic in the maximum allowed piece sum.</p><p class="complexity">Time O(n log(sum(nums))), space O(1)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Split the array into k contiguous non-empty pieces while making the largest piece sum as small as possible.</p><h3>Key term, in simple words</h3><p>A contiguous subarray uses neighboring elements with no gaps. The objective is to make the largest piece sum as small as possible.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[7,2,5,10,8], k=2
+Output: largest part sum 18</code></pre></section><pre><code>long splitArrayLargestSum(int[] a, int k) {
     long lo = 0, hi = 0;
     for (int x : a) { lo = Math.max(lo, x); hi += x; }
     while (lo &lt; hi) {
@@ -129,7 +140,8 @@ int upperBound(int[] a, int lo, int hi, int x) {
     }
     return lo;
 }</code></pre></article>
-    <article class="problem" id="p8"><h2>8. Search in a Mountain Array</h2><p>Find the peak, binary-search the increasing side, then the decreasing side.</p><p class="complexity">Time O(log n), space O(1)</p><pre><code>int findInMountainArray(int[] a, int target) {
+    <article class="problem" id="p8"><h2>8. Search in a Mountain Array</h2><p>Find the peak, binary-search the increasing side, then the decreasing side.</p><p class="complexity">Time O(log n), space O(1)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Find the target in a mountain-shaped array and return its smallest matching index.</p><h3>Key term, in simple words</h3><p>A mountain array strictly increases to one peak and strictly decreases afterward. Searching each monotonic side allows binary search.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: arr=[0,2,5,3,1], target=2
+Output: index 1</code></pre></section><pre><code>int findInMountainArray(int[] a, int target) {
     int lo = 0, hi = a.length - 1;
     while (lo &lt; hi) {
         int mid = lo + (hi - lo) / 2;
@@ -147,7 +159,8 @@ int binarySearch(int[] a, int x, int lo, int hi, boolean ascending) {
     }
     return -1;
 }</code></pre></article>
-    <article class="problem" id="p9"><h2>9. Median in a Row-Wise Sorted Matrix</h2><p>Binary-search values; count elements less than or equal to mid using an upper bound in each row.</p><p class="complexity">Time O(log(max-min) · m log n), space O(1)</p><pre><code>int matrixMedian(int[][] a) {
+    <article class="problem" id="p9"><h2>9. Median in a Row-Wise Sorted Matrix</h2><p>Binary-search values; count elements less than or equal to mid using an upper bound in each row.</p><p class="complexity">Time O(log(max-min) · m log n), space O(1)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Find the middle value of all entries in a matrix whose individual rows are sorted.</p><h3>Key term, in simple words</h3><p>A row-wise sorted matrix has sorted values within each row, but rows may overlap in value range. Its median is the middle value in the full sorted collection.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: matrix=[[1,3,5],[2,6,9],[3,6,9]]
+Output: median 5</code></pre></section><pre><code>int matrixMedian(int[][] a) {
     int lo = Integer.MAX_VALUE, hi = Integer.MIN_VALUE, cols = a[0].length;
     for (int[] row : a) { lo = Math.min(lo, row[0]); hi = Math.max(hi, row[cols - 1]); }
     int need = (a.length * cols + 1) / 2;
@@ -158,7 +171,8 @@ int binarySearch(int[] a, int x, int lo, int hi, boolean ascending) {
     }
     return lo;
 }</code></pre></article>
-    <article class="problem" id="p10"><h2>10. K-th Missing Positive Integer</h2><p>At index i, the number of missing positives before arr[i] is arr[i] - i - 1.</p><p class="complexity">Time O(log n), space O(1)</p><pre><code>int findKthPositive(int[] a, int k) {
+    <article class="problem" id="p10"><h2>10. K-th Missing Positive Integer</h2><p>At index i, the number of missing positives before arr[i] is arr[i] - i - 1.</p><p class="complexity">Time O(log n), space O(1)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Return the k-th positive integer that does not appear in the increasing input array.</p><h3>Key term, in simple words</h3><p>A missing positive is a positive integer absent from the array. At index i, a[i]-i-1 counts the missing positives before a[i].</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: arr=[2,3,4,7,11], k=5
+Output: 9</code></pre></section><pre><code>int findKthPositive(int[] a, int k) {
     int lo = 0, hi = a.length;
     while (lo &lt; hi) {
         int mid = lo + (hi - lo) / 2;
@@ -166,7 +180,8 @@ int binarySearch(int[] a, int x, int lo, int hi, boolean ascending) {
     }
     return lo + k;
 }</code></pre></article>
-    <article class="problem" id="p11"><h2>11. First and Last Position</h2><p>Use lower bound for the first occurrence and upper bound minus one for the last.</p><p class="complexity">Time O(log n), space O(1)</p><pre><code>int[] searchRange(int[] a, int target) {
+    <article class="problem" id="p11"><h2>11. First and Last Position</h2><p>Use lower bound for the first occurrence and upper bound minus one for the last.</p><p class="complexity">Time O(log n), space O(1)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Return the starting and ending indices of the target in a sorted array, or [-1,-1] when absent.</p><h3>Key term, in simple words</h3><p>First and last positions are the leftmost and rightmost occurrences of the target. Lower and upper bounds locate the edges of its equal-value range.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[5,7,7,8,8,10], target=8
+Output: [3,4]</code></pre></section><pre><code>int[] searchRange(int[] a, int target) {
     int first = lowerBound(a, target);
     if (first == a.length || a[first] != target) return new int[]{-1, -1};
     return new int[]{first, upperBound(a, target) - 1};
@@ -181,7 +196,8 @@ int upperBound(int[] a, int x) {
     while (l &lt; r) { int m = l + (r - l) / 2; if (a[m] &lt;= x) l = m + 1; else r = m; }
     return l;
 }</code></pre></article>
-    <article class="problem" id="p12"><h2>12. Single Element in a Sorted Array</h2><p>Align mid to the start of a pair; the unique element changes pair alignment.</p><p class="complexity">Time O(log n), space O(1)</p><pre><code>int singleNonDuplicate(int[] a) {
+    <article class="problem" id="p12"><h2>12. Single Element in a Sorted Array</h2><p>Align mid to the start of a pair; the unique element changes pair alignment.</p><p class="complexity">Time O(log n), space O(1)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Find the only value that appears once when every other value appears exactly twice.</p><h3>Key term, in simple words</h3><p>The single element is the only value occurring once; every other value occurs exactly twice. Pair positions change alignment after that value.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[1,1,2,3,3,4,4,8,8]
+Output: 2</code></pre></section><pre><code>int singleNonDuplicate(int[] a) {
     int lo = 0, hi = a.length - 1;
     while (lo &lt; hi) {
         int mid = lo + (hi - lo) / 2;
@@ -190,7 +206,8 @@ int upperBound(int[] a, int x) {
     }
     return a[lo];
 }</code></pre></article>
-    <article class="problem" id="p13"><h2>13. Find Minimum in Rotated Sorted Array II</h2><p>Compare with the right end; equal values only let us safely discard one element.</p><p class="complexity">Average O(log n), worst O(n), space O(1)</p><pre><code>int findMinWithDuplicates(int[] a) {
+    <article class="problem" id="p13"><h2>13. Find Minimum in Rotated Sorted Array II</h2><p>Compare with the right end; equal values only let us safely discard one element.</p><p class="complexity">Average O(log n), worst O(n), space O(1)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Find the smallest value in a rotated sorted array that can contain duplicates.</p><h3>Key term, in simple words</h3><p>A rotated array has a sorted section split by a pivot. Duplicates can hide the pivot, so the worst case may require checking every element.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[2,2,2,0,1]
+Output: minimum 0</code></pre></section><pre><code>int findMinWithDuplicates(int[] a) {
     int lo = 0, hi = a.length - 1;
     while (lo &lt; hi) {
         int mid = lo + (hi - lo) / 2;
@@ -200,7 +217,8 @@ int upperBound(int[] a, int x) {
     }
     return a[lo];
 }</code></pre></article>
-    <article class="problem" id="p14"><h2>14. Search a Strictly Sorted 2D Matrix</h2><p>Treat the matrix as one sorted array and map each virtual index to row and column.</p><p class="complexity">Time O(log(mn)), space O(1)</p><pre><code>boolean searchMatrix(int[][] a, int target) {
+    <article class="problem" id="p14"><h2>14. Search a Strictly Sorted 2D Matrix</h2><p>Treat the matrix as one sorted array and map each virtual index to row and column.</p><p class="complexity">Time O(log(mn)), space O(1)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Find whether the target occurs in a matrix whose rows form one globally sorted sequence.</p><h3>Key term, in simple words</h3><p>The matrix can be viewed as one sorted sequence because each row starts after the previous row ends. A virtual index maps to row and column.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: matrix=[[1,3,5,7],[10,11,16,20]], target=16
+Output: true</code></pre></section><pre><code>boolean searchMatrix(int[][] a, int target) {
     int rows = a.length, cols = a[0].length, lo = 0, hi = rows * cols - 1;
     while (lo &lt;= hi) {
         int mid = lo + (hi - lo) / 2;
@@ -210,7 +228,8 @@ int upperBound(int[] a, int x) {
     }
     return false;
 }</code></pre></article>
-    <article class="problem" id="p15"><h2>15. Search a Row-and-Column Sorted Matrix</h2><p>Start at top right: each comparison eliminates one row or one column.</p><p class="complexity">Time O(m+n), space O(1)</p><pre><code>boolean searchSortedMatrix(int[][] a, int target) {
+    <article class="problem" id="p15"><h2>15. Search a Row-and-Column Sorted Matrix</h2><p>Start at top right: each comparison eliminates one row or one column.</p><p class="complexity">Time O(m+n), space O(1)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Find whether the target occurs in a matrix with each row and each column sorted.</p><h3>Key term, in simple words</h3><p>Row-and-column sorted means values increase left-to-right and top-to-bottom. Starting at a corner lets each comparison eliminate one complete row or column.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: matrix=[[1,4,7],[2,5,8],[3,6,9]], target=5
+Output: true</code></pre></section><pre><code>boolean searchSortedMatrix(int[][] a, int target) {
     int r = 0, c = a[0].length - 1;
     while (r &lt; a.length &amp;&amp; c &gt;= 0) {
         if (a[r][c] == target) return true;
@@ -218,7 +237,8 @@ int upperBound(int[] a, int x) {
     }
     return false;
 }</code></pre></article>
-    <article class="problem" id="p16"><h2>16. Aggressive Cows / Magnetic Force</h2><p>Sort positions, then greedily place balls to check a candidate minimum distance.</p><p class="complexity">Time O(n log n + n log(max-min)), space depends on sort</p><pre><code>int maxMinDistance(int[] positions, int k) {
+    <article class="problem" id="p16"><h2>16. Aggressive Cows / Magnetic Force</h2><p>Sort positions, then greedily place balls to check a candidate minimum distance.</p><p class="complexity">Time O(n log n + n log(max-min)), space depends on sort</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Place k balls in baskets so the smallest distance between any two placed balls is as large as possible.</p><h3>Key term, in simple words</h3><p>Magnetic force here means the distance between the closest pair of placed balls. The goal is to maximize that minimum distance.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: position=[1,2,3,4,7], balls=3
+Output: maximum minimum distance 3</code></pre></section><pre><code>int maxMinDistance(int[] positions, int k) {
     Arrays.sort(positions);
     int lo = 1, hi = positions[positions.length - 1] - positions[0], answer = 0;
     while (lo &lt;= hi) {
@@ -229,7 +249,8 @@ int upperBound(int[] a, int x) {
     }
     return answer;
 }</code></pre><p>Requires <code>import java.util.Arrays;</code>.</p></article>
-    <article class="problem" id="p17"><h2>17. Koko Eating Bananas</h2><p>For a speed, sum the rounded-up hours for each pile; binary-search the smallest feasible speed.</p><p class="complexity">Time O(n log(max pile)), space O(1)</p><pre><code>int minEatingSpeed(int[] piles, int h) {
+    <article class="problem" id="p17"><h2>17. Koko Eating Bananas</h2><p>For a speed, sum the rounded-up hours for each pile; binary-search the smallest feasible speed.</p><p class="complexity">Time O(n log(max pile)), space O(1)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Find the slowest whole-number banana-eating speed that finishes every pile within h hours.</p><h3>Key term, in simple words</h3><p>Eating speed is bananas per hour, with at most one pile worked on in an hour. Each pile takes the rounded-up number of hours.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: piles=[3,6,7,11], hours=8
+Output: speed 4</code></pre></section><pre><code>int minEatingSpeed(int[] piles, int h) {
     int lo = 1, hi = 0;
     for (int p : piles) hi = Math.max(hi, p);
     while (lo &lt; hi) {
@@ -240,7 +261,8 @@ int upperBound(int[] a, int x) {
     }
     return lo;
 }</code></pre></article>
-    <article class="problem" id="p18"><h2>18. Integer Square Root</h2><p>Binary-search the largest integer whose square does not exceed x, using long multiplication.</p><p class="complexity">Time O(log x), space O(1)</p><pre><code>int mySqrt(int x) {
+    <article class="problem" id="p18"><h2>18. Integer Square Root</h2><p>Binary-search the largest integer whose square does not exceed x, using long multiplication.</p><p class="complexity">Time O(log x), space O(1)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Compute the greatest integer whose square is no larger than x, without a built-in square-root function.</p><h3>Key term, in simple words</h3><p>Floor square root is the greatest integer r for which r*r is no larger than x. Using a wider integer type prevents multiplication overflow.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: x=8
+Output: floor square root 2</code></pre></section><pre><code>int mySqrt(int x) {
     int lo = 0, hi = Math.min(x, 46340), answer = 0;
     while (lo &lt;= hi) {
         int mid = lo + (hi - lo) / 2;
@@ -249,7 +271,8 @@ int upperBound(int[] a, int x) {
     }
     return answer;
 }</code></pre></article>
-    <article class="problem" id="p19"><h2>19. Find K Closest Elements</h2><p>Binary-search the left edge of a length-k window. Ties favor the smaller values.</p><p class="complexity">Time O(log(n-k)+k), space O(k)</p><pre><code>List&lt;Integer&gt; findClosestElements(int[] a, int k, int x) {
+    <article class="problem" id="p19"><h2>19. Find K Closest Elements</h2><p>Binary-search the left edge of a length-k window. Ties favor the smaller values.</p><p class="complexity">Time O(log(n-k)+k), space O(k)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Return k values closest to x from the sorted array, ordered from smallest to largest.</p><h3>Key term, in simple words</h3><p>Closest elements minimize absolute distance from x; ties go to the smaller values. In a sorted array, the answer is a contiguous window.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: arr=[1,2,3,4,5], k=4, x=3
+Output: [1,2,3,4]</code></pre></section><pre><code>List&lt;Integer&gt; findClosestElements(int[] a, int k, int x) {
     int lo = 0, hi = a.length - k;
     while (lo &lt; hi) {
         int mid = lo + (hi - lo) / 2;
@@ -260,7 +283,8 @@ int upperBound(int[] a, int x) {
     for (int i = lo; i &lt; lo + k; i++) result.add(a[i]);
     return result;
 }</code></pre><p>Requires <code>java.util.ArrayList</code> and <code>java.util.List</code>.</p></article>
-    <article class="problem" id="p20"><h2>20. Search in an Infinite (Unknown-Size) Sorted Array</h2><p>Expand the search interval exponentially, then binary-search it. The accessor returns <code>Integer.MAX_VALUE</code> out of bounds.</p><p class="complexity">Time O(log T), space O(1)</p><pre><code>interface ArrayReader { int get(int index); }
+    <article class="problem" id="p20"><h2>20. Search in an Infinite (Unknown-Size) Sorted Array</h2><p>Expand the search interval exponentially, then binary-search it. The accessor returns <code>Integer.MAX_VALUE</code> out of bounds.</p><p class="complexity">Time O(log T), space O(1)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Find a target through indexed reads when the array length is unknown and out-of-range reads return a sentinel.</p><h3>Key term, in simple words</h3><p>An unknown-size array exposes indexed reads but not its length. Exponential search expands a range until it can contain the target.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: get(index) reads [1,3,5,7,9,...], target=7
+Output: index 3</code></pre></section><pre><code>interface ArrayReader { int get(int index); }
 int searchUnknownSize(ArrayReader reader, int target) {
     int lo = 0, hi = 1;
     while (reader.get(hi) &lt; target) {
@@ -275,7 +299,8 @@ int searchUnknownSize(ArrayReader reader, int target) {
     }
     return -1;
 }</code></pre></article>
-    <article class="problem" id="p21"><h2>21. Sort by Relative Frequency, Then Descending Value</h2><p>Count first, then sort by ascending frequency and descending number.</p><p class="complexity">Time O(n log n), space O(n)</p><pre><code>int[] frequencySort(int[] a) {
+    <article class="problem" id="p21"><h2>21. Sort by Relative Frequency, Then Descending Value</h2><p>Count first, then sort by ascending frequency and descending number.</p><p class="complexity">Time O(n log n), space O(n)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Reorder values by increasing occurrence count, breaking ties by putting larger values first.</p><h3>Key term, in simple words</h3><p>Frequency is the number of times a value appears. Sort by lower frequency first, then by larger value when frequencies tie.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[2,3,1,3,2]
+Output: [1,3,3,2,2]</code></pre></section><pre><code>int[] frequencySort(int[] a) {
     Map&lt;Integer, Integer&gt; count = new HashMap&lt;&gt;();
     for (int x : a) count.put(x, count.getOrDefault(x, 0) + 1);
     Integer[] boxed = new Integer[a.length];
@@ -287,7 +312,8 @@ int searchUnknownSize(ArrayReader reader, int target) {
     for (int i = 0; i &lt; a.length; i++) a[i] = boxed[i];
     return a;
 }</code></pre><p>Requires <code>java.util.*</code>.</p></article>
-    <article class="problem" id="p22"><h2>22. Sort a K-Sorted Array</h2><p>A min-heap of at most k+1 values emits the next sorted element.</p><p class="complexity">Time O(n log k), space O(k)</p><pre><code>int[] sortKSorted(int[] a, int k) {
+    <article class="problem" id="p22"><h2>22. Sort a K-Sorted Array</h2><p>A min-heap of at most k+1 values emits the next sorted element.</p><p class="complexity">Time O(n log k), space O(k)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Return a fully sorted array when each value is at most k positions away from its sorted position.</p><h3>Key term, in simple words</h3><p>A k-sorted array has each value at most k positions from its final sorted position. A min-heap selects the next output among nearby values.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[6,5,3,2,8,10,9], k=3
+Output: [2,3,5,6,8,9,10]</code></pre></section><pre><code>int[] sortKSorted(int[] a, int k) {
     PriorityQueue&lt;Integer&gt; heap = new PriorityQueue&lt;&gt;();
     int out = 0;
     for (int x : a) {
@@ -297,7 +323,8 @@ int searchUnknownSize(ArrayReader reader, int target) {
     while (!heap.isEmpty()) a[out++] = heap.poll();
     return a;
 }</code></pre><p>Requires <code>java.util.PriorityQueue</code>.</p></article>
-    <article class="problem" id="p23"><h2>23. Count Inversions</h2><p>During merge, each right-side value smaller than the current left value forms inversions with all remaining left values.</p><p class="complexity">Time O(n log n), space O(n)</p><pre><code>long countInversions(int[] a) { return mergeCount(a, new int[a.length], 0, a.length); }
+    <article class="problem" id="p23"><h2>23. Count Inversions</h2><p>During merge, each right-side value smaller than the current left value forms inversions with all remaining left values.</p><p class="complexity">Time O(n log n), space O(n)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Count pairs where an earlier array value is greater than a later one.</p><h3>Key term, in simple words</h3><p>An inversion is a pair of positions i&lt;j where the earlier value is larger. Merge sort counts these pairs while combining sorted halves.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[2,4,1,3,5]
+Output: 3 inversions</code></pre></section><pre><code>long countInversions(int[] a) { return mergeCount(a, new int[a.length], 0, a.length); }
 long mergeCount(int[] a, int[] tmp, int lo, int hi) {
     if (hi - lo &lt;= 1) return 0;
     int mid = lo + (hi - lo) / 2;
@@ -312,7 +339,8 @@ long mergeCount(int[] a, int[] tmp, int lo, int hi) {
     System.arraycopy(tmp, lo, a, lo, hi - lo);
     return count;
 }</code></pre></article>
-    <article class="problem" id="p24"><h2>24. Largest Number Formed by Concatenation</h2><p>Order x before y when concatenating xy gives a larger string than yx.</p><p class="complexity">Time O(n log n · L), space O(nL)</p><pre><code>String largestNumber(int[] nums) {
+    <article class="problem" id="p24"><h2>24. Largest Number Formed by Concatenation</h2><p>Order x before y when concatenating xy gives a larger string than yx.</p><p class="complexity">Time O(n log n · L), space O(nL)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Reorder non-negative integers as strings to create the largest possible concatenated number.</p><h3>Key term, in simple words</h3><p>Concatenation means joining number strings without separators. Compare xy with yx to decide which ordering produces the larger number.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[3,30,34,5,9]
+Output: "9534330"</code></pre></section><pre><code>String largestNumber(int[] nums) {
     String[] values = new String[nums.length];
     for (int i = 0; i &lt; nums.length; i++) values[i] = String.valueOf(nums[i]);
     Arrays.sort(values, (x, y) -&gt; (y + x).compareTo(x + y));
@@ -321,7 +349,8 @@ long mergeCount(int[] a, int[] tmp, int lo, int hi) {
     for (String value : values) result.append(value);
     return result.toString();
 }</code></pre></article>
-    <article class="problem" id="p25"><h2>25. Minimum Platforms (Half-Open Intervals)</h2><p>For [arrival, departure), process departures before arrivals at equal times. This lets a platform be reused immediately.</p><p class="complexity">Time O(n log n), space O(n)</p><pre><code>int minPlatforms(int[] arrival, int[] departure) {
+    <article class="problem" id="p25"><h2>25. Minimum Platforms (Half-Open Intervals)</h2><p>For [arrival, departure), process departures before arrivals at equal times. This lets a platform be reused immediately.</p><p class="complexity">Time O(n log n), space O(n)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Find how many platforms are needed when trains occupy half-open arrival-to-departure intervals.</p><h3>Key term, in simple words</h3><p>A half-open interval [a,b) includes its start and excludes its end. Therefore a train departing at the same time another arrives can reuse its platform.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: arrivals=[900,940,950,1100,1500,1800], departures=[910,1200,1120,1130,1900,2000]
+Output: 3 platforms</code></pre></section><pre><code>int minPlatforms(int[] arrival, int[] departure) {
     int n = arrival.length;
     int[] a = arrival.clone(), d = departure.clone();
     Arrays.sort(a); Arrays.sort(d);
@@ -332,7 +361,8 @@ long mergeCount(int[] a, int[] tmp, int lo, int hi) {
     }
     return best;
 }</code></pre></article>
-    <article class="problem" id="p26"><h2>26. Sort Colors (Dutch National Flag)</h2><p>Maintain regions for 0s, 1s, and unknown values; swap 2s toward the end.</p><p class="complexity">Time O(n), space O(1)</p><pre><code>void sortColors(int[] a) {
+    <article class="problem" id="p26"><h2>26. Sort Colors (Dutch National Flag)</h2><p>Maintain regions for 0s, 1s, and unknown values; swap 2s toward the end.</p><p class="complexity">Time O(n), space O(1)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Sort an array containing only 0, 1, and 2 in one pass without a library sort.</p><h3>Key term, in simple words</h3><p>The Dutch National Flag method keeps three regions for 0, 1, and 2 while scanning once. It sorts in place using constant extra memory.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[2,0,2,1,1,0]
+Output: [0,0,1,1,2,2]</code></pre></section><pre><code>void sortColors(int[] a) {
     int low = 0, mid = 0, high = a.length - 1;
     while (mid &lt;= high) {
         if (a[mid] == 0) swap(a, low++, mid++);
@@ -341,14 +371,16 @@ long mergeCount(int[] a, int[] tmp, int lo, int hi) {
     }
 }
 void swap(int[] a, int i, int j) { int t = a[i]; a[i] = a[j]; a[j] = t; }</code></pre></article>
-    <article class="problem" id="p27"><h2>27. Wiggle Sort II</h2><p>Sort, then interleave the lower half in reverse with the upper half in reverse to create strict peaks and valleys when a valid answer exists.</p><p class="complexity">Time O(n log n), space O(n)</p><pre><code>void wiggleSort(int[] a) {
+    <article class="problem" id="p27"><h2>27. Wiggle Sort II</h2><p>Sort, then interleave the lower half in reverse with the upper half in reverse to create strict peaks and valleys when a valid answer exists.</p><p class="complexity">Time O(n log n), space O(n)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Reorder values into a strict low-high-low-high wiggle sequence; a valid arrangement is guaranteed.</p><h3>Key term, in simple words</h3><p>Wiggle order alternates low and high values: a[0]&lt;a[1]&gt;a[2]&lt;a[3]. The prompt guarantees that a valid strict ordering exists.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: nums=[1,5,1,1,6,4]
+Output: one valid wiggle order [1,6,1,5,1,4]</code></pre></section><pre><code>void wiggleSort(int[] a) {
     int[] sorted = a.clone();
     Arrays.sort(sorted);
     int n = a.length, left = (n + 1) / 2 - 1, right = n - 1;
     for (int i = 0; i &lt; n; i++)
         a[i] = (i % 2 == 0) ? sorted[left--] : sorted[right--];
 }</code></pre></article>
-    <article class="problem" id="p28"><h2>28. Top K Frequent Words</h2><p>Keep a heap of k words; its head is the least desirable retained word (lower frequency, then lexicographically larger).</p><p class="complexity">Time O(n log k), space O(u+k), u distinct words</p><pre><code>List&lt;String&gt; topKFrequent(String[] words, int k) {
+    <article class="problem" id="p28"><h2>28. Top K Frequent Words</h2><p>Keep a heap of k words; its head is the least desirable retained word (lower frequency, then lexicographically larger).</p><p class="complexity">Time O(n log k), space O(u+k), u distinct words</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Return the k most frequent words, resolving equal frequencies alphabetically.</p><h3>Key term, in simple words</h3><p>Top k frequent words are selected by count; equal counts are ordered alphabetically. A heap can retain only the best k candidates.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: words=[i,love,leetcode,i,love,coding], k=2
+Output: [i,love]</code></pre></section><pre><code>List&lt;String&gt; topKFrequent(String[] words, int k) {
     Map&lt;String, Integer&gt; freq = new HashMap&lt;&gt;();
     for (String w : words) freq.put(w, freq.getOrDefault(w, 0) + 1);
     PriorityQueue&lt;String&gt; heap = new PriorityQueue&lt;&gt;((a, b) -&gt; {
@@ -364,7 +396,8 @@ void swap(int[] a, int i, int j) { int t = a[i]; a[i] = a[j]; a[j] = t; }</code>
     Collections.reverse(out);
     return out;
 }</code></pre></article>
-    <article class="problem" id="p29"><h2>29. H-Index</h2><p>Sort citations descending; the largest rank whose citation count reaches that rank is the h-index.</p><p class="complexity">Time O(n log n), space O(n)</p><pre><code>int hIndex(int[] citations) {
+    <article class="problem" id="p29"><h2>29. H-Index</h2><p>Sort citations descending; the largest rank whose citation count reaches that rank is the h-index.</p><p class="complexity">Time O(n log n), space O(n)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Compute the maximum h such that at least h papers have h or more citations.</p><h3>Key term, in simple words</h3><p>The h-index is the largest h for which at least h papers each have h or more citations. Sort counts papers in descending citation order.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: citations=[3,0,6,1,5]
+Output: h-index 3</code></pre></section><pre><code>int hIndex(int[] citations) {
     Integer[] c = new Integer[citations.length];
     for (int i = 0; i &lt; c.length; i++) c[i] = citations[i];
     Arrays.sort(c, Collections.reverseOrder());
@@ -372,7 +405,8 @@ void swap(int[] a, int i, int j) { int t = a[i]; a[i] = a[j]; a[j] = t; }</code>
     while (h &lt; c.length &amp;&amp; c[h] &gt;= h + 1) h++;
     return h;
 }</code></pre></article>
-    <article class="problem" id="p30"><h2>30. Merge Intervals</h2><p>Sort by start and extend the current interval while the next interval overlaps.</p><p class="complexity">Time O(n log n), space O(n)</p><pre><code>int[][] mergeIntervals(int[][] intervals) {
+    <article class="problem" id="p30"><h2>30. Merge Intervals</h2><p>Sort by start and extend the current interval while the next interval overlaps.</p><p class="complexity">Time O(n log n), space O(n)</p><section class="learning-notes" aria-label="Simple definition and sample"><h3>Problem in simple terms</h3><p>Merge every overlapping interval and return the resulting disjoint ranges.</p><h3>Key term, in simple words</h3><p>Intervals overlap when the next start is no later than the current end. Merging replaces overlapping ranges with their combined span.</p><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: intervals=[[1,3],[2,6],[8,10],[15,18]]
+Output: [[1,6],[8,10],[15,18]]</code></pre></section><pre><code>int[][] mergeIntervals(int[][] intervals) {
     if (intervals.length == 0) return new int[0][2];
     Arrays.sort(intervals, (a, b) -&gt; Integer.compare(a[0], b[0]));
     List&lt;int[]&gt; merged = new ArrayList&lt;&gt;();

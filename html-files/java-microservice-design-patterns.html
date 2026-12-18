@@ -17,6 +17,11 @@
     .examples h3 { margin:.4rem 0; font-size:1rem; } .examples p { margin:.35rem 0; }
     pre { max-width:100%; overflow-x:auto; background:var(--code); color:#eef2ff; border-radius:6px; padding:1rem; margin:.35rem 0; }
     code { font-family:Consolas,"Courier New",monospace; font-size:.9rem; }
+    .learning-notes { margin: 14px 0 18px; padding: 14px 16px; border-left: 3px solid var(--accent); border-radius: 6px; background: #f7f8fa; }
+    .learning-notes h3 { margin: 0 0 5px; font-size: .98rem; }
+    .sample-io { margin: 8px 0 0; padding: 12px; border: 1px solid var(--border); border-radius: 7px; background: #f1f3f6; color: var(--text); overflow-x: auto; font: .9rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; }
+    .term-list { margin: 5px 0 0; padding-left: 20px; }
+    .term-list li { margin: 5px 0; }
     footer { color:var(--muted); font-size:.9rem; }
   </style>
 </head>
@@ -31,8 +36,22 @@
       <strong>Browse patterns</strong>
       <ul><li><a href="#creational">Creational</a></li><li><a href="#structural">Structural</a></li><li><a href="#behavioral">Behavioral</a></li><li><a href="#service">Service and resilience</a></li></ul>
     </nav>
-    <aside class="note"><strong>How to read the examples:</strong> “Java” shows the core idea in a small class or method. “Microservice use” connects it to a service boundary or runtime concern. Patterns are tools; choose them when they make change or failure handling clearer.</aside>
+    <aside class="note"><strong>How to read the examples:</strong> The Java example shows the pattern in a small class or method. The microservice example shows where it fits at a service boundary or runtime. Patterns are tools; choose them when they make change or failure handling clearer.</aside>
 
+    <aside class="note"><h2>Key terms, in simple words</h2><ul class="term-list">
+      <li><strong>Singleton:</strong> One shared object instance inside a single application process. Separate service replicas each have their own instance.</li>
+      <li><strong>Factory:</strong> A method or object that chooses and creates an implementation. Callers can use the interface without knowing construction details.</li>
+      <li><strong>Builder:</strong> A step-by-step way to create an object with required and optional fields. It makes long lists of constructor arguments easier to read.</li>
+      <li><strong>Adapter:</strong> A wrapper that translates one API into another expected API. It isolates provider-specific formats from application code.</li>
+      <li><strong>Decorator:</strong> A wrapper that adds behavior while keeping the same interface. Logging and metrics are common examples.</li>
+      <li><strong>Strategy:</strong> A replaceable rule or algorithm behind a shared interface. The application selects the rule that fits the current request.</li>
+      <li><strong>Observer / publish-subscribe:</strong> A publisher announces an event and interested consumers react independently. A message broker can carry events between services.</li>
+      <li><strong>Circuit breaker:</strong> A guard that temporarily stops calls to a repeatedly failing dependency. It later allows a probe call to check whether the dependency recovered.</li>
+      <li><strong>Retry and backoff:</strong> Retry repeats a failed operation that may succeed later; backoff waits longer between attempts. Idempotent operations can safely be repeated without creating duplicate effects.</li>
+      <li><strong>Bulkhead:</strong> A limit that keeps one workload from consuming all available threads or connections. It isolates failures, like separate compartments in a ship.</li>
+      <li><strong>Saga / compensation:</strong> A saga coordinates local transactions across services. A compensation is a follow-up action that reverses or offsets an earlier step.</li>
+      <li><strong>Repository:</strong> An in-process abstraction for loading and saving domain data. It does not mean multiple services should share one database schema.</li>
+    </ul></aside>
     <section id="creational" aria-label="Creational patterns">
       <article class="pattern" id="singleton">
         <h2>1. Singleton</h2><p>Provide one shared instance inside a process. In Spring, singleton is already the default bean scope; it does not mean one instance across all service replicas.</p>
@@ -46,7 +65,8 @@ public class PriceService {
         return loadCurrentPrice(sku);
     }
 }</code></pre></div></div>
-      </article>
+      <section class="learning-notes" aria-label="Sample input and expected output"><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: Create config; call getInstance() twice
+Output: both references point to the same in-process object</code></pre></section></article>
       <article class="pattern" id="factory">
         <h2>2. Factory</h2><p>Centralize object selection so callers depend on a common interface rather than construction details.</p>
         <div class="examples"><div><h3>Java</h3><pre><code>interface Notifier { void send(String text); }
@@ -63,7 +83,8 @@ class NotifierFactory {
     }
 }</code></pre></div><div><h3>Microservice use</h3><p>Select a provider adapter from validated configuration, such as email versus SMS. In Spring, inject implementations and select them through a registry when the set grows.</p><pre><code>Notifier notifier = NotifierFactory.create(channel);
 notifier.send("Order confirmed");</code></pre></div></div>
-      </article>
+      <section class="learning-notes" aria-label="Sample input and expected output"><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: channel="sms"; send "Order confirmed"
+Output: SmsNotifier sends the message</code></pre></section></article>
       <article class="pattern" id="builder">
         <h2>3. Builder</h2><p>Build an object with named, optional fields while keeping required values explicit.</p>
         <div class="examples"><div><h3>Java</h3><pre><code>OrderRequest request = OrderRequest.builder("SKU-7", 2)
@@ -73,7 +94,8 @@ notifier.send("Order confirmed");</code></pre></div></div>
     .header("X-Order-Id", orderId)
     .timeout(Duration.ofSeconds(2))
     .GET().build();</code></pre><p><small>Uses the Java 11+ HTTP client API; on Java 8 use your HTTP client library's request builder.</small></p></div></div>
-      </article>
+      <section class="learning-notes" aria-label="Sample input and expected output"><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: sku="SKU-7", quantity=2, coupon="SAVE10"
+Output: a validated OrderRequest with optional fields set</code></pre></section></article>
     </section>
 
     <section id="structural" aria-label="Structural patterns">
@@ -90,7 +112,8 @@ class LegacyTaxAdapter implements TaxCalculator {
     PaymentResult charge(Money amount, String token);
 }
 // StripeGateway adapts the provider SDK to this interface.</code></pre></div></div>
-      </article>
+      <section class="learning-notes" aria-label="Sample input and expected output"><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: legacy cents=1000; old API returns 2 tax units
+Output: adapter returns 200 cents</code></pre></section></article>
       <article class="pattern" id="decorator">
         <h2>5. Decorator</h2><p>Add behavior around an object while keeping its interface unchanged.</p>
         <div class="examples"><div><h3>Java</h3><pre><code>interface Store { String get(String key); }
@@ -103,7 +126,8 @@ class LoggingStore implements Store {
     }
 }</code></pre></div><div><h3>Microservice use</h3><p>Wrap a client or repository with metrics, tracing, caching, or retry behavior. Keep retries bounded and only retry operations safe to repeat.</p><pre><code>Store store = new LoggingStore(
     new CachingStore(new DatabaseStore()));</code></pre></div></div>
-      </article>
+      <section class="learning-notes" aria-label="Sample input and expected output"><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: call get("sku-1") through LoggingStore
+Output: logs the key, then returns the wrapped store result</code></pre></section></article>
     </section>
 
     <section id="behavioral" aria-label="Behavioral patterns">
@@ -120,7 +144,8 @@ class Checkout {
 }</code></pre></div><div><h3>Microservice use</h3><p>Choose a shipping or pricing policy using order attributes. Put the choice in application logic or configuration, not scattered conditionals in controllers.</p><pre><code>Discount rule = customer.isPremium()
     ? premiumDiscount : noDiscount;
 BigDecimal due = checkout.total(amount, rule);</code></pre></div></div>
-      </article>
+      <section class="learning-notes" aria-label="Sample input and expected output"><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: amount=100, premium customer
+Output: selected discount strategy returns the adjusted total</code></pre></section></article>
       <article class="pattern" id="observer">
         <h2>7. Observer (publish/subscribe)</h2><p>Let interested components react to an event without the publisher calling each one directly.</p>
         <div class="examples"><div><h3>Java</h3><pre><code>interface OrderListener { void onPlaced(Order order); }
@@ -135,7 +160,8 @@ class OrderService {
     }
 }</code></pre></div><div><h3>Microservice use</h3><p>Publish <code>OrderPlaced</code> to a broker so inventory and notification services can react independently. Use a transactional outbox when a database update and event publication must not get out of sync.</p><pre><code>// Order service publishes after committing the order.
 eventBus.publish(new OrderPlaced(orderId));</code></pre></div></div>
-      </article>
+      <section class="learning-notes" aria-label="Sample input and expected output"><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: place order ORD-7
+Output: OrderPlaced event is published for interested consumers</code></pre></section></article>
     </section>
 
     <section id="service" aria-label="Service and resilience patterns">
@@ -154,7 +180,8 @@ try {
 public Product findProduct(String id) {
     return catalogClient.get(id);
 }</code></pre><p><small>Example annotation is from Resilience4j Spring integration.</small></p></div></div>
-      </article>
+      <section class="learning-notes" aria-label="Sample input and expected output"><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: catalog dependency has repeated failures
+Output: circuit opens and calls use the configured fallback</code></pre></section></article>
       <article class="pattern" id="retry">
         <h2>9. Retry</h2><p>Repeat a failed operation when the failure may be temporary. Use a small attempt limit and backoff; only retry operations that are safe to repeat or protected by an idempotency key.</p>
         <div class="examples"><div><h3>Java</h3><pre><code>Object fetchWithRetry() throws InterruptedException {
@@ -170,7 +197,8 @@ while (true) {
 public Stock getStock(String sku) {
     return inventoryClient.getStock(sku);
 }</code></pre><p><small>Example annotation is from Resilience4j Spring integration.</small></p></div></div>
-      </article>
+      <section class="learning-notes" aria-label="Sample input and expected output"><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: inventory read fails once with a transient error
+Output: retry after backoff; return the successful response</code></pre></section></article>
       <article class="pattern" id="bulkhead">
         <h2>10. Bulkhead</h2><p>Put a limit on the resources one workload can consume so it cannot exhaust capacity needed by other work.</p>
         <div class="examples"><div><h3>Java</h3><pre><code>ExecutorService reportsPool =
@@ -182,7 +210,8 @@ Future&lt;Report&gt; result = reportsPool.submit(
 public Report createReport(Request request) {
     return reportClient.create(request);
 }</code></pre><p><small>Example annotation is from Resilience4j Spring integration. A semaphore bulkhead limits concurrent calls without creating a separate pool.</small></p></div></div>
-      </article>
+      <section class="learning-notes" aria-label="Sample input and expected output"><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: report calls exceed the configured concurrency limit
+Output: excess call fails fast or uses the fallback</code></pre></section></article>
       <article class="pattern" id="saga">
         <h2>11. Saga</h2><p>Coordinate a business transaction across services using local commits and compensating actions instead of one distributed database transaction.</p>
         <div class="examples"><div><h3>Java</h3><pre><code>try {
@@ -195,7 +224,8 @@ public Report createReport(Request request) {
   -&gt; INVENTORY_RESERVED
   -&gt; PAYMENT_CAPTURED
   -&gt; CONFIRMED</code></pre></div></div>
-      </article>
+      <section class="learning-notes" aria-label="Sample input and expected output"><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: reserve inventory succeeds; payment fails
+Output: saga runs release-inventory compensation</code></pre></section></article>
       <article class="pattern" id="repository">
         <h2>12. Repository</h2><p>Keep persistence operations behind a domain-facing interface so business logic is not tied to database access details.</p>
         <div class="examples"><div><h3>Java</h3><pre><code>interface OrderRepository {
@@ -208,7 +238,8 @@ class PlaceOrder {
 }</code></pre></div><div><h3>Microservice use</h3><p>Keep a service's database access inside that service and expose business operations over its API or events. A repository is an in-process abstraction; it does not make a shared database a good service boundary.</p><pre><code>@Repository
 interface JpaOrders extends JpaRepository&lt;OrderEntity, String&gt; {
 }</code></pre><p><small>Spring Data repository example.</small></p></div></div>
-      </article>
+      <section class="learning-notes" aria-label="Sample input and expected output"><h3>Sample input and expected output</h3><pre class="sample-io"><code>Input: find order ORD-7
+Output: repository returns the matching order or empty result</code></pre></section></article>
     </section>
     <aside class="note"><strong>Java version:</strong> Most core examples use Java 8 features. The HTTP client snippet needs Java 11 or later; the Spring and resilience annotations depend on their libraries, not on a particular design-pattern language feature. Java 17 can use the same examples.</aside>
   </main>
