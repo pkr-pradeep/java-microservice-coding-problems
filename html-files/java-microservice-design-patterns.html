@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java and Microservice Design Patterns</title>
+  <style>
+    :root { --bg:#f5f7fa; --panel:#fff; --text:#20242a; --muted:#606a73; --border:#d8dee4; --accent:#285a8e; --code:#111827; }
+    * { box-sizing:border-box; } body { margin:0; font-family:Segoe UI,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
+    header,main,footer { max-width:1100px; margin:auto; padding:1rem 1.25rem; } header { text-align:center; }
+    h1 { font-size:clamp(1.6rem,4vw,2.35rem); margin:.25rem 0; } h2 { margin-top:0; }
+    a { color:var(--accent); } .back { display:inline-block; margin:.5rem 0; font-weight:700; }
+    .intro,.note { color:var(--muted); } .toc,.pattern,.note { background:var(--panel); border:1px solid var(--border); border-radius:8px; }
+    .toc,.note { padding:1rem 1.25rem; margin:1rem 0; } .toc ul { display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; margin:.3rem 0; padding-left:1.2rem; }
+    .pattern { margin:1rem 0; padding:1rem 1.25rem; } .pattern h2 { color:var(--accent); }
+    .examples { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr)); gap:1rem; }
+    .examples h3 { margin:.4rem 0; font-size:1rem; } .examples p { margin:.35rem 0; }
+    pre { max-width:100%; overflow-x:auto; background:var(--code); color:#eef2ff; border-radius:6px; padding:1rem; margin:.35rem 0; }
+    code { font-family:Consolas,"Courier New",monospace; font-size:.9rem; }
+    footer { color:var(--muted); font-size:.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="back" href="../home.html">Back to Home</a>
+    <h1>Java and Microservice Design Patterns</h1>
+    <p class="intro">Small examples showing a pattern in ordinary Java code and where the same idea helps inside a microservice. Examples use Java 8-compatible syntax unless marked Java 17.</p>
+  </header>
+  <main>
+    <nav class="toc" aria-label="Pattern groups">
+      <strong>Browse patterns</strong>
+      <ul><li><a href="#creational">Creational</a></li><li><a href="#structural">Structural</a></li><li><a href="#behavioral">Behavioral</a></li><li><a href="#service">Service and resilience</a></li></ul>
+    </nav>
+    <aside class="note"><strong>How to read the examples:</strong> “Java” shows the core idea in a small class or method. “Microservice use” connects it to a service boundary or runtime concern. Patterns are tools; choose them when they make change or failure handling clearer.</aside>
+
+    <section id="creational" aria-label="Creational patterns">
+      <article class="pattern" id="singleton">
+        <h2>1. Singleton</h2><p>Provide one shared instance inside a process. In Spring, singleton is already the default bean scope; it does not mean one instance across all service replicas.</p>
+        <div class="examples"><div><h3>Java</h3><pre><code>public final class AppConfig {
+    private static final AppConfig INSTANCE = new AppConfig();
+    private AppConfig() {}
+    public static AppConfig getInstance() { return INSTANCE; }
+}</code></pre></div><div><h3>Microservice use</h3><p>A stateless Spring service bean can be shared by request threads. Keep request-specific data in method variables, and use a database or distributed cache for state shared across replicas.</p><pre><code>@Service
+public class PriceService {
+    public BigDecimal priceFor(String sku) {
+        return loadCurrentPrice(sku);
+    }
+}</code></pre></div></div>
+      </article>
+      <article class="pattern" id="factory">
+        <h2>2. Factory</h2><p>Centralize object selection so callers depend on a common interface rather than construction details.</p>
+        <div class="examples"><div><h3>Java</h3><pre><code>interface Notifier { void send(String text); }
+class EmailNotifier implements Notifier {
+    public void send(String text) { /* send email */ }
+}
+class SmsNotifier implements Notifier {
+    public void send(String text) { /* send SMS */ }
+}
+class NotifierFactory {
+    static Notifier create(String channel) {
+        return "sms".equals(channel)
+            ? new SmsNotifier() : new EmailNotifier();
+    }
+}</code></pre></div><div><h3>Microservice use</h3><p>Select a provider adapter from validated configuration, such as email versus SMS. In Spring, inject implementations and select them through a registry when the set grows.</p><pre><code>Notifier notifier = NotifierFactory.create(channel);
+notifier.send("Order confirmed");</code></pre></div></div>
+      </article>
+      <article class="pattern" id="builder">
+        <h2>3. Builder</h2><p>Build an object with named, optional fields while keeping required values explicit.</p>
+        <div class="examples"><div><h3>Java</h3><pre><code>OrderRequest request = OrderRequest.builder("SKU-7", 2)
+    .coupon("SAVE10")
+    .expedited(true)
+    .build();</code></pre><p>A builder is useful when a constructor would have many optional arguments.</p></div><div><h3>Microservice use</h3><p>Build an outbound request with optional headers and parameters. Keep required values such as destination and order ID mandatory, then validate before sending.</p><pre><code>HttpRequest request = HttpRequest.newBuilder(uri)
+    .header("X-Order-Id", orderId)
+    .timeout(Duration.ofSeconds(2))
+    .GET().build();</code></pre><p><small>Uses the Java 11+ HTTP client API; on Java 8 use your HTTP client library's request builder.</small></p></div></div>
+      </article>
+    </section>
+
+    <section id="structural" aria-label="Structural patterns">
+      <article class="pattern" id="adapter">
+        <h2>4. Adapter</h2><p>Translate one interface into the interface the rest of your code expects.</p>
+        <div class="examples"><div><h3>Java</h3><pre><code>interface TaxCalculator { int taxFor(int cents); }
+class LegacyTaxAdapter implements TaxCalculator {
+    private final OldTaxApi oldApi;
+    LegacyTaxAdapter(OldTaxApi oldApi) { this.oldApi = oldApi; }
+    public int taxFor(int cents) {
+        return oldApi.calculateTax(cents) * 100;
+    }
+}</code></pre></div><div><h3>Microservice use</h3><p>Wrap a third-party payment SDK behind your own port. The domain service sees stable methods while provider-specific request and response formats stay in the adapter.</p><pre><code>interface PaymentGateway {
+    PaymentResult charge(Money amount, String token);
+}
+// StripeGateway adapts the provider SDK to this interface.</code></pre></div></div>
+      </article>
+      <article class="pattern" id="decorator">
+        <h2>5. Decorator</h2><p>Add behavior around an object while keeping its interface unchanged.</p>
+        <div class="examples"><div><h3>Java</h3><pre><code>interface Store { String get(String key); }
+class LoggingStore implements Store {
+    private final Store next;
+    LoggingStore(Store next) { this.next = next; }
+    public String get(String key) {
+        System.out.println("get " + key);
+        return next.get(key);
+    }
+}</code></pre></div><div><h3>Microservice use</h3><p>Wrap a client or repository with metrics, tracing, caching, or retry behavior. Keep retries bounded and only retry operations safe to repeat.</p><pre><code>Store store = new LoggingStore(
+    new CachingStore(new DatabaseStore()));</code></pre></div></div>
+      </article>
+    </section>
+
+    <section id="behavioral" aria-label="Behavioral patterns">
+      <article class="pattern" id="strategy">
+        <h2>6. Strategy</h2><p>Represent interchangeable rules behind one interface and choose the rule at runtime.</p>
+        <div class="examples"><div><h3>Java</h3><pre><code>interface Discount { BigDecimal apply(BigDecimal total); }
+class NoDiscount implements Discount {
+    public BigDecimal apply(BigDecimal total) { return total; }
+}
+class Checkout {
+    BigDecimal total(BigDecimal amount, Discount rule) {
+        return rule.apply(amount);
+    }
+}</code></pre></div><div><h3>Microservice use</h3><p>Choose a shipping or pricing policy using order attributes. Put the choice in application logic or configuration, not scattered conditionals in controllers.</p><pre><code>Discount rule = customer.isPremium()
+    ? premiumDiscount : noDiscount;
+BigDecimal due = checkout.total(amount, rule);</code></pre></div></div>
+      </article>
+      <article class="pattern" id="observer">
+        <h2>7. Observer (publish/subscribe)</h2><p>Let interested components react to an event without the publisher calling each one directly.</p>
+        <div class="examples"><div><h3>Java</h3><pre><code>interface OrderListener { void onPlaced(Order order); }
+class OrderService {
+    private final List&lt;OrderListener&gt; listeners;
+    OrderService(List&lt;OrderListener&gt; listeners) {
+        this.listeners = listeners;
+    }
+    void place(Order order) {
+        save(order);
+        listeners.forEach(l -&gt; l.onPlaced(order));
+    }
+}</code></pre></div><div><h3>Microservice use</h3><p>Publish <code>OrderPlaced</code> to a broker so inventory and notification services can react independently. Use a transactional outbox when a database update and event publication must not get out of sync.</p><pre><code>// Order service publishes after committing the order.
+eventBus.publish(new OrderPlaced(orderId));</code></pre></div></div>
+      </article>
+    </section>
+
+    <section id="service" aria-label="Service and resilience patterns">
+      <article class="pattern" id="circuit-breaker">
+        <h2>8. Circuit breaker</h2><p>Stop calling a failing dependency temporarily, then allow a controlled probe to see whether it recovered.</p>
+        <div class="examples"><div><h3>Java idea</h3><pre><code>// Use a library such as Resilience4j in production.
+if (breaker.isOpen()) {
+    return cachedOrFallbackValue();
+}
+try {
+    return remoteClient.fetch();
+} catch (RuntimeException ex) {
+    breaker.recordFailure();
+    return cachedOrFallbackValue();
+}</code></pre><p>A real breaker also tracks a time window and half-open state.</p></div><div><h3>Microservice use</h3><p>Protect a request path when a downstream service is slow or unavailable. Set timeouts first; a breaker does not replace timeouts, bulkheads, or sensible fallback behavior.</p><pre><code>@CircuitBreaker(name = "catalog", fallbackMethod = "fallback")
+public Product findProduct(String id) {
+    return catalogClient.get(id);
+}</code></pre><p><small>Example annotation is from Resilience4j Spring integration.</small></p></div></div>
+      </article>
+      <article class="pattern" id="saga">
+        <h2>9. Saga</h2><p>Coordinate a business transaction across services using local commits and compensating actions instead of one distributed database transaction.</p>
+        <div class="examples"><div><h3>Java</h3><pre><code>try {
+    inventory.reserve(orderId);
+    payment.charge(orderId);
+} catch (RuntimeException failure) {
+    inventory.release(orderId); // compensation
+    throw failure;
+}</code></pre><p>This tiny example is synchronous; production workflows need durable state and idempotent steps.</p></div><div><h3>Microservice use</h3><p>An order workflow can reserve inventory, charge payment, then confirm the order. If charging fails, release the reservation. Use orchestration or broker-driven choreography and define what happens when compensation also fails.</p><pre><code>Order saga: PENDING
+  -&gt; INVENTORY_RESERVED
+  -&gt; PAYMENT_CAPTURED
+  -&gt; CONFIRMED</code></pre></div></div>
+      </article>
+      <article class="pattern" id="repository">
+        <h2>10. Repository</h2><p>Keep persistence operations behind a domain-facing interface so business logic is not tied to database access details.</p>
+        <div class="examples"><div><h3>Java</h3><pre><code>interface OrderRepository {
+    Optional&lt;Order&gt; findById(String id);
+    void save(Order order);
+}
+class PlaceOrder {
+    private final OrderRepository orders;
+    PlaceOrder(OrderRepository orders) { this.orders = orders; }
+}</code></pre></div><div><h3>Microservice use</h3><p>Keep a service's database access inside that service and expose business operations over its API or events. A repository is an in-process abstraction; it does not make a shared database a good service boundary.</p><pre><code>@Repository
+interface JpaOrders extends JpaRepository&lt;OrderEntity, String&gt; {
+}</code></pre><p><small>Spring Data repository example.</small></p></div></div>
+      </article>
+    </section>
+    <aside class="note"><strong>Java version:</strong> Most core examples use Java 8 features. The HTTP client snippet needs Java 11 or later; the Spring and resilience annotations depend on their libraries, not on a particular design-pattern language feature. Java 17 can use the same examples.</aside>
+  </main>
+  <footer>Use patterns to make responsibilities and failure behavior easier to understand.</footer>
+</body>
+</html>
