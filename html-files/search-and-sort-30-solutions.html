@@ -17,6 +17,10 @@
     .learning-notes h3 { margin: 0 0 5px; font-size: .98rem; }
     .learning-notes p { margin: 5px 0; }
     .sample-io { margin: 8px 0 0; padding: 12px; border: 1px solid var(--border); border-radius: 7px; background: #f1f3f6; color: var(--text); overflow-x: auto; font: .9rem/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; white-space: pre-wrap; } footer { color:var(--muted); }
+    .algorithm-tag { display:inline-block; margin:.45rem .35rem .15rem 0; padding:.18rem .55rem; border-radius:999px; background:#fff4d6; border:1px solid #e5b44a; color:#9a4d00; font-size:.78rem; font-weight:800; letter-spacing:.01em; }
+    .line-notes { margin:.45rem 0 .15rem; padding:.65rem .75rem; border-radius:6px; background:#f1faf3; border-left:3px solid #15803d; }
+    .line-notes strong { color:#9a4d00; }
+    .line-notes .green-note { color:#15803d; display:block; margin:.12rem 0; }
   </style>
 </head>
 <body>
@@ -419,6 +423,63 @@ Output: [[1,6],[8,10],[15,18]]</code></pre></section><pre><code>int[][] mergeInt
     return merged.toArray(new int[merged.size()][]);
 }</code></pre><p>Requires <code>java.util.*</code>.</p></article>
   </main>
+  <script>
+    const solutionTags = {
+      p1:  ["Binary Search", ["Line 1: initialize the search over the full array.", "Lines 2-6: compare the midpoint with the next value and move toward the rising slope.", "Line 7: return the index where the search settles on a peak."]],
+      p2:  ["Binary Search", ["Line 2: start with virtual positive-infinity endpoints.", "Lines 3-7: move toward the half whose midpoint is above the next value.", "Line 8: return the local minimum boundary."]],
+      p3:  ["Pivot Binary Search + Upper Bound", ["Lines 2-10: find the rotated-array pivot with binary search.", "Lines 11-12: search for a strict successor in each sorted run.", "Lines 13-19: combine both upper bounds and return the smallest index."]],
+      p4:  ["Binary Search with Plateau Handling", ["Lines 2-3: search the bitonic range.", "Lines 4-10: move on the rising or falling slope, shrinking plateau neighbors safely.", "Line 11: return any maximum/peak position."]],
+      p5:  ["Binary Partition Search", ["Lines 2-4: search the shorter array and validate k.", "Lines 5-13: test a partition and compare the four boundary values.", "Lines 12-14: return the larger value on the left or move the partition."]],
+      p6:  ["Binary Search on Answer + Greedy Feasibility", ["Lines 2-3: set capacity bounds from the largest weight and total weight.", "Lines 4-10: greedily count days required for each tested capacity.", "Line 11: return the smallest capacity that fits in d days."]],
+      p7:  ["Binary Search on Answer + Greedy Partition", ["Lines 2-3: establish lower and upper bounds for the largest part sum.", "Lines 4-10: greedily split pieces under the candidate maximum.", "Line 11: return the smallest feasible largest sum."]],
+      p8:  ["Peak Binary Search + Two-sided Binary Search", ["Lines 2-7: find the mountain peak.", "Lines 8-9: search the ascending side, then the descending side.", "Line 10: return the first matching index found, or -1 from the helper."]],
+      p9:  ["Binary Search on Values + Row Upper Bounds", ["Lines 2-3: find the matrix value range and required median rank.", "Lines 4-8: count values at or below each candidate value.", "Lines 9-10: narrow to the smallest value with enough elements on its left."]],
+      p10: ["Binary Search on Missing-Count Formula", ["Lines 2-3: compare missing counts while searching prefix boundaries.", "Lines 4-6: narrow to the first position where the missing count reaches k.", "Line 7: convert the boundary into the kth missing positive."]],
+      p11: ["Lower Bound + Upper Bound", ["Lines 2-4: find the lower bound of the target range.", "Lines 5-8: find the first position and the position after the last target.", "Line 9: return both boundaries, or [-1,-1] if absent."]],
+      p12: ["Pair-alignment Binary Search", ["Lines 2-3: search and align mid to the beginning of a pair.", "Lines 4-7: compare the pair; a different pair means the single element is left.", "Line 8: return the surviving single element."]],
+      p13: ["Binary Search with Duplicate Shrinking", ["Lines 2-3: compare mid with the right endpoint.", "Lines 4-8: move left for a smaller midpoint, right for a larger one, or discard a duplicate edge.", "Line 9: return the minimum value at the final boundary."]],
+      p14: ["Flattened 2D Binary Search", ["Lines 2-3: map the full matrix to a virtual sorted array.", "Lines 4-9: binary-search the virtual 0..rows*cols-1 range.", "Line 10: return whether the target was found."]],
+      p15: ["Staircase Search", ["Line 1: begin at the top-right corner.", "Lines 2-7: eliminate a row or column according to the comparison.", "Line 8: return false if the corner walk leaves the matrix."]],
+      p16: ["Sorting + Binary Search on Maximum Minimum Distance", ["Line 2: sort basket positions.", "Lines 3-9: greedily place balls for each candidate distance.", "Line 10: retain the largest distance that can place every required ball."]],
+      p17: ["Binary Search on Speed + Hour-Sum Feasibility", ["Lines 2-3: set speed bounds from 1 to the largest pile.", "Lines 4-8: calculate required hours with rounded-up division for each speed.", "Line 9: return the slowest speed that finishes within h hours."]],
+      p18: ["Binary Search on Integer Result", ["Lines 2-3: bound the answer and keep the latest feasible root.", "Lines 4-7: compare midpoint squared with x using long arithmetic.", "Line 8: return the greatest integer square root."]],
+      p19: ["Binary Search for a Sliding Window", ["Lines 2-3: search the possible left edge of a k-element window.", "Lines 4-7: compare endpoint distances and favor smaller values on ties.", "Lines 8-10: copy that window in sorted order."]],
+      p20: ["Exponential Range Expansion + Binary Search", ["Lines 2-7: expand the upper bound exponentially until it reaches/passes the target.", "Lines 8-13: binary-search only the bounded range.", "Line 14: return the target index or -1."]],
+      p21: ["HashMap Counting + Comparator Sorting", ["Lines 2-3: count each value's frequency.", "Lines 4-7: box the array and sort by count, then descending value.", "Lines 8-9: copy the sorted values back into the original array."]],
+      p22: ["Min-Heap for a Sliding K Window", ["Lines 2-3: keep at most k+1 values in a priority queue.", "Lines 4-7: emit the smallest value whenever the heap becomes too large.", "Lines 8-9: drain the heap and place the remaining sorted values."]],
+      p23: ["Divide-and-Conquer Merge Sort", ["Line 1: allocate a merge workspace and count on [0,n).", "Lines 2-8: recursively count inversions in both halves and while merging.", "Lines 9-12: add remaining left/right values and copy the sorted range back."]],
+      p24: ["Custom Comparator Sort + String Concatenation", ["Lines 2-3: convert integers to strings.", "Lines 4-6: place xy before yx when y+x is lexicographically larger.", "Lines 7-9: handle all-zero input and append the winning order."]],
+      p25: ["Sorted Event Sweep", ["Lines 2-3: sort independent arrival and departure arrays.", "Lines 4-9: process departures before arrivals at equal times.", "Line 10: return the maximum number of concurrently active trains."]],
+      p26: ["Dutch National Flag / Three-way Partition", ["Lines 2-3: maintain low, mid, and high region pointers.", "Lines 4-8: swap 0s left, 1s forward, and 2s right in one pass.", "Line 9: return the array with three sorted regions."]],
+      p27: ["Sorting + Reverse Half Interleaving", ["Lines 2-3: clone and sort the values.", "Lines 4-5: use lower-half and upper-half reverse pointers.", "Lines 6-8: place even positions low and odd positions high for the wiggle pattern."]],
+      p28: ["HashMap Frequency + Min-Heap", ["Lines 2-3: count word frequencies.", "Lines 4-7: keep a heap of the k most desirable words.", "Lines 8-10: pop, reverse the output, and return descending frequency."]],
+      p29: ["Comparator Sorting + Rank Check", ["Lines 2-4: copy citations and sort descending.", "Lines 5-7: test ranks h+1 against each citation in order.", "Line 8: return the largest valid h rank."]],
+      p30: ["Sorting + Interval Merge Sweep", ["Lines 2-3: sort intervals by start and seed the current range.", "Lines 4-8: extend overlapping intervals or emit the completed range.", "Line 9: return the merged interval array."]]
+    };
+
+    for (const [id, data] of Object.entries(solutionTags)) {
+      const article = document.getElementById(id);
+      if (!article) continue;
+      const complexity = article.querySelector(".complexity");
+      const tag = document.createElement("span");
+      tag.className = "algorithm-tag";
+      tag.textContent = "Algorithm: " + data[0];
+      complexity.insertAdjacentElement("afterend", tag);
+
+      const notes = document.createElement("div");
+      notes.className = "line-notes";
+      const heading = document.createElement("strong");
+      heading.textContent = "Line-by-line:";
+      notes.appendChild(heading);
+      data[1].forEach(text => {
+        const line = document.createElement("span");
+        line.className = "green-note";
+        line.textContent = text;
+        notes.appendChild(line);
+      });
+      tag.insertAdjacentElement("afterend", notes);
+    }
+  </script>
   <footer>Search and sorting practice solutions. Validate inputs against the constraints before calling these methods.</footer>
 </body>
 </html>

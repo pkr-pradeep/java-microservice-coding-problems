@@ -1,0 +1,92 @@
+JAVA SECURE CODING PRACTICES - 30 QUESTIONS ("WHY?")
+=====================================================
+
+1. Why should you use parameterized queries (PreparedStatement) instead of string concatenation for SQL?
+   Prevents SQL injection by separating SQL structure from untrusted input parameters.
+
+2. Why should you avoid storing passwords in String objects in memory?
+   Strings are immutable and pooled in the heap, lingering until GC and risking heap-dump exposure.
+
+3. Why should you use BCrypt, Argon2, or PBKDF2 instead of MD5 or SHA-256 for password hashing?
+   Fast cryptographic hashes allow rapid brute-force/GPU cracking; slow salted KDFs raise attack cost.
+
+4. Why should you validate and canonicalize file paths before opening files?
+   Prevents path traversal attacks (e.g., ../../etc/passwd) from escaping the intended directory.
+
+5. Why should you disable external entities (XXE) in XML parsers (SAX, DOM, StAX, XMLInputFactory)?
+   Stops attackers from reading local files, triggering SSRF, or causing denial-of-service via entity expansion.
+
+6. Why should you avoid native Java deserialization (ObjectInputStream) on untrusted data?
+   Gadget chains in the classpath can execute arbitrary code during deserialization.
+
+7. Why should you use an allow-list instead of a block-list for input validation?
+   Block-lists miss encodings, synonyms, and novel payloads; allow-lists strictly accept known-safe forms.
+
+8. Why should you use try-with-resources for streams, sockets, connections, and readers?
+   Guarantees deterministic cleanup on normal and exceptional paths, preventing resource and FD leaks.
+
+9. Why should you avoid exposing stack traces or raw SQL errors in API responses?
+   They leak internal classes, library versions, schema details, and paths that aid exploitation.
+
+10. Why should you use SecureRandom instead of java.util.Random for tokens, OTPs, and nonces?
+    Random is predictable from observed outputs; SecureRandom draws from OS/CSPRNG entropy sources.
+
+11. Why should you prefer AES-GCM (authenticated encryption) over ECB or unauthenticated CBC?
+    ECB leaks patterns, and unauthenticated modes allow ciphertext tampering and padding-oracle attacks.
+
+12. Why should you avoid hardcoding API keys, passwords, or signing secrets in source code?
+    Secrets persist in Git history, decompiled bytecode, and build logs; use a secret manager instead.
+
+13. Why should you defensively copy mutable objects (Date, arrays, collections) in getters and constructors?
+    Prevents callers from mutating internal state or bypassing invariants after validation.
+
+14. Why should you make DTOs and value objects immutable where possible?
+    Immutable state is safer across threads and reduces accidental aliasing or state corruption.
+
+15. Why should you guard against integer overflow before allocating buffers or computing sizes?
+    Overflow can wrap negative or tiny values and cause out-of-bounds reads, truncation, or DoS.
+
+16. Why should you enforce strict allow-lists and timeouts on outbound HTTP clients (SSRF defense)?
+    Prevents attackers from probing internal metadata endpoints, localhost services, or hanging threads.
+
+17. Why should you sanitize or context-encode user input before logging (Log Injection / CRLF)?
+    Attackers can forge log entries or break SIEM parsers by injecting newlines and control characters.
+
+18. Why should you avoid using Runtime.exec or ProcessBuilder with raw shell strings and untrusted input?
+    Shell interpolation enables OS command injection; pass argument arrays directly and validate strictly.
+
+19. Why should you verify TLS hostnames and avoid custom TrustManagers that accept all certificates?
+    Disabling certificate or hostname checks exposes traffic to trivial man-in-the-middle interception.
+
+20. Why should you use constant-time comparison (e.g., MessageDigest.isEqual) for secrets and HMACs?
+    Standard equality short-circuits on mismatch, leaking timing information to side-channel probes.
+
+21. Why should you explicitly set access modifiers (private, package-private) and avoid public mutable fields?
+    Minimizes the attack surface and prevents external code from tampering with internal state.
+
+22. Why should you avoid reflection or setAccessible(true) on untrusted inputs or security-sensitive fields?
+    It can bypass encapsulation, break invariants, and fail unpredictably under hardened runtimes.
+
+23. Why should you bound collection sizes, regex backtracking, and upload limits?
+    Unbounded inputs enable ReDoS, OutOfMemoryError, and zip-bomb/decompression DoS attacks.
+
+24. Why should you check archive entry paths and expansion ratios before extracting ZIP/TAR files?
+    Prevents Zip Slip directory traversal and decompression bombs from exhausting disk or RAM.
+
+25. Why should you avoid dynamic SpEL, OGNL, or EL evaluation on user-controlled strings?
+    Expression languages can access classloaders and runtime objects, leading to remote code execution.
+
+26. Why should you use parameterized or safe logging placeholders instead of string concatenation?
+    Reduces formatting overhead, avoids accidental PII leakage in pre-built strings, and stays consistent.
+
+27. Why should you rotate cryptographic keys and verify token claims (iss, aud, exp, alg)?
+    Limits blast radius of compromise and blocks replay, cross-audience misuse, or algorithm confusion.
+
+28. Why should you zero out sensitive byte/char arrays (e.g., Arrays.fill) after cryptographic use?
+    Shortens the window during which plaintext keys or secrets remain readable in heap memory.
+
+29. Why should you pin dependency versions and audit transitive libraries (SBOM / SCA)?
+    Unpatched third-party jars often carry known RCE or deserialization CVEs inherited by your app.
+
+30. Why should you fail closed on authentication, authorization, and security-filter errors?
+    Failing open grants unauthorized access during outages, misconfigurations, or thrown exceptions.
